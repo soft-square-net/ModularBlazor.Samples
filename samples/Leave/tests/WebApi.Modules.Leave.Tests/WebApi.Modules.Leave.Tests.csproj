@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="soft.square.net.ModularBlazor.Module.Sdk" />
+
+  <!--
+    The module's tests: the platform's workflow contract kit over the module's real routes, and the module's own rules.
+    A test server stands in for the host (sign-in, grants, the domain's identity); the database is SQLite.
+  -->
+
+  <PropertyGroup>
+    <!-- No layer of a module: the Module SDK only says which platform version the packages below are. -->
+    <ModuleLayer>Tests</ModuleLayer>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- The assemblies the host shares with modules: here the tests are the host, so they are copied. -->
+    <PackageReference Include="soft.square.net.WebApi.Contracts" Version="$(ModularBlazorPlatformVersion)" />
+    <PackageReference Include="soft.square.net.WebApi.Data" Version="$(ModularBlazorPlatformVersion)" />
+    <PackageReference Include="soft.square.net.WebApi.Workflows.Testing" Version="$(ModularBlazorPlatformVersion)" />
+    <PackageReference Include="Carter" Version="$(ModuleCarterVersion)" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(ModuleEfCoreVersion)" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WebApi.Modules.Leave\WebApi.Modules.Leave.csproj" />
+  </ItemGroup>
+
+</Project>
