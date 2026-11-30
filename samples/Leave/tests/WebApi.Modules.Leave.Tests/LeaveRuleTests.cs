@@ -38,6 +38,71 @@ public sealed class LeaveRuleTests : IAsyncLifetime
         (await _host.InDatabaseAsync(db => db.Set<OutboxMessage>().CountAsync())).ShouldBe(0);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    public async Task NamingAnApproverIsOptional(string? nobody)
+    {
+        var answer = await _host.FileAsync(approver: nobody);
+
+        answer.StatusCode.ShouldBe(HttpStatusCode.Created);
+        var filed = (await answer.Content.ReadFromJsonAsync<LeaveRequestDto>(TestContext.Current.CancellationToken))!;
+        filed.Approver.ShouldBeNull();
+        var run = LeaveHost.NewRunId();
+        (await _host.ConfirmAsync(await _host.NoticeAsync(filed.Id, LeaveModule.Submitted), run)).EnsureSuccessStatusCode();
+        (await ApproversOfAsync(filed, run)).Named.ShouldBeNull();
+    }
+
+    /// <summary>The engine would not count such a grant, so naming its holder would tell nobody who can answer.</summary>
+    [Fact]
+    public async Task SomeoneWhoMayApproveOnlyThroughTheWholeTenantCannotBeNamed()
+    {
+        _host.Grants.Add(LeaveHost.Tenant, "olga", LeaveModule.Approve, AccessScope.Tenant);
+
+        var answer = await _host.FileAsync(approver: "olga");
+
+        answer.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await _host.InDatabaseAsync(db => db.Requests.CountAsync())).ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task TheApproversAreTheDepartmentsWithTheNamedPersonFirstAndWithoutTheRequester()
+    {
+        var (request, run) = await _host.StartedAsync();
+
+        var approvers = await ApproversOfAsync(request, run);
+
+        approvers.Levels.ShouldHaveSingleItem().ShouldBe([LeaveModule.Scope(LeaveHost.Department)]);
+        approvers.Named.ShouldBe(LeaveHost.Manager);
+        approvers.Excluded.ShouldBe([LeaveHost.Employee]);
+        approvers.Refused.ShouldBeFalse();
+    }
+
+    /// <summary>Someone who filed it while acting as the requester decides it neither themselves nor through others.</summary>
+    [Fact]
+    public async Task WhoeverFiledWhileActingAsTheRequesterIsKeptOutToo()
+    {
+        var answer = await _host.SendAsync(HttpMethod.Post, "requests", LeaveHost.Employee,
+            new NewLeaveRequest(LeaveHost.Department, null, new(2027, 1, 4), new(2027, 1, 8)), actor: "ahmed");
+        answer.EnsureSuccessStatusCode();
+        var filed = (await answer.Content.ReadFromJsonAsync<LeaveRequestDto>(TestContext.Current.CancellationToken))!;
+        var run = LeaveHost.NewRunId();
+        (await _host.ConfirmAsync(await _host.NoticeAsync(filed.Id, LeaveModule.Submitted), run)).EnsureSuccessStatusCode();
+
+        (await ApproversOfAsync(filed, run)).Excluded.ShouldBe([LeaveHost.Employee, "ahmed"]);
+
+        _host.Grants.Add(LeaveHost.Tenant, "ahmed", LeaveModule.Approve, LeaveModule.Scope(LeaveHost.Department));
+        (await _host.CommandAsync(LeaveHost.Decision(filed, run, "ahmed"))).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+    }
+
+    private async Task<WorkflowApproversResponse> ApproversOfAsync(LeaveRequestDto request, string run)
+    {
+        var answer = await _host.ApproversAsync(
+            new WorkflowApproversRequest(run, $"leave:request:{request.Id}", request.Department));
+        answer.EnsureSuccessStatusCode();
+        return (await answer.Content.ReadFromJsonAsync<WorkflowApproversResponse>(TestContext.Current.CancellationToken))!;
+    }
+
     [Fact]
     public async Task ARequestAnnouncesItsStartWithItsRealArea()
     {
@@ -51,7 +116,7 @@ public sealed class LeaveRuleTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task TheStartsAnswerNamesTheWorkflowTheApproverAndTheVersion()
+    public async Task TheStartsAnswerNamesTheWorkflowAndTheVersion()
     {
         var request = await _host.FiledAsync();
         var run = LeaveHost.NewRunId();
@@ -62,7 +127,8 @@ public sealed class LeaveRuleTests : IAsyncLifetime
         confirmed.Definition.ShouldBe("leave-request");
         confirmed.RunId.ShouldBe(run);
         confirmed.Area.ShouldBe(LeaveHost.Department);
-        confirmed.Payload!.Value.GetProperty("approver").GetString().ShouldBe(LeaveHost.Manager);
+        // Who approves is not in the payload: the engine asks the approvers route.
+        confirmed.Payload!.Value.TryGetProperty("approver", out _).ShouldBeFalse();
         confirmed.Payload!.Value.GetProperty("version").GetInt64().ShouldBe(1);
     }
 
@@ -98,12 +164,14 @@ public sealed class LeaveRuleTests : IAsyncLifetime
     {
         var (request, run) = await _host.StartedAsync();
 
-        var answer = await _host.CommandAsync(LeaveHost.Decision(request, run, result: "rejected"));
+        var answer = await _host.CommandAsync(LeaveHost.Decision(request, run, note: "Short-staffed that week."),
+            action: LeaveModule.RejectAction);
 
         (await answer.Content.ReadFromJsonAsync<WorkflowCommandResponse>(TestContext.Current.CancellationToken))!
             .Outcome.ShouldBe("rejected");
         var stored = await _host.ReadAsync(request.Id);
         (stored.State, stored.DecidedBy, stored.Version).ShouldBe((LeaveStates.Rejected, LeaveHost.Manager, 2));
+        stored.DecisionNote.ShouldBe("Short-staffed that week.");
     }
 
     [Fact]
@@ -182,7 +250,16 @@ public sealed class LeaveRuleTests : IAsyncLifetime
 
         file["definitionId"]!.GetValue<string>().ShouldBe(LeaveModule.Definition);
         LeaveModule.Definition.ShouldStartWith(LeaveModule.Id + "-");
-        file["version"]!.GetValue<int>().ShouldBe(1);
+        file["version"]!.GetValue<int>().ShouldBe(2);
+
+        // The question goes to whoever may approve the record: the key of an action that declares who that is.
+        var ask = file["root"]!["activities"]!.AsArray().Single(a => a!["type"]!.GetValue<string>() == "Platform.AskUser")!;
+        var approversOf = ask["approversOf"]!["expression"]!["value"]!.GetValue<string>();
+        workflows.Action(approversOf, 1)!.ApproversPath.ShouldNotBeNull();
+        ask.AsObject().ContainsKey("userId").ShouldBeFalse();
+        ask.AsObject().ContainsKey("rolePermission").ShouldBeFalse();
+        // Every step that uses the answer takes the same decision permission, as publishing requires.
+        workflows.Actions.Select(a => a.DecisionPermission).Distinct().ShouldHaveSingleItem();
 
         var own = workflows.Actions.Select(a => $"SoftSquare.Providers.Actions.leave.{a.Key}")
             .Concat(workflows.Events.Where(e => e.Kind == WorkflowEventKinds.Signal)

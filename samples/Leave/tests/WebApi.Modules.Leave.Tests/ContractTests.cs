@@ -15,9 +15,15 @@ public sealed class ContractTests : IAsyncLifetime
 
     public ValueTask DisposeAsync() => _host.DisposeAsync();
 
+    [Theory]
+    [InlineData(LeaveModule.ApproveAction)]
+    [InlineData(LeaveModule.RejectAction)]
+    public Task AnActionMeetsTheCommandContract(string action) =>
+        WorkflowCommandContract.VerifyAsync(new DecideHarness(_host, action), TestContext.Current.CancellationToken);
+
     [Fact]
-    public Task TheDecideActionMeetsTheCommandContract() =>
-        WorkflowCommandContract.VerifyAsync(new DecideHarness(_host), TestContext.Current.CancellationToken);
+    public Task TheApproversRouteMeetsItsContract() =>
+        WorkflowApproversContract.VerifyAsync(new ApproversHarness(_host), TestContext.Current.CancellationToken);
 
     [Theory]
     [InlineData(LeaveModule.Submitted)]
@@ -32,10 +38,44 @@ public sealed class ContractTests : IAsyncLifetime
         return $"{request.State}/{request.Version}/{request.RunId}/{request.DecidedBy}";
     }
 
-    private sealed class DecideHarness(LeaveHost host) : IWorkflowCommandHarness
+    private sealed class ApproversHarness(LeaveHost host) : IWorkflowApproversHarness
     {
         public ModuleManifest Manifest => LeaveModule.Declared;
-        public string ActionKey => LeaveModule.Decide;
+        public string ActionKey => LeaveModule.ApproveAction;
+        public int ActionVersion => 1;
+        public string EngineId => LeaveHost.Engine;
+
+        public async Task<WorkflowApproversContractCase> ArrangeAsync(CancellationToken ct)
+        {
+            host.Reset();
+            var (request, run) = await host.StartedAsync();
+            var (other, _) = await host.StartedAsync();
+            return new($"leave:request:{request.Id}", run, request.Department, $"leave:request:{other.Id}", "finance",
+                [LeaveHost.Employee]);
+        }
+
+        public async Task<WorkflowApproversReply> SendAsync(string callerId, WorkflowApproversRequest request,
+            CancellationToken ct)
+        {
+            var answer = await host.ApproversAsync(request, callerId);
+            return new((int)answer.StatusCode, answer.IsSuccessStatusCode
+                ? await answer.Content.ReadFromJsonAsync<WorkflowApproversResponse>(ct)
+                : null);
+        }
+
+        public Task<string> SnapshotAsync(string record, CancellationToken ct) => SnapshotOf(host, record);
+
+        public Task RevokeEngineAsync(WorkflowApproversContractCase @case, CancellationToken ct)
+        {
+            host.Grants.Remove(LeaveHost.Tenant, LeaveHost.Engine, LeaveModule.Command);
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed class DecideHarness(LeaveHost host, string action) : IWorkflowCommandHarness
+    {
+        public ModuleManifest Manifest => LeaveModule.Declared;
+        public string ActionKey => action;
         public int ActionVersion => 1;
         public string EngineId => LeaveHost.Engine;
 
@@ -50,7 +90,7 @@ public sealed class ContractTests : IAsyncLifetime
         public async Task<WorkflowContractReply> SendAsync(string callerId, WorkflowCommandEnvelope command,
             CancellationToken ct)
         {
-            var answer = await host.CommandAsync(command, callerId);
+            var answer = await host.CommandAsync(command, callerId, action: action);
             return new((int)answer.StatusCode, answer.IsSuccessStatusCode
                 ? await answer.Content.ReadFromJsonAsync<WorkflowCommandResponse>(ct)
                 : null);

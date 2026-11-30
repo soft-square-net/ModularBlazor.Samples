@@ -27,7 +27,10 @@ public sealed class LeaveRequest : ITenantOwned
     /// <summary>The real person, when someone filed the request while acting as the requester.</summary>
     public string? RequestedByActor { get; set; }
 
-    /// <summary>Whom the workflow asks. What counts is still the permission at the moment of the decision.</summary>
+    /// <summary>
+    /// Whom the requester asked to be told first, or empty. Naming gives no right: what counts is the permission at the
+    /// moment of the decision.
+    /// </summary>
     public string Approver { get; set; } = "";
 
     public DateOnly From { get; set; }

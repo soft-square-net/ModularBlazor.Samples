@@ -27,11 +27,11 @@ public sealed class LeaveWorkflowRecords(LeaveDbContext db) : IWorkflowCommandRe
 /// </summary>
 public static class LeaveWorkflow
 {
-    /// <summary>The action <c>decide</c> v1.</summary>
-    public static async Task<IResult> DecideAsync(string id, WorkflowCommandEnvelope? command, WorkflowCommandGuard guard,
-        LeaveWorkflowRecords records, LeaveDbContext db, CancellationToken ct)
+    /// <summary>The actions <c>approve</c> and <c>reject</c>, v1.</summary>
+    public static async Task<IResult> DecideAsync(string action, string id, WorkflowCommandEnvelope? command,
+        WorkflowCommandGuard guard, LeaveWorkflowRecords records, LeaveDbContext db, CancellationToken ct)
     {
-        var check = await guard.CheckAsync(LeaveModule.Declared, new(LeaveModule.Decide, 1, id, command), records, ct);
+        var check = await guard.CheckAsync(LeaveModule.Declared, new(action, 1, id, command), records, ct);
         if (check.Refusal is { } refusal) return refusal.ToResult();
         if (check.Replay is { } replay) return Results.Ok(replay);
         var accepted = check.Accepted!;
@@ -40,18 +40,19 @@ public static class LeaveWorkflow
         var request = await db.Requests.SingleAsync(r => r.Id == accepted.Record.Id, ct);
         // The guard checked the person's permission. That nobody decides their own leave is this module's rule.
         var decider = envelope.Decision!.UserId;
-        if (decider == request.RequestedBy || decider == request.RequestedByActor)
+        if (LeaveRequests.MayNotDecide(request).Contains(decider, StringComparer.OrdinalIgnoreCase))
             return new WorkflowRefusal(StatusCodes.Status403Forbidden, WorkflowRefusal.Decision,
                 "Nobody decides their own leave request.").ToResult();
         if (request.Version != envelope.ExpectedVersion || request.State != LeaveStates.Submitted)
             return Results.Problem($"The request is {request.State}, version {request.Version}.",
                 statusCode: StatusCodes.Status409Conflict);
 
-        var input = envelope.Input!.Value;
-        var result = input.GetProperty("result").GetString()!;
-        request.State = result == "approved" ? LeaveStates.Approved : LeaveStates.Rejected;
+        // The new state, which is also the outcome the action declares, follows from which action was called.
+        var result = action == LeaveModule.ApproveAction ? LeaveStates.Approved : LeaveStates.Rejected;
+        request.State = result;
         request.DecidedBy = decider;
-        request.DecisionNote = input.TryGetProperty("note", out var note) && note.ValueKind == JsonValueKind.String
+        request.DecisionNote = envelope.Input is { ValueKind: JsonValueKind.Object } input &&
+                               input.TryGetProperty("note", out var note) && note.ValueKind == JsonValueKind.String
             ? note.GetString()
             : null;
         request.Version++;
@@ -73,6 +74,28 @@ public static class LeaveWorkflow
         }
 
         return Results.Ok(response);
+    }
+
+    /// <summary>
+    /// The approvers route of <c>approve</c>: whoever holds the approve permission on the request's department now, never
+    /// the requester or whoever filed it while acting as them. The engine applies the rule; the answer grants nothing.
+    /// <para>
+    /// There is one level, the department: this sample has no tree of units. A module that has one lists the record's
+    /// scopes nearest first. It may also refuse one person's choice here (<c>refused</c>), for a limit on days, say.
+    /// </para>
+    /// </summary>
+    public static async Task<IResult> ApproversAsync(string id, WorkflowApproversRequest? asked,
+        WorkflowApproversGuard guard, LeaveWorkflowRecords records, LeaveDbContext db, CancellationToken ct)
+    {
+        var check = await guard.CheckAsync(LeaveModule.Declared, new(LeaveModule.ApproveAction, 1, id, asked), records, ct);
+        if (check.Refusal is { } refusal) return refusal.ToResult();
+        var accepted = check.Accepted!;
+
+        var request = await db.Requests.AsNoTracking().SingleAsync(r => r.Id == accepted.Record.Id, ct);
+        return Results.Ok(accepted.Answer(
+            [[LeaveModule.Scope(request.Department)]],
+            request.Approver.Length > 0 ? request.Approver : null,
+            LeaveRequests.MayNotDecide(request)));
     }
 
     /// <summary>The confirm route of the events <c>submitted</c> (start) and <c>withdrawn</c> (signal).</summary>
@@ -107,9 +130,7 @@ public static class LeaveWorkflow
             }
         }
 
-        var payload = starts
-            ? JsonSerializer.SerializeToElement(new { approver = request.Approver, version = request.Version })
-            : JsonSerializer.SerializeToElement(new { version = request.Version });
+        var payload = JsonSerializer.SerializeToElement(new { version = request.Version });
         return Results.Ok(new WorkflowEventConfirmation(
             starts ? occurrence.RunId! : accepted.Request.RunId,
             accepted.Record.ToString(),

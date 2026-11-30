@@ -1,6 +1,6 @@
 {
   "definitionId": "leave-request",
-  "version": 1,
+  "version": 2,
   "name": "Leave request",
   "root": {
     "type": "Elsa.Flowchart",
@@ -25,7 +25,7 @@
         "id": "ask",
         "nodeId": "flow:ask",
         "name": "ask",
-        "userId": { "typeName": "String", "expression": { "type": "Input", "value": "approver" } },
+        "approversOf": { "typeName": "String", "expression": { "type": "Literal", "value": "approve" } },
         "title": { "typeName": "String", "expression": { "type": "Literal", "value": "Leave request: approve or reject?" } },
         "titleAr": { "typeName": "String", "expression": { "type": "Literal", "value": "طلب إجازة: اعتماد أم رفض؟" } },
         "message": { "typeName": "String", "expression": { "type": "Literal", "value": "Open the leave request for its dates and reason, then answer." } },
@@ -35,28 +35,26 @@
           "typeName": "String",
           "expression": { "type": "Literal", "value": "{\"approve\":{\"en\":\"Approve\",\"ar\":\"اعتماد\"},\"reject\":{\"en\":\"Reject\",\"ar\":\"رفض\",\"destructive\":true}}" }
         },
-        "metadata": { "designer": { "position": { "x": 240, "y": 0 } }, "displayText": "Ask the approver" }
+        "metadata": { "designer": { "position": { "x": 240, "y": 0 } }, "displayText": "Ask who may approve" }
       },
       {
-        "type": "SoftSquare.Providers.Actions.leave.decide",
+        "type": "SoftSquare.Providers.Actions.leave.approve",
         "version": 1,
         "id": "approve",
         "nodeId": "flow:approve",
         "name": "approve",
         "decisionStep": { "typeName": "String", "expression": { "type": "Literal", "value": "ask" } },
         "decisionChoice": { "typeName": "String", "expression": { "type": "Literal", "value": "approve" } },
-        "in:result": { "typeName": "String", "expression": { "type": "Literal", "value": "approved" } },
         "metadata": { "designer": { "position": { "x": 520, "y": -60 } }, "displayText": "Record the approval" }
       },
       {
-        "type": "SoftSquare.Providers.Actions.leave.decide",
+        "type": "SoftSquare.Providers.Actions.leave.reject",
         "version": 1,
         "id": "reject",
         "nodeId": "flow:reject",
         "name": "reject",
         "decisionStep": { "typeName": "String", "expression": { "type": "Literal", "value": "ask" } },
         "decisionChoice": { "typeName": "String", "expression": { "type": "Literal", "value": "reject" } },
-        "in:result": { "typeName": "String", "expression": { "type": "Literal", "value": "rejected" } },
         "metadata": { "designer": { "position": { "x": 520, "y": 80 } }, "displayText": "Record the rejection" }
       },
       {

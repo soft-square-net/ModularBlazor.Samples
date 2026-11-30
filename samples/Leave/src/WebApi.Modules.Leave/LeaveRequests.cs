@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
+using soft.square.net.WebApi.Contracts.Decisions;
 using soft.square.net.WebApi.Contracts.Messaging;
 using soft.square.net.WebApi.Contracts.Runs;
 using soft.square.net.WebApi.Contracts.Security;
@@ -7,14 +8,15 @@ using soft.square.net.WebApi.Contracts.Workflows;
 
 namespace soft.square.net.WebApi.Modules.Leave;
 
-public sealed record NewLeaveRequest(string Department, string Approver, DateOnly From, DateOnly To, string? Reason = null);
+/// <param name="Approver">Optional: whom to tell first. Others who may approve in the department may still decide.</param>
+public sealed record NewLeaveRequest(string Department, string? Approver, DateOnly From, DateOnly To, string? Reason = null);
 
 public sealed record LeaveRequestDto(
-    string Id, string Department, string RequestedBy, string Approver, DateOnly From, DateOnly To, string? Reason,
+    string Id, string Department, string RequestedBy, string? Approver, DateOnly From, DateOnly To, string? Reason,
     string State, long Version, string? RunId, string? DecidedBy, string? DecisionNote, DateTimeOffset CreatedAt)
 {
-    public static LeaveRequestDto Of(LeaveRequest r) => new(r.Id, r.Department, r.RequestedBy, r.Approver, r.From, r.To,
-        r.Reason, r.State, r.Version, r.RunId, r.DecidedBy, r.DecisionNote, r.CreatedAt);
+    public static LeaveRequestDto Of(LeaveRequest r) => new(r.Id, r.Department, r.RequestedBy,
+        r.Approver.Length > 0 ? r.Approver : null, r.From, r.To, r.Reason, r.State, r.Version, r.RunId, r.DecidedBy, r.DecisionNote, r.CreatedAt);
 }
 
 /// <summary>Why a person's request was refused, with the status to answer.</summary>
@@ -24,7 +26,8 @@ public sealed record LeaveProblem(int Status, string Detail);
 /// What people do with leave requests. A change that workflows care about saves its occurrence and its notice (in the
 /// outbox) with it, in one transaction.
 /// </summary>
-public sealed partial class LeaveRequests(LeaveDbContext db, IAccessScopes access, IIntegrationEvents events, TimeProvider? clock = null)
+public sealed partial class LeaveRequests(
+    LeaveDbContext db, IAccessScopes access, IGrantStore grants, IIntegrationEvents events, TimeProvider? clock = null)
 {
     private TimeProvider Clock => clock ?? TimeProvider.System;
 
@@ -39,16 +42,15 @@ public sealed partial class LeaveRequests(LeaveDbContext db, IAccessScopes acces
             return Refused(403, "You may not file leave requests in this department.");
         if (wanted.To < wanted.From) return Refused(400, "to is before from.");
         if (wanted.Reason?.Length > 500) return Refused(400, "reason: at most 500 characters.");
-        if (!RunRecordRef.IsSafeId(wanted.Approver) || wanted.Approver == me || wanted.Approver == access.ActorId
-            || !await access.UserHasPermissionAsync(wanted.Approver, LeaveModule.Approve, scopes, ct))
-            return Refused(400, "approver: someone else who may approve leave in this department.");
 
         var request = new LeaveRequest
         {
             Id = NewId(), Department = department, RequestedBy = me, RequestedByActor = access.ActorId,
-            Approver = wanted.Approver, From = wanted.From, To = wanted.To, Reason = wanted.Reason,
+            Approver = wanted.Approver ?? "", From = wanted.From, To = wanted.To, Reason = wanted.Reason,
             CreatedAt = Clock.GetUtcNow()
         };
+        if (request.Approver.Length > 0 && !await MayBeNamedAsync(request, ct))
+            return Refused(400, "approver: someone else who may approve leave in this department, or nobody.");
         db.Requests.Add(request);
         Announce(request, LeaveModule.Submitted);
         await db.SaveChangesAsync(ct);
@@ -89,6 +91,21 @@ public sealed partial class LeaveRequests(LeaveDbContext db, IAccessScopes acces
         if (access.UserId is not { } me) return [];
         var mine = await db.Requests.AsNoTracking().Where(r => r.RequestedBy == me).ToListAsync(ct);
         return [.. mine.OrderByDescending(r => r.CreatedAt).Select(LeaveRequestDto.Of)];
+    }
+
+    /// <summary>Who never decides about the request: its requester, and whoever filed it while acting as them.</summary>
+    internal static IReadOnlyList<string> MayNotDecide(LeaveRequest request) =>
+        [.. new[] { request.RequestedBy, request.RequestedByActor }.OfType<string>().Distinct()];
+
+    // The rule the engine applies to an answer, so that nobody is named who could not give one: a grant for the whole
+    // tenant does not count there, which IAccessScopes.UserHasPermissionAsync does not tell apart.
+    private async Task<bool> MayBeNamedAsync(LeaveRequest request, CancellationToken ct)
+    {
+        if (!RunRecordRef.IsSafeId(request.Approver)) return false;
+        var rule = new ApproverRule(LeaveModule.Approve, [[LeaveModule.Scope(request.Department)]])
+            { Excluded = MayNotDecide(request) };
+        return ApproverAccess.Qualifies(
+            rule, await grants.ListAsync(request.Approver, null, ct), request.Approver, Clock.GetUtcNow());
     }
 
     private void Announce(LeaveRequest request, string happening)
