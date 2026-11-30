@@ -1,0 +1,105 @@
+{
+  "definitionId": "leave-request",
+  "version": 1,
+  "name": "Leave request",
+  "root": {
+    "type": "Elsa.Flowchart",
+    "version": 1,
+    "id": "flow",
+    "nodeId": "flow",
+    "name": "flow",
+    "metadata": {},
+    "customProperties": {},
+    "activities": [
+      {
+        "type": "Elsa.Start",
+        "version": 1,
+        "id": "start",
+        "nodeId": "flow:start",
+        "name": "start",
+        "metadata": { "designer": { "position": { "x": 0, "y": 120 } }, "displayText": "Start" }
+      },
+      {
+        "type": "Platform.AskUser",
+        "version": 1,
+        "id": "ask",
+        "nodeId": "flow:ask",
+        "name": "ask",
+        "userId": { "typeName": "String", "expression": { "type": "Input", "value": "approver" } },
+        "title": { "typeName": "String", "expression": { "type": "Literal", "value": "Leave request: approve or reject?" } },
+        "titleAr": { "typeName": "String", "expression": { "type": "Literal", "value": "طلب إجازة: اعتماد أم رفض؟" } },
+        "message": { "typeName": "String", "expression": { "type": "Literal", "value": "Open the leave request for its dates and reason, then answer." } },
+        "messageAr": { "typeName": "String", "expression": { "type": "Literal", "value": "افتح طلب الإجازة للاطلاع على التواريخ والسبب، ثم أجب." } },
+        "choices": { "typeName": "String[]", "expression": { "type": "Object", "value": "[\"approve\",\"reject\"]" } },
+        "choiceLabels": {
+          "typeName": "String",
+          "expression": { "type": "Literal", "value": "{\"approve\":{\"en\":\"Approve\",\"ar\":\"اعتماد\"},\"reject\":{\"en\":\"Reject\",\"ar\":\"رفض\",\"destructive\":true}}" }
+        },
+        "metadata": { "designer": { "position": { "x": 240, "y": 0 } }, "displayText": "Ask the approver" }
+      },
+      {
+        "type": "SoftSquare.Providers.Actions.leave.decide",
+        "version": 1,
+        "id": "approve",
+        "nodeId": "flow:approve",
+        "name": "approve",
+        "decisionStep": { "typeName": "String", "expression": { "type": "Literal", "value": "ask" } },
+        "decisionChoice": { "typeName": "String", "expression": { "type": "Literal", "value": "approve" } },
+        "in:result": { "typeName": "String", "expression": { "type": "Literal", "value": "approved" } },
+        "metadata": { "designer": { "position": { "x": 520, "y": -60 } }, "displayText": "Record the approval" }
+      },
+      {
+        "type": "SoftSquare.Providers.Actions.leave.decide",
+        "version": 1,
+        "id": "reject",
+        "nodeId": "flow:reject",
+        "name": "reject",
+        "decisionStep": { "typeName": "String", "expression": { "type": "Literal", "value": "ask" } },
+        "decisionChoice": { "typeName": "String", "expression": { "type": "Literal", "value": "reject" } },
+        "in:result": { "typeName": "String", "expression": { "type": "Literal", "value": "rejected" } },
+        "metadata": { "designer": { "position": { "x": 520, "y": 80 } }, "displayText": "Record the rejection" }
+      },
+      {
+        "type": "SoftSquare.Providers.Signals.leave.withdrawn",
+        "version": 1,
+        "id": "withdrawn",
+        "nodeId": "flow:withdrawn",
+        "name": "withdrawn",
+        "metadata": { "designer": { "position": { "x": 240, "y": 240 } }, "displayText": "Withdrawn by the requester" }
+      },
+      {
+        "type": "Elsa.Finish",
+        "version": 1,
+        "id": "approved-end",
+        "nodeId": "flow:approved-end",
+        "name": "approved-end",
+        "metadata": { "designer": { "position": { "x": 820, "y": -60 } }, "displayText": "Finish: approved" }
+      },
+      {
+        "type": "Elsa.Finish",
+        "version": 1,
+        "id": "rejected-end",
+        "nodeId": "flow:rejected-end",
+        "name": "rejected-end",
+        "metadata": { "designer": { "position": { "x": 820, "y": 80 } }, "displayText": "Finish: rejected" }
+      },
+      {
+        "type": "Elsa.Finish",
+        "version": 1,
+        "id": "withdrawn-end",
+        "nodeId": "flow:withdrawn-end",
+        "name": "withdrawn-end",
+        "metadata": { "designer": { "position": { "x": 820, "y": 240 } }, "displayText": "Finish: withdrawn" }
+      }
+    ],
+    "connections": [
+      { "source": { "activity": "start", "port": "Done" }, "target": { "activity": "ask", "port": "In" } },
+      { "source": { "activity": "start", "port": "Done" }, "target": { "activity": "withdrawn", "port": "In" } },
+      { "source": { "activity": "ask", "port": "approve" }, "target": { "activity": "approve", "port": "In" } },
+      { "source": { "activity": "ask", "port": "reject" }, "target": { "activity": "reject", "port": "In" } },
+      { "source": { "activity": "approve", "port": "approved" }, "target": { "activity": "approved-end", "port": "In" } },
+      { "source": { "activity": "reject", "port": "rejected" }, "target": { "activity": "rejected-end", "port": "In" } },
+      { "source": { "activity": "withdrawn", "port": "Done" }, "target": { "activity": "withdrawn-end", "port": "In" } }
+    ]
+  }
+}

@@ -6,6 +6,8 @@
   <Project Path="samples/Inventory/src/WebApi.Modules.Inventory.Client/WebApi.Modules.Inventory.Client.csproj" />
   <Project Path="samples/Inventory/src/WebApi.Modules.Inventory.Domain/WebApi.Modules.Inventory.Domain.csproj" />
   <Project Path="samples/Inventory/src/WebApi.Modules.Inventory.Infrastructure/WebApi.Modules.Inventory.Infrastructure.csproj" />
+  <Project Path="samples/Leave/src/WebApi.Modules.Leave/WebApi.Modules.Leave.csproj" />
+  <Project Path="samples/Leave/tests/WebApi.Modules.Leave.Tests/WebApi.Modules.Leave.Tests.csproj" />
   <Project Path="samples/Pulse/src/WebApi.Modules.Pulse.Client/WebApi.Modules.Pulse.Client.csproj" />
   <Project Path="samples/Pulse/src/WebApi.Modules.Pulse/WebApi.Modules.Pulse.csproj" />
   <Project Path="samples/Reports/src/Module.Reports/Module.Reports.csproj" />

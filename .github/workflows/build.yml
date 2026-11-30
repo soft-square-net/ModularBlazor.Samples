@@ -1,5 +1,5 @@
 # Builds every sample against the platform's packages (soft-square-net GitHub Packages feed, version pinned in
-# global.json) and keeps each sample's build output as an artifact.
+# global.json), runs the tests there are, and keeps each sample's build output as an artifact.
 name: Build
 
 on:
@@ -29,6 +29,9 @@ jobs:
 
       - name: Build
         run: dotnet build ModularBlazor.Samples.slnx -c Release
+
+      - name: Test
+        run: dotnet test samples/Leave/tests/WebApi.Modules.Leave.Tests -c Release --no-build
 
       - uses: actions/upload-artifact@v4
         with:

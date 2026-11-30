@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="soft.square.net.ModularBlazor.Module.Sdk" />
+
+  <!--
+    Leave sample module: a workflow provider outside the newsroom (domain "hr"). One project: IRuntimeModule, its
+    routes, the tenant DbContext with the integration outbox and its migrations, and one default workflow.
+    Zip this project's build output (bin/<Configuration>/net10.0, which holds Workflows/) and upload it to
+    POST /api/admin/modules.
+  -->
+
+  <PropertyGroup>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <ModuleUsesData>true</ModuleUsesData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The default workflow the manifest names: it has to be in the module's package, under the same path. -->
+    <None Include="Workflows\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
