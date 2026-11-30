@@ -60,6 +60,7 @@ public sealed class LeaveHost : IAsyncDisposable
         services.AddScoped<IAuthorizationHandler, PermissionHandler>();
         services.AddScoped<ITenantContext, HeaderTenant>();
         services.AddScoped<IAccessScopes, TestAccess>();
+        services.AddScoped<IGrantStore, TestGrantStore>();
         services.AddSingleton<IWorkflowIdentities, HrIdentity>();
         services.AddDbContext<LeaveDbContext>(options => options.UseSqlite($"Data Source={_database};Default Timeout=30"));
         services.AddScoped<IIntegrationEvents, OutboxRows>();
@@ -115,7 +116,7 @@ public sealed class LeaveHost : IAsyncDisposable
         return await client.SendAsync(request);
     }
 
-    public Task<HttpResponseMessage> FileAsync(string requester = Employee, string approver = Manager,
+    public Task<HttpResponseMessage> FileAsync(string requester = Employee, string? approver = Manager,
         string department = Department, string tenant = Tenant) =>
         SendAsync(HttpMethod.Post, "requests", requester,
             new NewLeaveRequest(department, approver, new(2027, 1, 4), new(2027, 1, 8), "Family"), tenant);
@@ -154,13 +155,17 @@ public sealed class LeaveHost : IAsyncDisposable
     public static string NewRunId() => "wr" + Guid.NewGuid().ToString("n");
 
     public static WorkflowCommandEnvelope Decision(LeaveRequestDto request, string runId, string person = Manager,
-        string result = "approved", long version = 1) =>
+        long version = 1, string? note = null) =>
         new(Guid.NewGuid().ToString("n"), runId, $"leave:request:{request.Id}", request.Department, version,
-            new(person, "task1"), JsonSerializer.SerializeToElement(new { result }));
+            new(person, "task1"), note is null ? null : JsonSerializer.SerializeToElement(new { note }));
 
     public Task<HttpResponseMessage> CommandAsync(WorkflowCommandEnvelope command, string caller = Engine,
+        string tenant = Tenant, string action = LeaveModule.ApproveAction) =>
+        SendAsync(HttpMethod.Post, $"workflow/requests/{command.Record.Split(':')[2]}/{action}", caller, command, tenant);
+
+    public Task<HttpResponseMessage> ApproversAsync(WorkflowApproversRequest asked, string caller = Engine,
         string tenant = Tenant) =>
-        SendAsync(HttpMethod.Post, $"workflow/requests/{command.Record.Split(':')[2]}/decide", caller, command, tenant);
+        SendAsync(HttpMethod.Post, $"workflow/requests/{asked.Record.Split(':')[2]}/approvers", caller, asked, tenant);
 
     public Task<LeaveRequest> ReadAsync(string id) =>
         InDatabaseAsync(db => db.Requests.AsNoTracking().SingleAsync(r => r.Id == id));
@@ -223,6 +228,27 @@ public sealed class LeaveHost : IAsyncDisposable
                 .Any(scope => scope == AccessScope.Tenant || resourceScopes.Contains(scope)));
     }
 
+    /// <summary>The platform's grant store, for the one thing the module does with it: reading a user's grants.</summary>
+    private sealed class TestGrantStore(ITenantContext tenant, Grants grants) : IGrantStore
+    {
+        public Task<IReadOnlyList<AccessGrant>> ListAsync(string? userId = null, string? source = null,
+            CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<AccessGrant>>([.. grants.Of(tenant.Tenant!.Id, userId!).Select(g =>
+                new AccessGrant(Guid.NewGuid(), tenant.Tenant!.Id, userId!, g.Permission, g.Scope, null, null,
+                    GrantSources.Standing, DateTimeOffset.UtcNow, null))]);
+
+        public Task<AccessGrant> AddAsync(NewGrant grant, string source = GrantSources.Standing,
+            CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<bool> RevokeAsync(Guid id, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<int> EndAsync(string userId, string source, DateTimeOffset at, CancellationToken ct = default) =>
+            throw new NotSupportedException();
+
+        public Task ReplaceSourceAsync(string source, IReadOnlyCollection<NewGrant> grants1,
+            CancellationToken ct = default) => throw new NotSupportedException();
+    }
+
     private sealed class PermissionHandler(IAccessScopes access) : AuthorizationHandler<PermissionRequirement>
     {
         protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context,
@@ -266,6 +292,9 @@ public sealed class Grants
         foreach (var key in _all.Keys.Where(k => k.Tenant == tenant && k.User == user && k.Permission == permission))
             _all.TryRemove(key, out _);
     }
+
+    public IEnumerable<(string Permission, string Scope)> Of(string tenant, string user) =>
+        _all.Keys.Where(k => k.Tenant == tenant && k.User == user).Select(k => (k.Permission, k.Scope));
 
     public IEnumerable<string> Scopes(string tenant, string? user, string permission) =>
         _all.Keys.Where(k => k.Tenant == tenant && k.User == user && k.Permission == permission).Select(k => k.Scope);

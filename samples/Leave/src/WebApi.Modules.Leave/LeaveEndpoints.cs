@@ -50,14 +50,23 @@ public sealed class LeaveEndpoints : ICarterModule
             .RequireAuthorization();
 
         // The workflow engine of the domain "hr". The permission is the first gate; the guards make the real checks.
-        app.MapPost("/workflow/requests/{id}/decide", (string id, WorkflowCommandEnvelope command,
-                    WorkflowCommandGuard guard, LeaveWorkflowRecords records, LeaveDbContext db, CancellationToken ct) =>
-                LeaveWorkflow.DecideAsync(id, command, guard, records, db, ct))
+        foreach (var action in new[] { LeaveModule.ApproveAction, LeaveModule.RejectAction })
+            MapDecision(app, action);
+
+        app.MapPost("/workflow/requests/{id}/approvers", (string id, WorkflowApproversRequest asked,
+                    WorkflowApproversGuard guard, LeaveWorkflowRecords records, LeaveDbContext db, CancellationToken ct) =>
+                LeaveWorkflow.ApproversAsync(id, asked, guard, records, db, ct))
             .RequirePermission(LeaveModule.Command);
 
         foreach (var happening in new[] { LeaveModule.Submitted, LeaveModule.Withdrawn })
             MapConfirm(app, happening);
     }
+
+    private static void MapDecision(IEndpointRouteBuilder app, string action) =>
+        app.MapPost($"/workflow/requests/{{id}}/{action}", (string id, WorkflowCommandEnvelope command,
+                    WorkflowCommandGuard guard, LeaveWorkflowRecords records, LeaveDbContext db, CancellationToken ct) =>
+                LeaveWorkflow.DecideAsync(action, id, command, guard, records, db, ct))
+            .RequirePermission(LeaveModule.Command);
 
     private static void MapConfirm(IEndpointRouteBuilder app, string happening) =>
         app.MapPost($"/workflow/requests/{{id}}/{happening}", (string id, WorkflowEventConfirmRequest asked,

@@ -10,8 +10,8 @@ namespace soft.square.net.WebApi.Modules.Leave;
 
 /// <summary>
 /// Sample workflow provider outside the newsroom. A person files a leave request; the module tells the workflows of the
-/// domain <c>hr</c>; the workflow asks the request's approver; the module carries out the answer, after checking for
-/// itself who sent it and whose decision it is. The workflow engine needs no change for any of it.
+/// domain <c>hr</c>; the workflow asks whoever may approve the request; the module says who that is, and carries out the
+/// answer after checking for itself who sent it and whose decision it is. Nothing in the engine is specific to leave.
 /// </summary>
 public sealed class LeaveModule : IRuntimeModule
 {
@@ -28,7 +28,12 @@ public sealed class LeaveModule : IRuntimeModule
     /// <summary>See and decide the leave requests of a department.</summary>
     public const string Approve = "leave.request.approve";
 
-    public const string Decide = "decide";
+    /// <summary>
+    /// Two actions rather than one with the result as input: a workflow cannot then record an approval for a person who
+    /// answered "reject" by mapping a wrong value.
+    /// </summary>
+    public const string ApproveAction = "approve";
+    public const string RejectAction = "reject";
     public const string Submitted = "submitted";
     public const string Withdrawn = "withdrawn";
 
@@ -41,7 +46,7 @@ public sealed class LeaveModule : IRuntimeModule
     /// </summary>
     public static string Scope(string department) => AccessScope.Of("department", department);
 
-    public static ModuleManifest Declared { get; } = new(Id, "Leave", "1.0.0", Id)
+    public static ModuleManifest Declared { get; } = new(Id, "Leave", "1.1.0", Id)
     {
         Description = "Sample: leave requests, decided through a workflow of the domain 'hr'.",
         Permissions =
@@ -56,49 +61,24 @@ public sealed class LeaveModule : IRuntimeModule
             RecordTypes = [new(RecordType, Titles("Leave request", "طلب إجازة"))],
             Actions =
             [
-                new(Decide, 1, RecordType, "workflow/requests/{id}/decide",
-                    Titles("Decide the leave request", "البت في طلب الإجازة"),
-                    [
-                        new("approved", Titles("Approved", "معتمدة")),
-                        new("rejected", Titles("Rejected", "مرفوضة"))
-                    ])
+                Decision(ApproveAction, "approved", Titles("Approve the leave request", "اعتماد طلب الإجازة"),
+                    Titles("Approved", "معتمدة")) with
                 {
-                    DecisionPermission = Approve,
-                    DecisionRequired = true,
-                    InputSchema = Schema("""
-                        {
-                          "type": "object",
-                          "required": ["result"],
-                          "properties": {
-                            "result": {
-                              "enum": ["approved", "rejected"],
-                              "x-titles": { "en": "Result", "ar": "النتيجة" },
-                              "x-enumTitles": {
-                                "approved": { "en": "Approved", "ar": "معتمدة" },
-                                "rejected": { "en": "Rejected", "ar": "مرفوضة" }
-                              }
-                            },
-                            "note": { "type": "string", "maxLength": 500, "x-titles": { "en": "Note", "ar": "ملاحظة" } }
-                          }
-                        }
-                        """)
-                }
+                    // Who may decide: "Ask user" in a workflow names this action ("Approvers of this record").
+                    ApproversPath = "workflow/requests/{id}/approvers"
+                },
+                Decision(RejectAction, "rejected", Titles("Reject the leave request", "رفض طلب الإجازة"),
+                    Titles("Rejected", "مرفوضة"))
             ],
             Events =
             [
                 new(Submitted, 1, RecordType, WorkflowEventKinds.Start, "workflow/requests/{id}/submitted",
                     Titles("Leave requested", "طُلبت إجازة"))
                 {
-                    // "version" is how the engine learns which version of the record its first command acts on.
+                    // "version" is how the engine learns which version of the record its first command acts on. Who
+                    // approves is not here: the engine asks the approvers route when it needs to know.
                     PayloadSchema = Schema("""
-                        {
-                          "type": "object",
-                          "required": ["approver", "version"],
-                          "properties": {
-                            "approver": { "type": "string", "maxLength": 128 },
-                            "version": { "type": "integer" }
-                          }
-                        }
+                        { "type": "object", "required": ["version"], "properties": { "version": { "type": "integer" } } }
                         """)
                 },
                 new(Withdrawn, 1, RecordType, WorkflowEventKinds.Signal, "workflow/requests/{id}/withdrawn",
@@ -109,7 +89,7 @@ public sealed class LeaveModule : IRuntimeModule
                         """)
                 }
             ],
-            DefaultWorkflows = ["Workflows/leave-request.v1.json"]
+            DefaultWorkflows = ["Workflows/leave-request.v2.json"]
         }
     };
 
@@ -121,6 +101,23 @@ public sealed class LeaveModule : IRuntimeModule
         services.AddIntegrationEvents<LeaveDbContext>(options => options.Source = Id);
         services.AddLeaveServices();
     }
+
+    /// <summary>An action that records a person's decision. Both need the same permission.</summary>
+    private static WorkflowActionDefinition Decision(string key, string outcome, Dictionary<string, string> titles,
+        Dictionary<string, string> outcomeTitles) =>
+        new(key, 1, RecordType, $"workflow/requests/{{id}}/{key}", titles, [new(outcome, outcomeTitles)])
+        {
+            DecisionPermission = Approve,
+            DecisionRequired = true,
+            InputSchema = Schema("""
+                {
+                  "type": "object",
+                  "properties": {
+                    "note": { "type": "string", "maxLength": 500, "x-titles": { "en": "Note", "ar": "ملاحظة" } }
+                  }
+                }
+                """)
+        };
 
     private static Dictionary<string, string> Titles(string en, string ar) => new() { ["en"] = en, ["ar"] = ar };
 
@@ -141,6 +138,7 @@ public static class LeaveServices
         services.AddScoped<LeaveWorkflowRecords>();
         services.AddScoped<WorkflowCommandGuard>();
         services.AddScoped<WorkflowEventGuard>();
+        services.AddScoped<WorkflowApproversGuard>();
         return services;
     }
 }
