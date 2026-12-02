@@ -8,7 +8,8 @@ namespace soft.square.net.SeoFlow.Golden.Tests;
 
 /// <summary>
 /// What the golden files render: the starter fields as the DynamicFields API serves them (Fixtures/starter-fields.json,
-/// <c>GET /api/dynamicfields/fields/{key}/versions/1</c> of each starter field), a sample content of every field in
+/// <c>GET /api/dynamicfields/fields/{key}/versions/{latest}</c> of each starter field: the post kinds at version 2, whose
+/// blocks sit in one <c>block.body</c>), a sample content of every field in
 /// English and Arabic, the images, files, concepts and authors those samples name, and the page they are shown on.
 /// </summary>
 public static class Samples
@@ -17,7 +18,7 @@ public static class Samples
 
     public static RenderField Field(string key) => Fields.Single(f => f.Key == key);
 
-    /// <summary>Every starter field at version 1; displays come from the renderer's starter library (no tenant display).</summary>
+    /// <summary>Every starter field at its latest version; displays come from the renderer's starter library (no tenant display).</summary>
     public static RenderCatalog Catalog()
     {
         var catalog = new RenderCatalog();
@@ -38,7 +39,8 @@ public static class Samples
 
     /// <summary>
     /// A sample content of a field in a language: every value the field has (but members, which need a directory, and the
-    /// seo group's own overrides, so the head shows what it derives), and one child of each kind the field accepts.
+    /// seo group's own overrides, so the head shows what it derives), and one child of each kind the field accepts. A post's
+    /// blocks are under its body, so blocks are two levels down.
     /// </summary>
     public static RenderContent Content(string fieldKey, string culture, int depth = 0, string id = "root")
     {
@@ -48,7 +50,7 @@ public static class Samples
             if (Value(field, p, culture) is { } v) values[p.Key] = v;
 
         List<RenderContent>? children = null;
-        if (field.Children is { Count: > 0 } rules && depth < 2)
+        if (field.Children is { Count: > 0 } rules && depth < 3)
         {
             children = [];
             var n = 0;
@@ -61,7 +63,7 @@ public static class Samples
             }
         }
 
-        return new RenderContent(fieldKey, 1, JsonSerializer.SerializeToElement(values), default, children, id);
+        return new RenderContent(fieldKey, field.Version, JsonSerializer.SerializeToElement(values), default, children, id);
     }
 
     private static JsonNode? Value(RenderField field, RenderProperty p, string culture)

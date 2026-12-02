@@ -767,7 +767,7 @@
   },
   {
     "key": "post.article",
-    "version": 1,
+    "version": 2,
     "title": "Article",
     "description": "A general article, made of blocks.",
     "schemaType": "Article",
@@ -1058,44 +1058,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "articleBody"
       }
     ],
     "groups": [
@@ -1114,7 +1081,7 @@
   },
   {
     "key": "post.news",
-    "version": 1,
+    "version": 2,
     "title": "News",
     "description": "A news story, with its dateline.",
     "schemaType": "NewsArticle",
@@ -1426,44 +1393,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "articleBody"
       }
     ],
     "groups": [
@@ -1482,7 +1416,7 @@
   },
   {
     "key": "post.review",
-    "version": 1,
+    "version": 2,
     "title": "Review",
     "description": "A review of a film, a book, a product or a place, with its rating.",
     "schemaType": "Review",
@@ -1795,44 +1729,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "text"
       }
     ],
     "groups": [
@@ -1851,7 +1752,7 @@
   },
   {
     "key": "post.blog",
-    "version": 1,
+    "version": 2,
     "title": "Blog post",
     "description": "A blog post, made of blocks.",
     "schemaType": "BlogPosting",
@@ -2142,44 +2043,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "articleBody"
       }
     ],
     "groups": [
@@ -2198,7 +2066,7 @@
   },
   {
     "key": "post.video",
-    "version": 1,
+    "version": 2,
     "title": "Video",
     "description": "A video as a post of its own, with what search engines need to show it.",
     "schemaType": "VideoObject",
@@ -2532,44 +2400,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "text"
       }
     ],
     "groups": [
@@ -2588,7 +2423,7 @@
   },
   {
     "key": "post.reportage",
-    "version": 1,
+    "version": 2,
     "title": "Reportage",
     "description": "Factual reporting, from the scene or from sources.",
     "schemaType": "ReportageNewsArticle",
@@ -2900,44 +2735,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "articleBody"
       }
     ],
     "groups": [
@@ -2956,7 +2758,7 @@
   },
   {
     "key": "post.photo-story",
-    "version": 1,
+    "version": 2,
     "title": "Photo story",
     "description": "A story told mainly in pictures, with image galleries among its blocks.",
     "schemaType": "Article",
@@ -3247,44 +3049,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "articleBody"
       }
     ],
     "groups": [
@@ -3303,7 +3072,7 @@
   },
   {
     "key": "post.other",
-    "version": 1,
+    "version": 2,
     "title": "Other",
     "description": "A post of no other kind, made of blocks.",
     "schemaType": "Article",
@@ -3594,44 +3363,11 @@
     ],
     "children": [
       {
-        "fieldKey": "block.heading",
+        "fieldKey": "block.body",
         "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.text",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.paragraph",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.quote",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.image",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.video",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.audio",
-        "version": 1,
-        "min": 0
-      },
-      {
-        "fieldKey": "block.gallery",
-        "version": 1,
-        "min": 0
+        "min": 1,
+        "max": 1,
+        "schemaProperty": "articleBody"
       }
     ],
     "groups": [

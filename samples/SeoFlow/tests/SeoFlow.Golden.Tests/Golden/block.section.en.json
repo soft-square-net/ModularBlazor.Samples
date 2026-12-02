@@ -69,6 +69,32 @@
           "sources": [
             "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
           ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
         }
       ],
       "media": [
@@ -102,6 +128,26 @@
         "h4: Pictures"
       ],
       "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
         {
           "tag": "amp-img",
           "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
@@ -224,6 +270,32 @@
           "sources": [
             "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
           ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
         }
       ],
       "media": [
@@ -257,6 +329,26 @@
         "h4: Pictures"
       ],
       "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
         {
           "tag": "amp-img",
           "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",

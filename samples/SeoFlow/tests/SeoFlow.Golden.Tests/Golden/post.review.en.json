@@ -105,7 +105,12 @@
         "h2: The stations",
         "h2: A ride on Line 4",
         "h2: The interview",
-        "h2: Pictures"
+        "h2: Pictures",
+        "h2: The digging",
+        "h3: The stations",
+        "h3: A ride on Line 4",
+        "h3: The interview",
+        "h3: Pictures"
       ],
       "images": [
         {
@@ -160,9 +165,24 @@
           "sources": [
             "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
           ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
         }
       ],
       "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
         "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
         "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
       ],
@@ -214,6 +234,16 @@
             "description": "A new station",
             "caption": "Giza station",
             "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "A new station",
+            "caption": "Giza station",
+            "creditText": "Photo: M. Ali"
           }
         ],
         "author": [
@@ -262,42 +292,6 @@
             "height": 60
           }
         },
-        "citation": {
-          "@type": "Quotation",
-          "text": "It is a great day for the city",
-          "spokenByCharacter": {
-            "@type": "Person",
-            "name": "The minister of transport"
-          },
-          "citation": "https://news.example.test/en/news/minister"
-        },
-        "video": {
-          "@type": "VideoObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
-          "width": 1920,
-          "height": 1080,
-          "encodingFormat": "video/mp4",
-          "name": "A ride on Line 4",
-          "description": "A short description of this part.",
-          "thumbnailUrl": {
-            "@type": "ImageObject",
-            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
-            "width": 1280,
-            "height": 854
-          },
-          "uploadDate": "2026-11-29T18:00:00+02:00",
-          "duration": "PT4M30S",
-          "transcript": "Welcome aboard."
-        },
-        "audio": {
-          "@type": "AudioObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
-          "encodingFormat": "audio/mpeg",
-          "name": "The interview",
-          "description": "A short description of this part.",
-          "duration": "PT4M30S",
-          "transcript": "Welcome aboard."
-        },
         "associatedMedia": [
           {
             "@type": "ImageObject",
@@ -320,7 +314,85 @@
             "creditText": "Photo: M. Ali"
           }
         ],
-        "text": "The stations\n\nRead the timetable before you travel.\n\nLine 4 opened today."
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "It is a great day for the city",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "The minister of transport"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "It is a great day for the city",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "The minister of transport"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "A ride on Line 4",
+            "description": "A short description of this part.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "A ride on Line 4",
+            "description": "A short description of this part.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "The interview",
+            "description": "A short description of this part.",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "The interview",
+            "description": "A short description of this part.",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          }
+        ],
+        "text": "The stations\n\nRead the timetable before you travel.\n\nLine 4 opened today.\n\nThe digging\n\nThe stations\n\nRead the timetable before you travel.\n\nLine 4 opened today."
       }
     },
     "mobile": "same as default (Default tree)",
@@ -364,7 +436,12 @@
         "h2: The stations",
         "h2: A ride on Line 4",
         "h2: The interview",
-        "h2: Pictures"
+        "h2: Pictures",
+        "h2: The digging",
+        "h3: The stations",
+        "h3: A ride on Line 4",
+        "h3: The interview",
+        "h3: Pictures"
       ],
       "images": [
         {
@@ -407,9 +484,21 @@
           "sizes": "(min-width: 960px) 960px, 100vw",
           "layout": "responsive",
           "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
         }
       ],
       "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
         "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
         "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
       ],
@@ -461,6 +550,16 @@
             "description": "A new station",
             "caption": "Giza station",
             "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "A new station",
+            "caption": "Giza station",
+            "creditText": "Photo: M. Ali"
           }
         ],
         "author": [
@@ -509,42 +608,6 @@
             "height": 60
           }
         },
-        "citation": {
-          "@type": "Quotation",
-          "text": "It is a great day for the city",
-          "spokenByCharacter": {
-            "@type": "Person",
-            "name": "The minister of transport"
-          },
-          "citation": "https://news.example.test/en/news/minister"
-        },
-        "video": {
-          "@type": "VideoObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
-          "width": 1920,
-          "height": 1080,
-          "encodingFormat": "video/mp4",
-          "name": "A ride on Line 4",
-          "description": "A short description of this part.",
-          "thumbnailUrl": {
-            "@type": "ImageObject",
-            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
-            "width": 1280,
-            "height": 854
-          },
-          "uploadDate": "2026-11-29T18:00:00+02:00",
-          "duration": "PT4M30S",
-          "transcript": "Welcome aboard."
-        },
-        "audio": {
-          "@type": "AudioObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
-          "encodingFormat": "audio/mpeg",
-          "name": "The interview",
-          "description": "A short description of this part.",
-          "duration": "PT4M30S",
-          "transcript": "Welcome aboard."
-        },
         "associatedMedia": [
           {
             "@type": "ImageObject",
@@ -567,7 +630,85 @@
             "creditText": "Photo: M. Ali"
           }
         ],
-        "text": "The stations\n\nRead the timetable before you travel.\n\nLine 4 opened today."
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "It is a great day for the city",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "The minister of transport"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "It is a great day for the city",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "The minister of transport"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "A ride on Line 4",
+            "description": "A short description of this part.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "A ride on Line 4",
+            "description": "A short description of this part.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "The interview",
+            "description": "A short description of this part.",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "The interview",
+            "description": "A short description of this part.",
+            "duration": "PT4M30S",
+            "transcript": "Welcome aboard."
+          }
+        ],
+        "text": "The stations\n\nRead the timetable before you travel.\n\nLine 4 opened today.\n\nThe digging\n\nThe stations\n\nRead the timetable before you travel.\n\nLine 4 opened today."
       }
     }
   },
