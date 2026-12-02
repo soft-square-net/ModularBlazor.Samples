@@ -1,7 +1,8 @@
 # SeoFlow: the SEO flow, end to end
 
 The modules of the SEO flow working together: Content's posts and publish gate, DynamicFields' post kinds and displays,
-the ContentDesigner studio, Module.Seo's policy, checks and panel, Storage's images, and Impersonation's "Act as".
+the ContentDesigner studio, Module.Seo's policy, checks, panel, keyword links and link graph, Keywords' concepts,
+Taxonomies' terms, Module.Ai's "Suggest with AI", Storage's images, and Impersonation's "Act as".
 This folder has two parts:
 
 - [`playground/`](playground): an Aspire AppHost that runs the platform with those modules, from their own
@@ -25,6 +26,9 @@ sit next to each other in one folder, the *workspace*. By default that is the fo
   Module.DynamicFields/      ModularBlazor.Module.DynamicFields
   Module.ContentDesigner/    ModularBlazor.Module.ContentDesigner
   Module.Seo/                ModularBlazor.Module.Seo
+  Module.Keywords/           ModularBlazor.Module.Keywords
+  Module.Taxonomies/         ModularBlazor.Module.Taxonomies
+  Module.Ai/                 ModularBlazor.Module.Ai
   Module.Storage/            ModularBlazor.Module.Storage
   Module.Impersonation/      ModularBlazor.Module.Impersonation
   Samples/                   this repo
@@ -43,7 +47,11 @@ dotnet run -p:Workspace=D:/src/modularblazor/         # another workspace
 `Playground__ContentDesigner=D:/src/ContentDesigner-fix dotnet run --launch-profile dev`. The AppHost stops with a clear
 message when a build is missing.
 
-It uses the fixed ports of every module playground (identity 5090, WebApi 5080, Blazor client 5070), so stop other
+Module.Ai needs a model. By default the playground starts a fake Ollama on port 5095 (`FakeOllama.cs`). It answers from
+the post's own words and says so in every reason, so "Suggest with AI" runs with no GPU or model download.
+`Playground:Ai=http://localhost:11434` uses a real Ollama instead, and `Playground:Ai=off` leaves Module.Ai out.
+
+It uses the fixed ports of every module playground (identity 5090, WebApi 5080, Blazor client 5070, the fake model 5095), so stop other
 playgrounds first, and stop this one when you are done. Data stays in the Docker volume `seoflow-playground-data` and
 in `playground/.data` (module catalogs and Storage's blobs).
 
@@ -68,10 +76,15 @@ stay in the database:
 | writer, editor | the permissions above | so Act as lists them before they ever signed in |
 | writer | `content.editor` | publishing your own post needs the standing editor right |
 | editor | `content.accept`, `content.assign`, `content.editor` | take a submitted post, review it, and publish one you reviewed |
-| `content-render` (a client) | `dynamicfields.read` | public renders: Content's own service client reads the post's field |
+| `content-render` (a client) | `dynamicfields.read`, `keywords.read`, `taxonomies.read` | public renders: Content's own service client reads the post's field, its concepts (keyword links) and its terms |
 
 `content-render` is a service client the playground registers with a new secret on every start. Content uses it to
-render pages for anonymous readers.
+render pages for anonymous readers. Content's manifest grants those three (ModularBlazor.Module.Content#44); with an
+older Content, write the last two by hand as above or keyword links and concepts are missing from public pages.
+
+The link graph tells internal links from external ones by the site's host: set it once in SEO → profile
+(`Primary host`: `news.example.test`, the playground's `Content:Render:SiteBaseUrl`). With no profile every link is
+external and related posts and the orphan report stay empty.
 
 ### Walking the flow
 
@@ -98,6 +111,31 @@ render pages for anonymous readers.
 Content renders pages for `https://news.example.test` (`Content:Render:SiteBaseUrl`) with AMP on for acme. The pages are
 indexable (`Indexing:Indexable`); outside Production the platform marks them noindex by default.
 
+### Walking phase 2 (SEO rollout wave 8)
+
+Do each step in English and in Arabic (the culture switch, and `culture=ar` on the APIs).
+
+1. **The body.** Upgrade the post kinds to version 2 (DynamicFields → catalog), so a post's blocks sit in one
+   `block.body`. Then run Content's body migration: `POST /api/content/body-migration?dryRun=true`, then
+   `dryRun=false`, then `POST /api/content/body-migration/revert`. Migrated posts render their body, and
+   `body-min-words` counts it.
+2. **Displays, not block templates.** The block-template migration's dry run
+   (`POST /api/contentdesigner/block-templates/migrate-to-displays`) lists what it would move. In the studio,
+   place a block in a view and style it with the canvas toolbar. Properties → Display shows its overrides, which live on
+   the page, and **Save to display draft** moves them into the display's draft.
+3. **Keyword links.** Give a post concepts (Keywords) and choose the link mode in SEO → policy (tag pages or sameAs). The
+   public page links each concept once, to its tag page or to sameAs with `rel="nofollow"`. It never links one inside a
+   heading, a link, a quote or a caption.
+4. **The link graph.** Publish two posts that link to each other and share concepts.
+   `GET /api/seo/related?concept=<id>` lists them, `GET /api/seo/reports/orphans` lists posts no one links to, and each
+   answer carries "could link here".
+5. **Suggestions.** The SEO panel lists suggested concepts with their reasons, with Add and Dismiss. In Edit values,
+   DynamicFields' Keyword picker shows the same suggestions as chips. A new name opens create-concept. **Suggest with
+   AI** asks the model on request; it is hidden when the tenant turns Keywords off at `/ai`.
+6. **Checks before publishing.** Save a display draft in DynamicFields (do not publish it). The studio's SEO panel checks
+   with the drafts (`displays: "draft"`), so the change shows there first, while the public page and the publish gate
+   still check what readers get. Delete the draft afterwards.
+
 ## Golden files
 
 `tests/SeoFlow.Golden.Tests` renders every display of DynamicFields.Rendering's starter library. It uses the published
@@ -116,7 +154,9 @@ package, the same one Content and Module.Seo pin:
 - Open Graph, X and JSON-LD.
 
 The fields are `Fixtures/starter-fields.json`, the starter fields as the DynamicFields API serves them
-(`GET /api/dynamicfields/fields/{key}/versions/1`). Refresh it when the starter library changes.
+(`GET /api/dynamicfields/fields/{key}/versions/{latest}`, nulls left out). The post kinds are at version 2, where a
+post's blocks sit in one `block.body`, so the samples put a section and every block under the body. Refresh it when the
+starter library changes.
 
 ```bash
 dotnet test samples/SeoFlow/tests/SeoFlow.Golden.Tests

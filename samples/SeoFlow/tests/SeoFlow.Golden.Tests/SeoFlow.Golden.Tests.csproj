@@ -12,7 +12,7 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <!-- Keep in step with what Content and Module.Seo pin. -->
-    <DynamicFieldsRenderingVersion>1.0.0-preview.1</DynamicFieldsRenderingVersion>
+    <DynamicFieldsRenderingVersion>1.0.0-preview.2</DynamicFieldsRenderingVersion>
   </PropertyGroup>
 
   <ItemGroup>

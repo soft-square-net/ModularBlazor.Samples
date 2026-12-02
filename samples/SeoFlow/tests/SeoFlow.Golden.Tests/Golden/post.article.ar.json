@@ -105,7 +105,12 @@
         "h2: المحطات",
         "h2: جولة في الخط الرابع",
         "h2: المقابلة",
-        "h2: صور"
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
       ],
       "images": [
         {
@@ -160,9 +165,24 @@
           "sources": [
             "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
           ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
         }
       ],
       "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
         "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
         "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
       ],
@@ -214,6 +234,16 @@
             "description": "محطة جديدة",
             "caption": "محطة الجيزة",
             "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
           }
         ],
         "author": [
@@ -252,42 +282,6 @@
             "height": 60
           }
         },
-        "citation": {
-          "@type": "Quotation",
-          "text": "إنه يوم عظيم للمدينة",
-          "spokenByCharacter": {
-            "@type": "Person",
-            "name": "وزير النقل"
-          },
-          "citation": "https://news.example.test/en/news/minister"
-        },
-        "video": {
-          "@type": "VideoObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
-          "width": 1920,
-          "height": 1080,
-          "encodingFormat": "video/mp4",
-          "name": "جولة في الخط الرابع",
-          "description": "وصف قصير لهذا الجزء.",
-          "thumbnailUrl": {
-            "@type": "ImageObject",
-            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
-            "width": 1280,
-            "height": 854
-          },
-          "uploadDate": "2026-11-29T18:00:00+02:00",
-          "duration": "PT4M30S",
-          "transcript": "أهلا بكم."
-        },
-        "audio": {
-          "@type": "AudioObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
-          "encodingFormat": "audio/mpeg",
-          "name": "المقابلة",
-          "description": "وصف قصير لهذا الجزء.",
-          "duration": "PT4M30S",
-          "transcript": "أهلا بكم."
-        },
         "associatedMedia": [
           {
             "@type": "ImageObject",
@@ -310,7 +304,85 @@
             "creditText": "Photo: M. Ali"
           }
         ],
-        "articleBody": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "articleBody": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
       }
     },
     "mobile": "same as default (Default tree)",
@@ -354,7 +426,12 @@
         "h2: المحطات",
         "h2: جولة في الخط الرابع",
         "h2: المقابلة",
-        "h2: صور"
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
       ],
       "images": [
         {
@@ -397,9 +474,21 @@
           "sizes": "(min-width: 960px) 960px, 100vw",
           "layout": "responsive",
           "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
         }
       ],
       "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
         "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
         "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
       ],
@@ -451,6 +540,16 @@
             "description": "محطة جديدة",
             "caption": "محطة الجيزة",
             "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
           }
         ],
         "author": [
@@ -489,42 +588,6 @@
             "height": 60
           }
         },
-        "citation": {
-          "@type": "Quotation",
-          "text": "إنه يوم عظيم للمدينة",
-          "spokenByCharacter": {
-            "@type": "Person",
-            "name": "وزير النقل"
-          },
-          "citation": "https://news.example.test/en/news/minister"
-        },
-        "video": {
-          "@type": "VideoObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
-          "width": 1920,
-          "height": 1080,
-          "encodingFormat": "video/mp4",
-          "name": "جولة في الخط الرابع",
-          "description": "وصف قصير لهذا الجزء.",
-          "thumbnailUrl": {
-            "@type": "ImageObject",
-            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
-            "width": 1280,
-            "height": 854
-          },
-          "uploadDate": "2026-11-29T18:00:00+02:00",
-          "duration": "PT4M30S",
-          "transcript": "أهلا بكم."
-        },
-        "audio": {
-          "@type": "AudioObject",
-          "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
-          "encodingFormat": "audio/mpeg",
-          "name": "المقابلة",
-          "description": "وصف قصير لهذا الجزء.",
-          "duration": "PT4M30S",
-          "transcript": "أهلا بكم."
-        },
         "associatedMedia": [
           {
             "@type": "ImageObject",
@@ -547,7 +610,85 @@
             "creditText": "Photo: M. Ali"
           }
         ],
-        "articleBody": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "articleBody": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
       }
     }
   },

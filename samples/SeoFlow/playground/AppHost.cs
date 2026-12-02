@@ -5,7 +5,12 @@
 //   Storage         images and their renditions; blobs on the local disk in playground/.data/blobs
 //   Content         posts, the publish gate (IPublishCheck), the server render, the post page hosting the SEO panel
 //   ContentDesigner the studio hosting the SEO panel; the canvas draws blocks through their default display
-//   Seo             the SEO policy, the checks (POST /api/seo/check, the "seo" publish check) and the SEO panel
+//   Keywords        concepts (the post's keywords) and create-concept from a suggested name
+//   Taxonomies      terms, for the Term picker
+//   Seo             the SEO policy, the checks (POST /api/seo/check, the "seo" publish check), the SEO panel, keyword
+//                   links, the link graph, related posts, suggestions and the orphan report
+//   Ai              "Suggest with AI": a keyword suggester on request, answered by a fake Ollama (FakeOllama.cs) unless
+//                   Playground:Ai names a real one (Playground:Ai=off leaves Ai out)
 //   Impersonation   "Act as": acme-admin acts as the writer or the editor, so nobody types a password
 //
 //   postgres ─► identity (5090)    tenant store + tenant databases + identity database, one server
@@ -40,6 +45,13 @@ const string RenderClient = "content-render";
 var renderClientSecret = "Dev-" + Guid.NewGuid().ToString("N");
 
 var withSeo = !string.Equals(builder.Configuration["Playground:Seo"], "off", StringComparison.OrdinalIgnoreCase);
+
+// Module.Ai's model: "fake" (the default) starts FakeOllama on FakeOllamaPort; a URL is a real Ollama; "off" leaves Ai out.
+const int FakeOllamaPort = 5095;
+var ai = builder.Configuration["Playground:Ai"] is { Length: > 0 } aiSetting ? aiSetting : "fake";
+var withAi = withSeo && !string.Equals(ai, "off", StringComparison.OrdinalIgnoreCase);
+var fakeAi = withAi && string.Equals(ai, "fake", StringComparison.OrdinalIgnoreCase);
+if (fakeAi) FakeOllama.Start(FakeOllamaPort);
 
 var tenantData = builder.AddPostgres("tenant-data")
     .WithDataVolume("seoflow-playground-data")
@@ -95,6 +107,12 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceAuthority", Issuer)
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientId", RenderClient)
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientSecret", renderClientSecret)
+    // Module.Ai calls Content, DynamicFields and Keywords through the gateway (here the WebApi itself), and its model.
+    .WithEnvironment("Modules__Settings__ai__Ai__ApiBaseUrl", "http://localhost:" + WebApiPort)
+    .WithEnvironment("Modules__Settings__ai__Ai__Ollama__Endpoint", fakeAi ? "http://localhost:" + FakeOllamaPort : withAi ? ai : "")
+    .WithEnvironment("Modules__Settings__ai__Ai__Ollama__ChatModel", fakeAi ? FakeOllama.Model : "qwen3:8b")
+    // A suggester (Ai's) may wait on a model: more than the 15 seconds a provider gets by default.
+    .WithEnvironment("Providers__Timeout", "00:01:30")
     .WaitFor(identity)
     .WithHttpHealthCheck("/health");
 
@@ -122,7 +140,12 @@ var modules = new (string Name, string Id, string[] ClientParts, string Admin, s
     ("ContentDesigner", "contentdesigner", ["WebApi.Modules.ContentDesigner.Client", "Module.ContentDesigner/"],
         "contentdesigner.*", ["contentdesigner.read", "contentdesigner.arrange", "contentdesigner.publish"],
         ["contentdesigner.read", "contentdesigner.arrange", "contentdesigner.publish"]),
-    ("Seo", "seo", ["WebApi.Modules.Seo.Client", "Module.Seo"], "seo.*", [], []),
+    ("Keywords", "keywords", ["WebApi.Modules.Keywords.Client", "Module.Keywords"],
+        "keywords.*", ["keywords.read"], ["keywords.read", "keywords.manage"]),
+    ("Taxonomies", "taxonomies", ["WebApi.Modules.Taxonomies.Client", "Module.Taxonomies"],
+        "taxonomies.*", ["taxonomies.read"], ["taxonomies.read"]),
+    ("Seo", "seo", ["WebApi.Modules.Seo.Client", "Module.Seo"], "seo.*", [], ["seo.reports", "seo.cornerstones"]),
+    ("Ai", "ai", ["WebApi.Modules.Ai.Client", "Module.Ai"], "ai.*", ["ai.use"], ["ai.use"]),
     ("Impersonation", "impersonation", ["WebApi.Modules.Impersonation.Client", "Module.Impersonation"], "impersonation.*", [], []),
 };
 
@@ -131,6 +154,11 @@ foreach (var (name, id, clientParts, admin, writer, editor) in modules)
     if (id == "seo" && !withSeo)
     {
         Console.WriteLine("Seo: left out (Playground:Seo=off).");
+        continue;
+    }
+    if (id == "ai" && !withAi)
+    {
+        Console.WriteLine("Ai: left out (Playground:Ai=off, or no Seo).");
         continue;
     }
 
