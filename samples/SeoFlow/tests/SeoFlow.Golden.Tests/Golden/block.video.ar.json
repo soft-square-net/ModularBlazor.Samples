@@ -1,0 +1,39 @@
+{
+  "default": {
+    "default": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [],
+      "headings": [
+        "h2: جولة في الخط الرابع"
+      ],
+      "images": [],
+      "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4"
+      ],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [],
+      "headings": [
+        "h2: جولة في الخط الرابع"
+      ],
+      "images": [],
+      "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4"
+      ],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    }
+  }
+}

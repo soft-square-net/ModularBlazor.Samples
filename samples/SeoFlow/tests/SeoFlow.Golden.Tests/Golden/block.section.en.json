@@ -1,0 +1,312 @@
+{
+  "default": {
+    "default": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [],
+      "headings": [
+        "h2: The digging",
+        "h3: The stations",
+        "h3: A ride on Line 4",
+        "h3: The interview",
+        "h3: Pictures",
+        "h3: The digging",
+        "h4: The stations",
+        "h4: A ride on Line 4",
+        "h4: The interview",
+        "h4: Pictures"
+      ],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
+      "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [],
+      "headings": [
+        "h2: The digging",
+        "h3: The stations",
+        "h3: A ride on Line 4",
+        "h3: The interview",
+        "h3: Pictures",
+        "h3: The digging",
+        "h4: The stations",
+        "h4: A ride on Line 4",
+        "h4: The interview",
+        "h4: Pictures"
+      ],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        }
+      ],
+      "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    }
+  },
+  "full": {
+    "default": {
+      "display": "full (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [],
+      "headings": [
+        "h2: The digging",
+        "h3: The stations",
+        "h3: A ride on Line 4",
+        "h3: The interview",
+        "h3: Pictures",
+        "h3: The digging",
+        "h4: The stations",
+        "h4: A ride on Line 4",
+        "h4: The interview",
+        "h4: Pictures"
+      ],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
+      "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "full (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [],
+      "headings": [
+        "h2: The digging",
+        "h3: The stations",
+        "h3: A ride on Line 4",
+        "h3: The interview",
+        "h3: Pictures",
+        "h3: The digging",
+        "h4: The stations",
+        "h4: A ride on Line 4",
+        "h4: The interview",
+        "h4: Pictures"
+      ],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "A new station",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        }
+      ],
+      "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "default": {
+    "default": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [],
+      "headings": [],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/640x427/station.jpg?v=v1abc",
+          "width": "640",
+          "height": "427",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 320px, (min-width: 640px) 50vw, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
+      "media": [],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [],
+      "headings": [],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/640x427/station.jpg?v=v1abc",
+          "width": "640",
+          "height": "427",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 320px, (min-width: 640px) 50vw, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        }
+      ],
+      "media": [],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    }
+  }
+}
