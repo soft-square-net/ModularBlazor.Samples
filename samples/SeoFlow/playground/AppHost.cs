@@ -33,6 +33,12 @@ const int ClientPort = 5070;
 const string Issuer = "http://localhost:5090/";
 const string ClientOrigin = "http://localhost:5070";
 
+// Content's own service client, for public renders (an anonymous reader's page needs the post's field from DynamicFields,
+// which answers signed-in callers only). A new secret on every start; the identity service updates the client. It needs
+// dynamicfields.read in acme, a grant written once (README.md, "Grants").
+const string RenderClient = "content-render";
+var renderClientSecret = "Dev-" + Guid.NewGuid().ToString("N");
+
 var withSeo = !string.Equals(builder.Configuration["Playground:Seo"], "off", StringComparison.OrdinalIgnoreCase);
 
 var tenantData = builder.AddPostgres("tenant-data")
@@ -52,6 +58,9 @@ var identity = builder.AddProject<Projects.WebApi_Identity_Server>("identity", l
     .WithEnvironment("Identity__Seed__Users__3__Password", "Dev-" + Guid.NewGuid().ToString("N") + "-Aa1!")
     .WithEnvironment("Identity__Seed__Users__3__Memberships__0__Tenant", "acme")
     .WithEnvironment("Identity__Seed__Users__3__Memberships__0__Role", "member")
+    .WithEnvironment("Identity__ServiceClients__0__ClientId", RenderClient)
+    .WithEnvironment("Identity__ServiceClients__0__ClientSecret", renderClientSecret)
+    .WithEnvironment("Identity__ServiceClients__0__DisplayName", "Content public renders")
     .WithReference(identityDb, connectionName: "identity").WaitFor(identityDb)
     .WithHttpHealthCheck("/health");
 
@@ -77,6 +86,15 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
     .WithEnvironment("Modules__Settings__impersonation__Impersonation__Identity__ClientSecret", IdentityDevSetting("Identity:ImpersonationClient:ClientSecret"))
     .WithEnvironment("Auth__Members__ClientSecret", IdentityDevSetting("Identity:MembersClient:ClientSecret"))
     .WithEnvironment("Modules__Settings__storage__Storage__Local__Root", Path.Combine(data, "blobs"))
+    // The public site the post pages belong to: its address gives them a canonical, hreflang and AMP link, and the
+    // playground's pages are indexable (outside Production the platform marks every page noindex unless told otherwise).
+    .WithEnvironment("Modules__Settings__content__Content__Render__SiteBaseUrl", "https://news.example.test")
+    .WithEnvironment("Modules__Settings__content__Content__Render__SiteName", "Example News")
+    .WithEnvironment("Modules__Settings__content__Content__Render__AmpTenants", "acme")
+    .WithEnvironment("Indexing__Indexable", "true")
+    .WithEnvironment("Modules__Settings__content__Content__Render__ServiceAuthority", Issuer)
+    .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientId", RenderClient)
+    .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientSecret", renderClientSecret)
     .WaitFor(identity)
     .WithHttpHealthCheck("/health");
 

@@ -11,6 +11,7 @@ released as its own bundle; they share a repo because they are examples, not pro
 | Inventory | a layered module (Domain, Application, Infrastructure) storing data in each tenant's own database, and its API client | [`samples/Inventory`](samples/Inventory) |
 | Pulse | a host module with a background service and its own ASP.NET Core pipeline | [`samples/Pulse`](samples/Pulse) |
 | Leave | a workflow provider: gives the workflow engine events, actions and a default workflow for the domain `hr`, with the platform's contract test kit | [`samples/Leave`](samples/Leave) |
+| SeoFlow | not a module: a playground running Content, DynamicFields, ContentDesigner, Module.Seo, Storage and Impersonation together, and golden files for the starter displays | [`samples/SeoFlow`](samples/SeoFlow) |
 | Dashboard | a client-only module (a .dll), lazy loaded | [`samples/Dashboard`](samples/Dashboard) |
 | Reports | a client-only module shipped as a .nupkg | [`samples/Reports`](samples/Reports) |
 
