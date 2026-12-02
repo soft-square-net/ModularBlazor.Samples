@@ -1,0 +1,46 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.4">
+
+  <!--
+    SEO whole-flow playground: a small platform (PostgreSQL, identity, one WebApi, the Blazor client) with the modules of
+    the SEO flow installed together: DynamicFields, Storage, Content, ContentDesigner, Module.Seo and Impersonation.
+    See ../README.md.
+
+    The platform's projects come from a ModularBlazor.Platform checkout, and each module from a built checkout of its
+    repo, all next to each other in one workspace folder (<workspace>/Platform, <workspace>/Module.Content, ...). By
+    default the workspace is the folder that holds this repo; set Workspace to use another one, e.g.
+      dotnet run -p:Workspace=D:/src/modularblazor/
+    or name one checkout with Playground:<Name> (see AppHost.cs).
+    Not in the solution on purpose: CI builds the samples without a platform checkout.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>modularblazor-samples-seoflow-playground</UserSecretsId>
+    <Workspace Condition="'$(Workspace)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</Workspace>
+    <PlatformRoot Condition="'$(PlatformRoot)' == ''">$(Workspace)Platform\</PlatformRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Keep in step with the Aspire SDK version above (and with the platform's Hybird app host). -->
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.6.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The platform, from source. The modules are never referenced: the WebApi loads their build output. -->
+    <ProjectReference Include="$(PlatformRoot)src\WebApi\WebApi\WebApi.csproj" />
+    <ProjectReference Include="$(PlatformRoot)src\WebApi\Identity\WebApi.Identity.Server\WebApi.Identity.Server.csproj" />
+    <ProjectReference Include="$(PlatformRoot)src\apps\blazor\ModularBlazor.BlzWebClient\ModularBlazor.BlzWebClient.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Paths for AppHost.cs. -->
+    <AssemblyMetadata Include="Workspace" Value="$([System.IO.Path]::GetFullPath('$(Workspace)'))" />
+    <AssemblyMetadata Include="PlaygroundData" Value="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory).data'))" />
+  </ItemGroup>
+
+  <Target Name="CheckPlatformCheckout" BeforeTargets="CollectPackageReferences;Restore;Build">
+    <Error Condition="!Exists('$(PlatformRoot)src\WebApi\WebApi\WebApi.csproj')"
+           Text="No ModularBlazor.Platform checkout at '$(PlatformRoot)'. Clone https://github.com/soft-square-net/ModularBlazor.Platform into the workspace (as 'Platform'), or pass -p:Workspace=&lt;folder&gt;/ or -p:PlatformRoot=&lt;path to it&gt;/." />
+  </Target>
+
+</Project>

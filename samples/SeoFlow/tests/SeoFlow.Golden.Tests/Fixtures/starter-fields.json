@@ -1,0 +1,3569 @@
+[
+  {
+    "key": "block.heading",
+    "version": 1,
+    "title": "Heading",
+    "description": "A heading that starts a part of a post.",
+    "schemaType": "WebPageElement",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "text",
+        "label": "Heading",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "A short title for the part that follows.",
+        "maxLength": 200
+      }
+    ],
+    "style": [
+      {
+        "key": "level",
+        "label": "Heading level",
+        "values": [
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "responsive": false,
+        "default": "h2"
+      },
+      {
+        "key": "align",
+        "label": "Alignment",
+        "values": [
+          "start",
+          "center",
+          "end"
+        ],
+        "responsive": true,
+        "default": "start"
+      }
+    ],
+    "children": []
+  },
+  {
+    "key": "block.text",
+    "version": 1,
+    "title": "Text",
+    "description": "A line of plain text: a kicker, a note, a call to action.",
+    "schemaType": "WebPageElement",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "text",
+        "label": "Text",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "text",
+        "helpText": "One line of plain text.",
+        "maxLength": 500
+      }
+    ],
+    "style": [
+      {
+        "key": "align",
+        "label": "Alignment",
+        "values": [
+          "start",
+          "center",
+          "end"
+        ],
+        "responsive": true,
+        "default": "start"
+      },
+      {
+        "key": "size",
+        "label": "Text size",
+        "values": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "responsive": true,
+        "default": "md"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": []
+  },
+  {
+    "key": "block.paragraph",
+    "version": 1,
+    "title": "Paragraph",
+    "description": "Formatted text: the body of a post, a paragraph at a time.",
+    "schemaType": "WebPageElement",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "text",
+        "label": "Paragraph",
+        "kind": "RichText",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "text",
+        "helpText": "Formatted text."
+      }
+    ],
+    "style": [
+      {
+        "key": "align",
+        "label": "Alignment",
+        "values": [
+          "start",
+          "center",
+          "end"
+        ],
+        "responsive": true,
+        "default": "start"
+      },
+      {
+        "key": "size",
+        "label": "Text size",
+        "values": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "responsive": true,
+        "default": "md"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      },
+      {
+        "key": "spacing",
+        "label": "Spacing",
+        "values": [
+          "none",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "responsive": true,
+        "default": "md"
+      }
+    ],
+    "children": []
+  },
+  {
+    "key": "block.quote",
+    "version": 1,
+    "title": "Quote",
+    "description": "A quotation and who said it.",
+    "schemaType": "Quotation",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "text",
+        "label": "Quotation",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "text",
+        "helpText": "The words, without quotation marks.",
+        "maxLength": 1000
+      },
+      {
+        "key": "saidBy",
+        "label": "Said by",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "spokenByCharacter",
+        "helpText": "The person who said the quotation."
+      },
+      {
+        "key": "source",
+        "label": "Source",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "citation",
+        "helpText": "Where it was said or written."
+      }
+    ],
+    "style": [
+      {
+        "key": "align",
+        "label": "Alignment",
+        "values": [
+          "start",
+          "center",
+          "end"
+        ],
+        "responsive": true,
+        "default": "start"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": []
+  },
+  {
+    "key": "block.image",
+    "version": 1,
+    "title": "Image",
+    "description": "An image with its alternative text, caption and credit.",
+    "schemaType": "ImageObject",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "image",
+        "label": "Image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "contentUrl",
+        "helpText": "The image file.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "alt",
+        "label": "Alternative text",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "What the image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "caption",
+        "label": "Caption",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "caption",
+        "helpText": "The caption shown with it.",
+        "maxLength": 300
+      },
+      {
+        "key": "credit",
+        "label": "Credit",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "creditText",
+        "helpText": "How to credit the work, e.g. \"Photo: Jane Doe / Agency\".",
+        "maxLength": 200
+      }
+    ],
+    "style": [
+      {
+        "key": "width",
+        "label": "Width",
+        "values": [
+          "content",
+          "wide",
+          "full",
+          "half",
+          "third"
+        ],
+        "responsive": true,
+        "default": "content"
+      },
+      {
+        "key": "aspect",
+        "label": "Aspect ratio",
+        "values": [
+          "auto",
+          "1-1",
+          "4-3",
+          "3-2",
+          "16-9",
+          "21-9",
+          "3-4",
+          "9-16"
+        ],
+        "responsive": true,
+        "default": "auto"
+      },
+      {
+        "key": "align",
+        "label": "Alignment",
+        "values": [
+          "start",
+          "center",
+          "end"
+        ],
+        "responsive": true,
+        "default": "start"
+      }
+    ],
+    "children": []
+  },
+  {
+    "key": "block.video",
+    "version": 1,
+    "title": "Video",
+    "description": "A video with what search engines need to show it.",
+    "schemaType": "VideoObject",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "video",
+        "label": "Video",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "contentUrl",
+        "helpText": "The video file.",
+        "accept": [
+          "video/*"
+        ]
+      },
+      {
+        "key": "title",
+        "label": "Title",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "name",
+        "helpText": "The video's title.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Description",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "A short summary; search results often show it.",
+        "maxLength": 300
+      },
+      {
+        "key": "thumbnail",
+        "label": "Thumbnail",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "thumbnailUrl",
+        "helpText": "Search engines show it; Google requires it.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "uploadDate",
+        "label": "Upload date",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "uploadDate",
+        "helpText": "When it was uploaded; Google requires it for videos."
+      },
+      {
+        "key": "duration",
+        "label": "Duration",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "duration",
+        "helpText": "An ISO 8601 duration, e.g. PT1M30S (1 minute 30 seconds)."
+      },
+      {
+        "key": "transcript",
+        "label": "Transcript",
+        "kind": "RichText",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "transcript",
+        "helpText": "What is said in it, as text."
+      }
+    ],
+    "style": [
+      {
+        "key": "width",
+        "label": "Width",
+        "values": [
+          "content",
+          "wide",
+          "full",
+          "half",
+          "third"
+        ],
+        "responsive": true,
+        "default": "content"
+      },
+      {
+        "key": "aspect",
+        "label": "Aspect ratio",
+        "values": [
+          "auto",
+          "1-1",
+          "4-3",
+          "3-2",
+          "16-9",
+          "21-9",
+          "3-4",
+          "9-16"
+        ],
+        "responsive": true,
+        "default": "auto"
+      }
+    ],
+    "children": []
+  },
+  {
+    "key": "block.audio",
+    "version": 1,
+    "title": "Audio",
+    "description": "An audio recording with its transcript.",
+    "schemaType": "AudioObject",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "audio",
+        "label": "Audio",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "contentUrl",
+        "helpText": "The audio file.",
+        "accept": [
+          "audio/*"
+        ]
+      },
+      {
+        "key": "title",
+        "label": "Title",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "name",
+        "helpText": "The recording's title.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "A short summary; search results often show it.",
+        "maxLength": 300
+      },
+      {
+        "key": "duration",
+        "label": "Duration",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "duration",
+        "helpText": "An ISO 8601 duration, e.g. PT1M30S (1 minute 30 seconds)."
+      },
+      {
+        "key": "transcript",
+        "label": "Transcript",
+        "kind": "RichText",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "transcript",
+        "helpText": "What is said in it, as text."
+      }
+    ],
+    "style": [
+      {
+        "key": "width",
+        "label": "Width",
+        "values": [
+          "content",
+          "wide",
+          "full",
+          "half",
+          "third"
+        ],
+        "responsive": true,
+        "default": "content"
+      }
+    ],
+    "children": []
+  },
+  {
+    "key": "block.gallery",
+    "version": 1,
+    "title": "Gallery",
+    "description": "A gallery of images.",
+    "schemaType": "ImageGallery",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "title",
+        "label": "Title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "name",
+        "helpText": "Shown above the gallery.",
+        "maxLength": 200
+      },
+      {
+        "key": "description",
+        "label": "Description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "A short summary; search results often show it.",
+        "maxLength": 300
+      }
+    ],
+    "style": [
+      {
+        "key": "columns",
+        "label": "Columns",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "12"
+        ],
+        "responsive": true,
+        "default": "3"
+      },
+      {
+        "key": "spacing",
+        "label": "Spacing",
+        "values": [
+          "none",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "responsive": true,
+        "default": "md"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 1,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "key": "block.section",
+    "version": 1,
+    "title": "Section",
+    "description": "A titled part of a body, which may hold blocks and sections.",
+    "schemaType": "WebPageElement",
+    "canBeRoot": false,
+    "properties": [
+      {
+        "key": "heading",
+        "label": "Heading",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The section's title; its level comes from the outline.",
+        "maxLength": 200
+      },
+      {
+        "key": "anchor",
+        "label": "Anchor",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "A short name for links to this section (#anchor), e.g. timeline.",
+        "maxLength": 64,
+        "translatable": false
+      }
+    ],
+    "style": [
+      {
+        "key": "spacing",
+        "label": "Spacing",
+        "values": [
+          "none",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "responsive": true,
+        "default": "md"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.section",
+        "version": 1,
+        "min": 0
+      }
+    ]
+  },
+  {
+    "key": "block.body",
+    "version": 1,
+    "title": "Body",
+    "description": "A post's body: its blocks and sections, in order. Copy it and choose the fields it allows before adding it to a post kind.",
+    "schemaType": "WebPageElement",
+    "canBeRoot": false,
+    "properties": [],
+    "style": [
+      {
+        "key": "spacing",
+        "label": "Spacing",
+        "values": [
+          "none",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "responsive": true,
+        "default": "md"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.section",
+        "version": 1,
+        "min": 0
+      }
+    ]
+  },
+  {
+    "key": "post.article",
+    "version": 1,
+    "title": "Article",
+    "description": "A general article, made of blocks.",
+    "schemaType": "Article",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Main image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "image",
+        "helpText": "Shown in previews and search results; at least 1200 pixels wide.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "datePublished",
+        "helpText": "When it was first published."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "articleSection",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "articles"
+  },
+  {
+    "key": "post.news",
+    "version": 1,
+    "title": "News",
+    "description": "A news story, with its dateline.",
+    "schemaType": "NewsArticle",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Main image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "image",
+        "helpText": "Shown in previews and search results; at least 1200 pixels wide.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "datePublished",
+        "helpText": "When it was first published."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "articleSection",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "dateline",
+        "label": "Dateline",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateline",
+        "helpText": "Where (and when) the story was reported, e.g. \"CAIRO\".",
+        "maxLength": 100
+      },
+      {
+        "key": "isAccessibleForFree",
+        "label": "Free to read",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "isAccessibleForFree",
+        "helpText": "Whether it can be read without paying (paywalls)."
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "news"
+  },
+  {
+    "key": "post.review",
+    "version": 1,
+    "title": "Review",
+    "description": "A review of a film, a book, a product or a place, with its rating.",
+    "schemaType": "Review",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Main image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "image",
+        "helpText": "Shown in previews and search results; at least 1200 pixels wide.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "datePublished",
+        "helpText": "When it was first published."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "articleSection",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "itemReviewed",
+        "label": "Item reviewed",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "itemReviewed",
+        "helpText": "What the review is about."
+      },
+      {
+        "key": "reviewRating",
+        "label": "Rating",
+        "kind": "Decimal",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "reviewRating",
+        "helpText": "The rating given, from 1 (worst) to 5 (best).",
+        "minimum": 1,
+        "maximum": 5
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "reviews"
+  },
+  {
+    "key": "post.blog",
+    "version": 1,
+    "title": "Blog post",
+    "description": "A blog post, made of blocks.",
+    "schemaType": "BlogPosting",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Main image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "image",
+        "helpText": "Shown in previews and search results; at least 1200 pixels wide.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "datePublished",
+        "helpText": "When it was first published."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "articleSection",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "blog"
+  },
+  {
+    "key": "post.video",
+    "version": 1,
+    "title": "Video",
+    "description": "A video as a post of its own, with what search engines need to show it.",
+    "schemaType": "VideoObject",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "name",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Thumbnail",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "thumbnailUrl",
+        "helpText": "Shown in previews and search results; Google requires it for videos.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "uploadDate",
+        "helpText": "When the video was first published; Google requires it."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "genre",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "video",
+        "label": "Video",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "contentUrl",
+        "helpText": "The video file.",
+        "accept": [
+          "video/*"
+        ]
+      },
+      {
+        "key": "embedUrl",
+        "label": "Embed URL",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "embedUrl",
+        "helpText": "A player address to embed it from."
+      },
+      {
+        "key": "duration",
+        "label": "Duration",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "duration",
+        "helpText": "An ISO 8601 duration, e.g. PT1M30S (1 minute 30 seconds)."
+      },
+      {
+        "key": "transcript",
+        "label": "Transcript",
+        "kind": "RichText",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "transcript",
+        "helpText": "What is said in it, as text."
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "videos"
+  },
+  {
+    "key": "post.reportage",
+    "version": 1,
+    "title": "Reportage",
+    "description": "Factual reporting, from the scene or from sources.",
+    "schemaType": "ReportageNewsArticle",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Main image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "image",
+        "helpText": "Shown in previews and search results; at least 1200 pixels wide.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "datePublished",
+        "helpText": "When it was first published."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "articleSection",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "dateline",
+        "label": "Dateline",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateline",
+        "helpText": "Where (and when) the story was reported, e.g. \"CAIRO\".",
+        "maxLength": 100
+      },
+      {
+        "key": "isAccessibleForFree",
+        "label": "Free to read",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "isAccessibleForFree",
+        "helpText": "Whether it can be read without paying (paywalls)."
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "reportage"
+  },
+  {
+    "key": "post.photo-story",
+    "version": 1,
+    "title": "Photo story",
+    "description": "A story told mainly in pictures, with image galleries among its blocks.",
+    "schemaType": "Article",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Main image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "image",
+        "helpText": "Shown in previews and search results; at least 1200 pixels wide.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "datePublished",
+        "helpText": "When it was first published."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "articleSection",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "photo-stories"
+  },
+  {
+    "key": "post.other",
+    "version": 1,
+    "title": "Other",
+    "description": "A post of no other kind, made of blocks.",
+    "schemaType": "Article",
+    "canBeRoot": true,
+    "properties": [
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "headline",
+        "helpText": "The title as shown to readers; Google shows up to 110 characters.",
+        "maxLength": 110
+      },
+      {
+        "key": "description",
+        "label": "Summary",
+        "kind": "Text",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "description",
+        "helpText": "One or two sentences; search results and link previews show it.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "image",
+        "label": "Main image",
+        "kind": "Asset",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "image",
+        "helpText": "Shown in previews and search results; at least 1200 pixels wide.",
+        "accept": [
+          "image/*"
+        ]
+      },
+      {
+        "key": "imageAlt",
+        "label": "Main image alternative text",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "What the main image shows, for people who cannot see it and for search engines.",
+        "maxLength": 250
+      },
+      {
+        "key": "author",
+        "label": "Author",
+        "kind": "Text",
+        "required": true,
+        "multiple": true,
+        "schemaProperty": "author",
+        "helpText": "Names of people or organizations."
+      },
+      {
+        "key": "staffAuthors",
+        "label": "Staff authors",
+        "kind": "User",
+        "required": false,
+        "multiple": true,
+        "helpText": "Members of the organization who wrote it; the byline above is what readers see."
+      },
+      {
+        "key": "datePublished",
+        "label": "Date published",
+        "kind": "DateTime",
+        "required": true,
+        "multiple": false,
+        "schemaProperty": "datePublished",
+        "helpText": "When it was first published."
+      },
+      {
+        "key": "dateModified",
+        "label": "Date modified",
+        "kind": "DateTime",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "dateModified",
+        "helpText": "When it last changed in a way readers notice."
+      },
+      {
+        "key": "section",
+        "label": "Section",
+        "kind": "Term",
+        "required": false,
+        "multiple": false,
+        "schemaProperty": "articleSection",
+        "helpText": "The section it belongs to (Sports, Business), from a taxonomy."
+      },
+      {
+        "key": "keywords",
+        "label": "Keywords",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "keywords",
+        "helpText": "Concepts it is tagged with.",
+        "group": "seo"
+      },
+      {
+        "key": "about",
+        "label": "About",
+        "kind": "Keyword",
+        "required": false,
+        "multiple": true,
+        "schemaProperty": "about",
+        "helpText": "The main subjects of the work."
+      },
+      {
+        "key": "seoTitle",
+        "label": "SEO title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The page's <title> and og:title instead of the headline.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogTitle",
+        "label": "Open Graph title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title Facebook, LinkedIn, WhatsApp and Telegram show; the SEO title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "ogDescription",
+        "label": "Open Graph description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description they show; the summary when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "ogImage",
+        "label": "Open Graph image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image they show; the main image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "xTitle",
+        "label": "X title",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The title X shows; the Open Graph title when empty.",
+        "maxLength": 120,
+        "group": "seo"
+      },
+      {
+        "key": "xDescription",
+        "label": "X description",
+        "kind": "Text",
+        "required": false,
+        "multiple": false,
+        "helpText": "The description X shows; the Open Graph description when empty.",
+        "maxLength": 300,
+        "group": "seo"
+      },
+      {
+        "key": "xImage",
+        "label": "X image",
+        "kind": "Asset",
+        "required": false,
+        "multiple": false,
+        "helpText": "The image X shows; the Open Graph image when empty.",
+        "accept": [
+          "image/*"
+        ],
+        "group": "seo"
+      },
+      {
+        "key": "noindex",
+        "label": "Hide from search engines",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Adds robots noindex and leaves the post out of sitemaps.",
+        "group": "seo"
+      },
+      {
+        "key": "canonical",
+        "label": "Canonical address",
+        "kind": "Url",
+        "required": false,
+        "multiple": false,
+        "helpText": "Only when the post copies another page: that page's address.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinks",
+        "label": "Keyword links",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "Links the post's keywords where they appear in the body; on unless turned off.",
+        "group": "seo"
+      },
+      {
+        "key": "keywordLinkExceptions",
+        "label": "Keywords not to link",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Concepts (ids) never linked in this post.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "cornerstone",
+        "label": "Cornerstone",
+        "kind": "Boolean",
+        "required": false,
+        "multiple": false,
+        "helpText": "The main post about its concepts; other posts about them should link here.",
+        "group": "seo"
+      },
+      {
+        "key": "relatedPinned",
+        "label": "Related posts pinned",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) always shown first among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      },
+      {
+        "key": "relatedHidden",
+        "label": "Related posts hidden",
+        "kind": "Text",
+        "required": false,
+        "multiple": true,
+        "helpText": "Posts (ids) never shown among the related posts.",
+        "maxLength": 128,
+        "translatable": false,
+        "group": "seo"
+      }
+    ],
+    "style": [
+      {
+        "key": "layout",
+        "label": "Layout",
+        "values": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "responsive": false,
+        "default": "standard"
+      },
+      {
+        "key": "tone",
+        "label": "Tone",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "inverse"
+        ],
+        "responsive": true,
+        "default": "default"
+      }
+    ],
+    "children": [
+      {
+        "fieldKey": "block.heading",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.text",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.paragraph",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.quote",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.image",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.video",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.audio",
+        "version": 1,
+        "min": 0
+      },
+      {
+        "fieldKey": "block.gallery",
+        "version": 1,
+        "min": 0
+      }
+    ],
+    "groups": [
+      {
+        "key": "main",
+        "label": "Story",
+        "description": "The headline, the main image, who wrote it and when."
+      },
+      {
+        "key": "seo",
+        "label": "Search and sharing",
+        "description": "The summary and keywords search engines and link previews show."
+      }
+    ],
+    "urlPrefix": "posts"
+  }
+]

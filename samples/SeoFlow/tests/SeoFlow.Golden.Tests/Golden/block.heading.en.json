@@ -1,0 +1,35 @@
+{
+  "default": {
+    "default": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [],
+      "headings": [
+        "h2: The stations"
+      ],
+      "images": [],
+      "media": [],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "default (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [],
+      "headings": [
+        "h2: The stations"
+      ],
+      "images": [],
+      "media": [],
+      "times": [],
+      "links": [],
+      "jsonLd": null
+    }
+  }
+}

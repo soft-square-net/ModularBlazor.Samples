@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Golden files of the SEO flow: every starter display of DynamicFields.Rendering (the published package, as Content and
+    Module.Seo use it), in every device and in English and Arabic, rendered from the starter fields as the DynamicFields
+    API serves them (Fixtures/starter-fields.json) and compared by their SEO facts with Golden/{field}.{language}.json.
+    UPDATE_GOLDEN=1 rewrites the golden files. See ../../README.md, "Golden files".
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Keep in step with what Content and Module.Seo pin. -->
+    <DynamicFieldsRenderingVersion>1.0.0-preview.1</DynamicFieldsRenderingVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The renderer runs .NET's HtmlRenderer (Components.Web is compile-only in the package: the host provides it). -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="soft.square.net.DynamicFields.Rendering" Version="$(DynamicFieldsRenderingVersion)" />
+    <PackageReference Include="AngleSharp" Version="1.11.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Shouldly" />
+    <Using Include="Xunit" />
+    <None Include="Golden\**" />
+    <None Include="Fixtures\**" />
+  </ItemGroup>
+
+</Project>

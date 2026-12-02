@@ -30,6 +30,10 @@ jobs:
       - name: Build
         run: dotnet build ModularBlazor.Samples.slnx -c Release
 
+      # The samples' tests, among them the SEO flow's golden files (samples/SeoFlow).
+      - name: Test
+        run: dotnet test ModularBlazor.Samples.slnx -c Release --no-build
+
       - name: Test
         run: dotnet test samples/Leave/tests/WebApi.Modules.Leave.Tests -c Release --no-build
 
