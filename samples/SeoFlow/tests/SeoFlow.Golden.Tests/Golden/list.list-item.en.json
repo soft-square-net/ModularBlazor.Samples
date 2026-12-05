@@ -1,0 +1,355 @@
+{
+  "display": "list-item",
+  "headingLevel": 2,
+  "items": [
+    {
+      "url": "https://news.example.test/en/article/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (article)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/en/news/2026/11/30/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (news)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/en/review/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (review)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/en/blog/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (blog)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/en/video/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (video)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/en/reportage/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (reportage)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/en/photo-story/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (photo-story)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/en/other/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: Cairo opens metro Line 4 (other)"
+      ],
+      "summary": [
+        "The new line links Giza to New Cairo and will carry a million riders a day."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "A train at a Line 4 platform",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"11/30/2026 8:00 AM\""
+      ]
+    }
+  ],
+  "sectionPage": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://news.example.test/en/cities?page=2",
+    "url": "https://news.example.test/en/cities?page=2",
+    "name": "Cities – page 2",
+    "description": "News from the cities",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "url": "https://news.example.test/en/",
+      "name": "Example News"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://news.example.test/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cities"
+        }
+      ]
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "url": "https://news.example.test/en/article/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "url": "https://news.example.test/en/news/2026/11/30/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "url": "https://news.example.test/en/review/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "url": "https://news.example.test/en/blog/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "url": "https://news.example.test/en/video/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "url": "https://news.example.test/en/reportage/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "url": "https://news.example.test/en/photo-story/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "url": "https://news.example.test/en/other/line-4"
+        }
+      ]
+    }
+  },
+  "tagPage": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://news.example.test/en/tags/cairo-metro",
+    "url": "https://news.example.test/en/tags/cairo-metro",
+    "name": "Cairo Metro",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "url": "https://news.example.test/en/",
+      "name": "Example News"
+    },
+    "about": {
+      "@type": "Organization",
+      "name": "Cairo Metro",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11887"
+      ],
+      "url": "https://news.example.test/en/tags/cairo-metro"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://news.example.test/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cairo Metro"
+        }
+      ]
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://news.example.test/en/article/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://news.example.test/en/news/2026/11/30/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://news.example.test/en/review/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://news.example.test/en/blog/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://news.example.test/en/video/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://news.example.test/en/reportage/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://news.example.test/en/photo-story/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://news.example.test/en/other/line-4"
+        }
+      ]
+    }
+  }
+}
