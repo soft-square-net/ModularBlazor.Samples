@@ -1,0 +1,125 @@
+{
+  "format": "modularblazor.configuration-pack",
+  "formatVersion": 1,
+  "id": "sample.news-article",
+  "version": 1,
+  "name": { "en": "News article (sample)", "ar": "خبر صحفي (عينة)" },
+  "description": {
+    "en": "A news article kind: its fields with an editor form mode, a card display, a page template and a block template.",
+    "ar": "نوع خبر صحفي: حقوله مع وضع نموذج للمحرر، وعرض بطاقة، وقالب صفحة، وقالب كتلة."
+  },
+  "parts": [
+    {
+      "module": "dynamicfields",
+      "content": {
+        "format": "dynamicfields.pack-part",
+        "formatVersion": 1,
+        "fields": [
+          {
+            "key": "sample.news-paragraph",
+            "version": 1,
+            "draft": {
+              "title": "News paragraph (sample)",
+              "schemaType": "WebPageElement",
+              "canBeRoot": false,
+              "properties": [
+                { "key": "text", "label": "Paragraph", "kind": "RichText", "required": true, "schemaProperty": "text" }
+              ],
+              "style": [],
+              "children": [],
+              "description": "A paragraph of a sample news article."
+            }
+          },
+          {
+            "key": "sample.news-article",
+            "version": 1,
+            "draft": {
+              "title": "News article (sample)",
+              "schemaType": "NewsArticle",
+              "canBeRoot": true,
+              "properties": [
+                { "key": "headline", "label": "Headline", "kind": "Text", "required": true, "schemaProperty": "headline", "maxLength": 110 },
+                { "key": "description", "label": "Summary", "kind": "Text", "schemaProperty": "description", "maxLength": 300 },
+                { "key": "dateline", "label": "Dateline", "kind": "Text", "schemaProperty": "dateline", "maxLength": 100 }
+              ],
+              "style": [],
+              "children": [ { "fieldKey": "sample.news-paragraph", "min": 1, "schemaProperty": "articleBody" } ],
+              "description": "A short news story: headline, summary, dateline and paragraphs.",
+              "urlPrefix": "sample-news"
+            }
+          }
+        ],
+        "displays": {
+          "format": "dynamicfields.displays",
+          "formatVersion": 1,
+          "displays": [
+            {
+              "field": "sample.news-article",
+              "key": "card",
+              "revision": 1,
+              "title": { "en": "Card", "ar": "بطاقة" },
+              "trees": {
+                "default": {
+                  "kind": "stack",
+                  "id": "s1",
+                  "children": [
+                    { "kind": "value", "id": "v1", "property": "headline", "as": "text" },
+                    { "kind": "value", "id": "v2", "property": "description", "as": "text" }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "contentdesigner",
+      "requires": [
+        { "type": "dynamicfields.field", "key": "sample.news-article" },
+        { "type": "dynamicfields.field", "key": "sample.news-paragraph" }
+      ],
+      "content": {
+        "format": "contentdesigner.pack-part",
+        "formatVersion": 1,
+        "templates": [
+          {
+            "isDefault": true,
+            "design": {
+              "format": "contentdesigner.design",
+              "formatVersion": 1,
+              "type": "template",
+              "name": "News page (sample)",
+              "kind": { "key": "sample.news-article", "version": 1 },
+              "views": {
+                "mobile": {
+                  "regions": [ { "id": "main", "kind": "Section", "tokens": { "layout": "standard" } } ],
+                  "placements": [
+                    { "part": "prop:headline", "regionId": "main", "order": 0 },
+                    { "part": "prop:description", "regionId": "main", "order": 1 },
+                    { "part": "prop:dateline", "regionId": "main", "order": 2 },
+                    { "part": "body", "regionId": "main", "order": 3 }
+                  ]
+                },
+                "tablet": { "inheritsFrom": "Mobile" },
+                "desktop": { "inheritsFrom": "Mobile" },
+                "amp": { "inheritsFrom": "Mobile" }
+              }
+            }
+          }
+        ],
+        "blockTemplates": [
+          {
+            "key": "sample.news-paragraph/desktop/Lead",
+            "name": "Lead",
+            "field": "sample.news-paragraph",
+            "view": "Desktop",
+            "partOrder": [ "text" ],
+            "hiddenParts": [],
+            "tokens": {}
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -14,6 +14,7 @@ released as its own bundle; they share a repo because they are examples, not pro
 | SeoFlow | not a module: a playground running Content, DynamicFields, ContentDesigner, Module.Seo, Storage and Impersonation together, and golden files for the starter displays | [`samples/SeoFlow`](samples/SeoFlow) |
 | Dashboard | a client-only module (a .dll), lazy loaded | [`samples/Dashboard`](samples/Dashboard) |
 | Reports | a client-only module shipped as a .nupkg | [`samples/Reports`](samples/Reports) |
+| NewsArticlePack | not a module: a configuration pack (fields, a display, templates) for a news article kind | [`samples/NewsArticlePack`](samples/NewsArticlePack) |
 
 Dashboard and Reports used to be seeded by the platform as core client modules; here they are ordinary installable
 samples: upload the .dll (Dashboard) or the .nupkg from `dotnet pack` (Reports) in the admin area.
