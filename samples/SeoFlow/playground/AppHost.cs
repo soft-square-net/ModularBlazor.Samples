@@ -12,9 +12,13 @@
 //   Ai              "Suggest with AI": a keyword suggester on request, answered by a fake Ollama (FakeOllama.cs) unless
 //                   Playground:Ai names a real one (Playground:Ai=off leaves Ai out)
 //   Impersonation   "Act as": acme-admin acts as the writer or the editor, so nobody types a password
+//   Site            the public site: language folders, home, section and tag pages, redirects, hosts, and the crawl
+//                   files it forwards to Seo (its own plain ones without Seo)
 //
 //   postgres ─► identity (5090)    tenant store + tenant databases + identity database, one server
 //            └► webapi (5080)  ◄── blzwebclient (5070)
+//                      ▲
+//                      └── site gateway (5085): http://acme.localhost:5085/ → /api/site/web/ (Module.Site's README)
 //
 // Each module is loaded from the Debug build output of its checkout in the workspace (<workspace>/Module.<Name>, see
 // SeoFlow.Playground.csproj) or from Playground:<Name>=<checkout>, through the platform's Development-only
@@ -22,12 +26,16 @@
 //
 // A deployment without Module.Seo: --Playground:Seo=off starts the same platform without it, on catalogs of its own
 // (the platform has no per-tenant module switch yet), so posts publish as before.
+// An environment that may not be indexed: --Playground:Indexable=false (the platform's Indexing:Indexable).
+// Short list pages, to see ?page= with few posts: --Playground:ListPageSize=3 (Module.Site's Site:ListPageSize).
 //
 // It uses the same fixed ports as every module playground and the platform's Hybird lab (the client and identity are
-// registered for them): stop those first. Data stays in the Docker volume "seoflow-playground-data" and in
-// playground/.data.
+// registered for them): stop those first. The site gateway takes 5085. Data stays in the Docker volume
+// "seoflow-playground-data" (Playground:Volume names another) and in playground/.data.
 
 using System.Reflection;
+using Aspire.Hosting.Yarp;
+using Aspire.Hosting.Yarp.Transforms;
 using Microsoft.Extensions.Configuration;
 
 var builder = DistributedApplication.CreateBuilder(args);
@@ -35,6 +43,14 @@ var builder = DistributedApplication.CreateBuilder(args);
 const int IdentityPort = 5090;
 const int WebApiPort = 5080;
 const int ClientPort = 5070;
+const int SitePort = 5085;
+// The site's host name: the acme tenant's host in the platform's Development tenant seeds, which browsers resolve to
+// this machine.
+const string SiteHost = "acme.localhost";
+var siteOrigin = $"http://{SiteHost}:{SitePort}";
+var indexable = !string.Equals(builder.Configuration["Playground:Indexable"], "false", StringComparison.OrdinalIgnoreCase);
+var listPageSize = int.TryParse(builder.Configuration["Playground:ListPageSize"], out var size) ? size : 20;
+var volume = builder.Configuration["Playground:Volume"] is { Length: > 0 } volumeSetting ? volumeSetting : "seoflow-playground-data";
 const string Issuer = "http://localhost:5090/";
 const string ClientOrigin = "http://localhost:5070";
 
@@ -54,7 +70,7 @@ var fakeAi = withAi && string.Equals(ai, "fake", StringComparison.OrdinalIgnoreC
 if (fakeAi) FakeOllama.Start(FakeOllamaPort);
 
 var tenantData = builder.AddPostgres("tenant-data")
-    .WithDataVolume("seoflow-playground-data")
+    .WithDataVolume(volume)
     .WithPgAdmin();
 var tenantStore = tenantData.AddDatabase("TenantStore", databaseName: "PlaygroundTenants");
 var identityDb = tenantData.AddDatabase("identity-db", databaseName: "identity");
@@ -98,12 +114,21 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
     .WithEnvironment("Modules__Settings__impersonation__Impersonation__Identity__ClientSecret", IdentityDevSetting("Identity:ImpersonationClient:ClientSecret"))
     .WithEnvironment("Auth__Members__ClientSecret", IdentityDevSetting("Identity:MembersClient:ClientSecret"))
     .WithEnvironment("Modules__Settings__storage__Storage__Local__Root", Path.Combine(data, "blobs"))
-    // The public site the post pages belong to: its address gives them a canonical, hreflang and AMP link, and the
-    // playground's pages are indexable (outside Production the platform marks every page noindex unless told otherwise).
-    .WithEnvironment("Modules__Settings__content__Content__Render__SiteBaseUrl", "https://news.example.test")
+    // The public site the post pages belong to (the site gateway): its address gives them a canonical, hreflang and AMP
+    // link. The playground's pages are indexable unless Playground:Indexable=false (outside Production the platform marks
+    // every page noindex unless told otherwise). AMP is Module.Seo's publication profile's setting.
+    .WithEnvironment("Modules__Settings__content__Content__Render__SiteBaseUrl", siteOrigin)
     .WithEnvironment("Modules__Settings__content__Content__Render__SiteName", "Example News")
-    .WithEnvironment("Modules__Settings__content__Content__Render__AmpTenants", "acme")
-    .WithEnvironment("Indexing__Indexable", "true")
+    .WithEnvironment("Modules__Settings__content__Content__Render__AssetOrigin", siteOrigin)
+    .WithEnvironment("Indexing__Indexable", indexable ? "true" : "false")
+    // Module.Site reads Content, ContentDesigner and Seo through the gateway (here the WebApi itself).
+    .WithEnvironment("Modules__Settings__site__Site__ApiBaseUrl", "http://localhost:" + WebApiPort)
+    .WithEnvironment("Modules__Settings__site__Site__ListPageSize", listPageSize.ToString(System.Globalization.CultureInfo.InvariantCulture))
+    .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__SiteBaseUrl", siteOrigin)
+    .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__AssetUrlTemplate", "/api/storage/public/{tenant}/{id}")
+    .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__ServiceAuthority", Issuer)
+    .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__ServiceClientId", RenderClient)
+    .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__ServiceClientSecret", renderClientSecret)
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceAuthority", Issuer)
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientId", RenderClient)
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientSecret", renderClientSecret)
@@ -147,6 +172,8 @@ var modules = new (string Name, string Id, string[] ClientParts, string Admin, s
     ("Seo", "seo", ["WebApi.Modules.Seo.Client", "Module.Seo"], "seo.*", [], ["seo.reports", "seo.cornerstones"]),
     ("Ai", "ai", ["WebApi.Modules.Ai.Client", "Module.Ai"], "ai.*", ["ai.use"], ["ai.use"]),
     ("Impersonation", "impersonation", ["WebApi.Modules.Impersonation.Client", "Module.Impersonation"], "impersonation.*", [], []),
+    // Server only: the public site has no client part and no permissions.
+    ("Site", "site", [], "", [], []),
 };
 
 foreach (var (name, id, clientParts, admin, writer, editor) in modules)
@@ -175,7 +202,7 @@ foreach (var (name, id, clientParts, admin, writer, editor) in modules)
     webApi.WithEnvironment($"Modules__Local__{id}", web + Path.DirectorySeparatorChar);
     foreach (var (part, path) in parts)
         webApi.WithEnvironment(ClientLocal + part, path);
-    grants["acme-admin@modular.local"].Add(admin);
+    if (admin.Length > 0) grants["acme-admin@modular.local"].Add(admin);
     grants["writer@modular.local"].AddRange(writer);
     grants["editor@modular.local"].AddRange(editor);
 }
@@ -189,6 +216,22 @@ foreach (var (email, permissions) in grants)
         webApi.WithEnvironment($"Access__DevGrants__{g}__Permissions__{i}", permissions[i]);
     g++;
 }
+
+// The site's own host: the routes of Module.Site's README. A site route never carries a client's X-Tenant, so the host
+// name alone chooses the tenant; the order values stay below every other route's.
+builder.AddYarp("site")
+    .WithHostPort(SitePort)
+    .WithConfiguration(yarp =>
+    {
+        var api = yarp.AddCluster("webapi", new object[] { webApi.GetEndpoint("http") });
+        yarp.AddRoute("/{**catch-all}", api).WithOrder(-1)
+            .WithTransformPathPrefix("/api/site/web")
+            .WithTransformRequestHeaderRemove("X-Tenant");
+        yarp.AddRoute("/_content/{**catch-all}", api).WithOrder(-2);
+        foreach (var path in (string[])["/api/storage/public/{**catch-all}", "/api/storage/links/{**catch-all}"])
+            yarp.AddRoute(path, api).WithOrder(-2).WithTransformRequestHeaderRemove("X-Tenant");
+    })
+    .WithReference(webApi).WaitFor(webApi);
 
 builder.AddProject<Projects.ModularBlazor_BlzWebClient>("blzwebclient", launchProfileName: null)
     .WithHttpEndpoint(port: ClientPort)

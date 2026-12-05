@@ -10,7 +10,8 @@ namespace soft.square.net.SeoFlow.Golden.Tests;
 /// <summary>
 /// Golden files for the starter displays: every display of <see cref="StarterDisplays.All"/>, in every device and in
 /// English and Arabic. A post kind's displays render as the post's page (<c>full</c>, as Content's render endpoint and
-/// Module.Seo's checks do) or in a list (card, teaser, list item); a block's in a list. One file per field and language,
+/// Module.Seo's checks do, and the reader formats <c>full-{name}</c>) or in a list (card, teaser, list item); a block's
+/// in a list. One file per field and language,
 /// Golden/{field}.{language}.json: display → device → SEO facts, where a device whose facts equal Default's says so.
 /// <c>UPDATE_GOLDEN=1</c> rewrites the files; a missing file is written and fails the test.
 /// </summary>
@@ -41,7 +42,7 @@ public sealed class GoldenTests
 
     public static RenderedDisplay Render(string field, string key, string culture, Device device)
     {
-        var page = Samples.Field(field).CanBeRoot && key == "full";
+        var page = Samples.Field(field).CanBeRoot && (key == "full" || key.StartsWith("full-", StringComparison.Ordinal));
         var request = new DisplayRenderRequest(Samples.Content(field, culture), Samples.Catalog(), key, device, culture,
             page ? RenderMode.Page : RenderMode.List, Samples.Sources(culture), Samples.Page(field, culture));
         return new DisplayPageRenderer(Services, NullLoggerFactory.Instance).RenderAsync(request).GetAwaiter().GetResult();
@@ -131,7 +132,7 @@ public sealed class GoldenTests
         return copy;
     }
 
-    private static void Golden(string name, JsonObject facts)
+    internal static void Golden(string name, JsonObject facts)
     {
         var path = Path.Combine(Samples.Here(), "Golden", name + ".json");
         var actual = SeoFacts.Pretty(facts).ReplaceLineEndings("\n") + "\n";

@@ -2,7 +2,8 @@
 
 The modules of the SEO flow working together: Content's posts and publish gate, DynamicFields' post kinds and displays,
 the ContentDesigner studio, Module.Seo's policy, checks, panel, keyword links and link graph, Keywords' concepts,
-Taxonomies' terms, Module.Ai's "Suggest with AI", Storage's images, and Impersonation's "Act as".
+Taxonomies' terms, Module.Ai's "Suggest with AI", Storage's images, Impersonation's "Act as", and Module.Site's public
+site behind its own gateway.
 This folder has two parts:
 
 - [`playground/`](playground): an Aspire AppHost that runs the platform with those modules, from their own
@@ -30,6 +31,7 @@ sit next to each other in one folder, the *workspace*. By default that is the fo
   Module.Taxonomies/         ModularBlazor.Module.Taxonomies
   Module.Ai/                 ModularBlazor.Module.Ai
   Module.Storage/            ModularBlazor.Module.Storage
+  Module.Site/               ModularBlazor.Module.Site
   Module.Impersonation/      ModularBlazor.Module.Impersonation
   Samples/                   this repo
 ```
@@ -51,9 +53,19 @@ Module.Ai needs a model. By default the playground starts a fake Ollama on port 
 the post's own words and says so in every reason, so "Suggest with AI" runs with no GPU or model download.
 `Playground:Ai=http://localhost:11434` uses a real Ollama instead, and `Playground:Ai=off` leaves Module.Ai out.
 
-It uses the fixed ports of every module playground (identity 5090, WebApi 5080, Blazor client 5070, the fake model 5095), so stop other
-playgrounds first, and stop this one when you are done. Data stays in the Docker volume `seoflow-playground-data` and
-in `playground/.data` (module catalogs and Storage's blobs).
+It uses the fixed ports of every module playground (identity 5090, WebApi 5080, Blazor client 5070, the fake model 5095)
+and 5085 for the site's gateway, so stop other playgrounds first, and stop this one when you are done. Data stays in the
+Docker volume `seoflow-playground-data` and in `playground/.data` (module catalogs and Storage's blobs).
+
+The public site is at `http://acme.localhost:5085/`, acme's host name. The gateway there sends pages to Module.Site and
+removes any `X-Tenant`, as a deployment's gateway does.
+
+| Option | What it does |
+| --- | --- |
+| `--Playground:Seo=off` | a deployment without Module.Seo |
+| `--Playground:Indexable=false` | an environment search engines may not index |
+| `--Playground:ListPageSize=2` | short list pages, to walk `?page=` with few posts |
+| `--Playground:Volume=<name>` | another data volume, to keep the default one as it is |
 
 ### People and grants
 
@@ -83,8 +95,8 @@ render pages for anonymous readers. Content's manifest grants those three (Modul
 older Content, write the last two by hand as above or keyword links and concepts are missing from public pages.
 
 The link graph tells internal links from external ones by the site's host: set it once in SEO → profile
-(`Primary host`: `news.example.test`, the playground's `Content:Render:SiteBaseUrl`). With no profile every link is
-external and related posts and the orphan report stay empty.
+(`Primary host`: `acme.localhost`). With no profile every link is external and related posts and the orphan report
+stay empty.
 
 ### Walking the flow
 
@@ -108,8 +120,9 @@ external and related posts and the orphan report stay empty.
    It has one h1, srcset and sizes on images, the head tags and JSON-LD.
 8. Run `without-seo`: posts publish as before, with no panel and no checks.
 
-Content renders pages for `https://news.example.test` (`Content:Render:SiteBaseUrl`) with AMP on for acme. The pages are
-indexable (`Indexing:Indexable`); outside Production the platform marks them noindex by default.
+Content renders pages for `http://acme.localhost:5085` (`Content:Render:SiteBaseUrl`). AMP is the tenant's setting
+(SEO → profile), off at first. The pages are indexable (`Indexing:Indexable`); outside Production the platform marks them
+noindex by default.
 
 ### Walking phase 2 (SEO rollout wave 8)
 
@@ -136,6 +149,23 @@ Do each step in English and in Arabic (the culture switch, and `culture=ar` on t
    with the drafts (`displays: "draft"`), so the change shows there first, while the public page and the publish gate
    still check what readers get. Delete the draft afterwards.
 
+### Walking phase 3 (the site, SEO rollout wave 11)
+
+Have a few published posts in Arabic and English, a section term on each category, one concept with three or more posts
+and one with fewer, and the publication profile's primary host set to `acme.localhost`. Seo's answers are cached for
+about a minute.
+
+1. **Addresses.** Posts answer at `/{language}/…`. Old addresses (no language) and `?lang=` answer 301.
+2. **Lists.** `/ar/`, `/en/{section}` and `/en/tags/{slug}` list posts as cards, page through `?page=`, show
+   breadcrumbs and carry JSON-LD. A thin tag is `noindex` and left out of the sitemaps; an empty section is 404.
+3. **Crawl files.** `robots.txt` (AI training blocked), `sitemap.xml` and its parts, `sitemap-news.xml`,
+   `/.well-known/tdmrep.json`, `feed.xml` and `atom.xml` per page. With `Seo=off`, Site's plain sitemap and robots.
+4. **Redirects and links.** A manual redirect (SEO → redirects) and a host other than the primary one answer 301. A
+   format of a post (`?format=full-visual`) links keywords to `/{language}/tags/{slug}`.
+5. **AMP.** Off: `/amp/…` answers 301, no `amphtml`, no AMP device in the studio or the Displays tab. On: the AMP
+   page works.
+6. **Indexable off.** Every page is `noindex` with the staging ribbon, and `robots.txt` disallows everything.
+
 ## Golden files
 
 `tests/SeoFlow.Golden.Tests` renders every display of DynamicFields.Rendering's starter library. It uses the published
@@ -145,6 +175,10 @@ package, the same one Content and Module.Seo pin:
 - in every device (Default, Desktop, Tablet, Mobile, AMP), in English and Arabic;
 - compared by their SEO facts (headings, images, links, head tags, JSON-LD) with `Golden/{field}.{language}.json`. A
   device whose facts equal Default's says so instead of repeating them.
+
+The post kinds' `full-*` formats are rendered as pages too. `ListGoldenTests` renders a section page and a tag page of
+every post kind in each list display (`card`, `teaser`, `list-item`) into `Golden/list.{display}.{language}.json`. The
+site's own pages (home, section, tag) have their golden files in Module.Site.
 
 `A_post_page_keeps_the_seo_rules` checks every post kind's page in every device and language:
 

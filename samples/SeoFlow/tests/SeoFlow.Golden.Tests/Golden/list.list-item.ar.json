@@ -1,0 +1,355 @@
+{
+  "display": "list-item",
+  "headingLevel": 2,
+  "items": [
+    {
+      "url": "https://news.example.test/ar/article/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (article)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/ar/news/2026/11/30/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (news)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/ar/review/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (review)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/ar/blog/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (blog)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/ar/video/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (video)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/ar/reportage/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (reportage)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/ar/photo-story/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (photo-story)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    },
+    {
+      "url": "https://news.example.test/ar/other/line-4",
+      "display": "list-item (starter)",
+      "headings": [
+        "h2: افتتاح الخط الرابع لمترو القاهرة (other)"
+      ],
+      "summary": [
+        "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا."
+      ],
+      "images": [
+        {
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00 \"30‏‏/11‏‏/2026 8:00 ص\""
+      ]
+    }
+  ],
+  "sectionPage": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://news.example.test/ar/cities?page=2",
+    "url": "https://news.example.test/ar/cities?page=2",
+    "name": "مدن – صفحة 2",
+    "description": "أخبار المدن",
+    "inLanguage": "ar",
+    "isPartOf": {
+      "@type": "WebSite",
+      "url": "https://news.example.test/ar/",
+      "name": "أخبار المثال"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": "https://news.example.test/ar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "مدن"
+        }
+      ]
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "url": "https://news.example.test/ar/article/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "url": "https://news.example.test/ar/news/2026/11/30/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "url": "https://news.example.test/ar/review/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "url": "https://news.example.test/ar/blog/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "url": "https://news.example.test/ar/video/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "url": "https://news.example.test/ar/reportage/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "url": "https://news.example.test/ar/photo-story/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "url": "https://news.example.test/ar/other/line-4"
+        }
+      ]
+    }
+  },
+  "tagPage": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://news.example.test/ar/tags/cairo-metro",
+    "url": "https://news.example.test/ar/tags/cairo-metro",
+    "name": "مترو القاهرة",
+    "inLanguage": "ar",
+    "isPartOf": {
+      "@type": "WebSite",
+      "url": "https://news.example.test/ar/",
+      "name": "أخبار المثال"
+    },
+    "about": {
+      "@type": "Organization",
+      "name": "مترو القاهرة",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q11887"
+      ],
+      "url": "https://news.example.test/ar/tags/cairo-metro"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": "https://news.example.test/ar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "مترو القاهرة"
+        }
+      ]
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://news.example.test/ar/article/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://news.example.test/ar/news/2026/11/30/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://news.example.test/ar/review/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://news.example.test/ar/blog/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://news.example.test/ar/video/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://news.example.test/ar/reportage/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://news.example.test/ar/photo-story/line-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://news.example.test/ar/other/line-4"
+        }
+      ]
+    }
+  }
+}

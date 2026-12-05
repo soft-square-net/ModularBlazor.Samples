@@ -706,6 +706,2570 @@
       }
     }
   },
+  "full-listen": {
+    "default": {
+      "display": "full-listen (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link amphtml: https://news.example.test/ar/video/line-4/amp",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: المقابلة",
+        "h2: المحطات",
+        "h2: جولة في الخط الرابع",
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "eager",
+          "fetchpriority": "high",
+          "sizes": "(min-width: 960px) 480px, (min-width: 640px) 50vw, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
+      "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "full-listen (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: المقابلة",
+        "h2: المحطات",
+        "h2: جولة في الخط الرابع",
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "sizes": "(min-width: 960px) 480px, (min-width: 640px) 50vw, 100vw",
+          "layout": "responsive",
+          "data-hero": "",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
+      "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    }
+  },
+  "full-long-read": {
+    "default": {
+      "display": "full-long-read (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link amphtml: https://news.example.test/ar/video/line-4/amp",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: المحطات",
+        "h2: جولة في الخط الرابع",
+        "h2: المقابلة",
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/1280x720/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "1280",
+          "height": "720",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "eager",
+          "fetchpriority": "high",
+          "sizes": "(min-width: 1280px) 1280px, 100vw",
+          "srcset": "6: https://api.example.test/api/storage/public/acme/img-lead/320x180/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1080/cairo-metro-line-4.jpg?v=v1abc 1920w",
+          "sources": [
+            "image/webp: 6: https://api.example.test/api/storage/public/acme/img-lead/320x180/cairo-metro-line-4.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1080/cairo-metro-line-4.webp?v=v1abc 1920w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
+      "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "full-long-read (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: المحطات",
+        "h2: جولة في الخط الرابع",
+        "h2: المقابلة",
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/1280x720/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "1280",
+          "height": "720",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "sizes": "(min-width: 1280px) 1280px, 100vw",
+          "layout": "responsive",
+          "data-hero": "",
+          "srcset": "6: https://api.example.test/api/storage/public/acme/img-lead/320x180/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1080/cairo-metro-line-4.jpg?v=v1abc 1920w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        }
+      ],
+      "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    }
+  },
+  "full-skim": {
+    "default": {
+      "display": "full-skim (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link amphtml: https://news.example.test/ar/video/line-4/amp",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: المحطات",
+        "h2: جولة في الخط الرابع",
+        "h2: المقابلة",
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/1280x960/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "1280",
+          "height": "960",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "eager",
+          "fetchpriority": "high",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "6: https://api.example.test/api/storage/public/acme/img-lead/320x240/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1440/cairo-metro-line-4.jpg?v=v1abc 1920w",
+          "sources": [
+            "image/webp: 6: https://api.example.test/api/storage/public/acme/img-lead/320x240/cairo-metro-line-4.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1440/cairo-metro-line-4.webp?v=v1abc 1920w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
+      "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "full-skim (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: المحطات",
+        "h2: جولة في الخط الرابع",
+        "h2: المقابلة",
+        "h2: صور",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/1280x960/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "1280",
+          "height": "960",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "data-hero": "",
+          "srcset": "6: https://api.example.test/api/storage/public/acme/img-lead/320x240/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1440/cairo-metro-line-4.jpg?v=v1abc 1920w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        }
+      ],
+      "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    }
+  },
+  "full-visual": {
+    "default": {
+      "display": "full-visual (starter)",
+      "tree": "Default",
+      "amp": false,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link amphtml: https://news.example.test/ar/video/line-4/amp",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: صور",
+        "h2: جولة في الخط الرابع",
+        "h2: المحطات",
+        "h2: المقابلة",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/1280x720/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "1280",
+          "height": "720",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "eager",
+          "fetchpriority": "high",
+          "sizes": "100vw",
+          "srcset": "6: https://api.example.test/api/storage/public/acme/img-lead/320x180/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1080/cairo-metro-line-4.jpg?v=v1abc 1920w",
+          "sources": [
+            "image/webp: 6: https://api.example.test/api/storage/public/acme/img-lead/320x180/cairo-metro-line-4.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1080/cairo-metro-line-4.webp?v=v1abc 1920w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        },
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "loading": "lazy",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
+      "media": [
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    },
+    "mobile": "same as default (Default tree)",
+    "tablet": "same as default (Default tree)",
+    "desktop": "same as default (Default tree)",
+    "amp": {
+      "display": "full-visual (starter)",
+      "tree": "Default",
+      "amp": true,
+      "head": [
+        "title: افتتاح الخط الرابع لمترو القاهرة (video) - أخبار المثال",
+        "meta description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta robots: max-image-preview:large",
+        "link canonical: https://news.example.test/ar/video/line-4",
+        "link alternate ar: https://news.example.test/ar/video/line-4",
+        "link alternate en: https://news.example.test/en/video/line-4",
+        "link alternate x-default: https://news.example.test/en/video/line-4",
+        "meta og:type: article",
+        "meta og:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta og:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta og:url: https://news.example.test/ar/video/line-4",
+        "meta og:site_name: أخبار المثال",
+        "meta og:locale: ar",
+        "meta og:locale:alternate: en",
+        "meta og:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc",
+        "meta og:image:width: 1200",
+        "meta og:image:height: 630",
+        "meta article:published_time: 2026-11-30T08:00:00+02:00",
+        "meta article:modified_time: 2026-11-30T10:30:00+02:00",
+        "meta article:section: مدن",
+        "meta article:tag: مترو القاهرة",
+        "meta article:tag: النقل",
+        "meta twitter:card: summary_large_image",
+        "meta twitter:site: @examplenews",
+        "meta twitter:title: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "meta twitter:description: يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "meta twitter:image: https://api.example.test/api/storage/public/acme/img-social/1200x630/metro-social.jpg?v=v1abc"
+      ],
+      "headings": [
+        "h1: افتتاح الخط الرابع لمترو القاهرة (video)",
+        "h2: صور",
+        "h2: جولة في الخط الرابع",
+        "h2: المحطات",
+        "h2: المقابلة",
+        "h2: الحفر",
+        "h3: المحطات",
+        "h3: جولة في الخط الرابع",
+        "h3: المقابلة",
+        "h3: صور"
+      ],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/1280x720/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "1280",
+          "height": "720",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "sizes": "100vw",
+          "layout": "responsive",
+          "data-hero": "",
+          "srcset": "6: https://api.example.test/api/storage/public/acme/img-lead/320x180/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1920x1080/cairo-metro-line-4.jpg?v=v1abc 1920w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        },
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+          "width": "1280",
+          "height": "854",
+          "alt": "محطة جديدة",
+          "sizes": "(min-width: 960px) 960px, 100vw",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-station/320x213/station.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc 1280w"
+        }
+      ],
+      "media": [
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+        "amp-video: https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "amp-audio: https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3"
+      ],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00",
+        "dateModified: 2026-11-30T10:30:00+02:00"
+      ],
+      "links": [
+        "tag: مدن → https://news.example.test/ar/cities",
+        "author: سارة عادل → https://news.example.test/ar/authors/sara-adel",
+        "tag: مترو القاهرة → https://news.example.test/ar/tags/cairo-metro",
+        "tag: النقل → https://news.example.test/ar/tags/transport"
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "url": "https://news.example.test/ar/video/line-4",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://news.example.test/ar/video/line-4"
+        },
+        "name": "افتتاح الخط الرابع لمترو القاهرة (video)",
+        "description": "يربط الخط الجديد الجيزة بالقاهرة الجديدة ويخدم مليون راكب يوميا.",
+        "thumbnailUrl": [
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x675/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 675
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x900/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 900
+          },
+          {
+            "@type": "ImageObject",
+            "url": "https://api.example.test/api/storage/public/acme/img-lead/1200x1200/cairo-metro-line-4.jpg?v=v1abc",
+            "width": 1200,
+            "height": 1200
+          }
+        ],
+        "author": [
+          {
+            "@type": "Person",
+            "name": "سارة عادل",
+            "url": "https://news.example.test/ar/authors/sara-adel"
+          }
+        ],
+        "uploadDate": "2026-11-30T08:00:00+02:00",
+        "dateModified": "2026-11-30T10:30:00+02:00",
+        "genre": "مدن",
+        "keywords": [
+          "مترو القاهرة",
+          "النقل"
+        ],
+        "about": [
+          {
+            "@type": "Organization",
+            "name": "مترو القاهرة",
+            "sameAs": [
+              "https://www.wikidata.org/wiki/Q11887"
+            ],
+            "url": "https://news.example.test/ar/tags/cairo-metro"
+          }
+        ],
+        "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+        "embedUrl": "https://player.example.test/line-4",
+        "duration": "PT4M30S",
+        "transcript": "أهلا بكم.",
+        "inLanguage": "ar",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Example News",
+          "url": "https://news.example.test",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://news.example.test/logo.png",
+            "width": 600,
+            "height": 60
+          }
+        },
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          },
+          {
+            "@type": "Quotation",
+            "text": "إنه يوم عظيم للمدينة",
+            "spokenByCharacter": {
+              "@type": "Person",
+              "name": "وزير النقل"
+            },
+            "citation": "https://news.example.test/en/news/minister"
+          }
+        ],
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+            "width": 1280,
+            "height": 854,
+            "description": "محطة جديدة",
+            "caption": "محطة الجيزة",
+            "creditText": "Photo: M. Ali"
+          }
+        ],
+        "video": [
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "VideoObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/vid-ride/ride.mp4",
+            "width": 1920,
+            "height": 1080,
+            "encodingFormat": "video/mp4",
+            "name": "جولة في الخط الرابع",
+            "description": "وصف قصير لهذا الجزء.",
+            "thumbnailUrl": {
+              "@type": "ImageObject",
+              "url": "https://api.example.test/api/storage/public/acme/img-station/1280x854/station.jpg?v=v1abc",
+              "width": 1280,
+              "height": 854
+            },
+            "uploadDate": "2026-11-29T18:00:00+02:00",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "audio": [
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          },
+          {
+            "@type": "AudioObject",
+            "contentUrl": "https://api.example.test/api/storage/public/acme/aud-interview/interview.mp3",
+            "encodingFormat": "audio/mpeg",
+            "name": "المقابلة",
+            "description": "وصف قصير لهذا الجزء.",
+            "duration": "PT4M30S",
+            "transcript": "أهلا بكم."
+          }
+        ],
+        "text": "المحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم.\n\nالحفر\n\nالمحطات\n\nاقرأ جدول المواعيد قبل السفر.\n\nافتتح الخط الرابع اليوم."
+      }
+    }
+  },
   "list-item": {
     "default": {
       "display": "list-item (starter)",
@@ -715,7 +3279,21 @@
       "headings": [
         "h2: افتتاح الخط الرابع لمترو القاهرة (video)"
       ],
-      "images": [],
+      "images": [
+        {
+          "tag": "img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "loading": "lazy",
+          "sizes": "96px",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w",
+          "sources": [
+            "image/webp: 5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.webp?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.webp?v=v1abc 1280w"
+          ]
+        }
+      ],
       "media": [],
       "times": [
         "datePublished: 2026-11-30T08:00:00+02:00"
@@ -734,7 +3312,18 @@
       "headings": [
         "h2: افتتاح الخط الرابع لمترو القاهرة (video)"
       ],
-      "images": [],
+      "images": [
+        {
+          "tag": "amp-img",
+          "src": "https://api.example.test/api/storage/public/acme/img-lead/640x640/cairo-metro-line-4.jpg?v=v1abc",
+          "width": "640",
+          "height": "640",
+          "alt": "قطار على رصيف محطة الخط الرابع",
+          "sizes": "96px",
+          "layout": "responsive",
+          "srcset": "5: https://api.example.test/api/storage/public/acme/img-lead/320x320/cairo-metro-line-4.jpg?v=v1abc 320w … https://api.example.test/api/storage/public/acme/img-lead/1280x1280/cairo-metro-line-4.jpg?v=v1abc 1280w"
+        }
+      ],
       "media": [],
       "times": [
         "datePublished: 2026-11-30T08:00:00+02:00"
@@ -768,7 +3357,9 @@
         }
       ],
       "media": [],
-      "times": [],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00"
+      ],
       "links": [],
       "jsonLd": null
     },
@@ -796,7 +3387,9 @@
         }
       ],
       "media": [],
-      "times": [],
+      "times": [
+        "datePublished: 2026-11-30T08:00:00+02:00"
+      ],
       "links": [],
       "jsonLd": null
     }
