@@ -27,6 +27,7 @@
 // A deployment without Module.Seo: --Playground:Seo=off starts the same platform without it, on catalogs of its own
 // (the platform has no per-tenant module switch yet), so posts publish as before.
 // An environment that may not be indexed: --Playground:Indexable=false (the platform's Indexing:Indexable).
+// Short list pages, to see ?page= with few posts: --Playground:ListPageSize=3 (Module.Site's Site:ListPageSize).
 //
 // It uses the same fixed ports as every module playground and the platform's Hybird lab (the client and identity are
 // registered for them): stop those first. The site gateway takes 5085. Data stays in the Docker volume
@@ -48,6 +49,7 @@ const int SitePort = 5085;
 const string SiteHost = "acme.localhost";
 var siteOrigin = $"http://{SiteHost}:{SitePort}";
 var indexable = !string.Equals(builder.Configuration["Playground:Indexable"], "false", StringComparison.OrdinalIgnoreCase);
+var listPageSize = int.TryParse(builder.Configuration["Playground:ListPageSize"], out var size) ? size : 20;
 var volume = builder.Configuration["Playground:Volume"] is { Length: > 0 } volumeSetting ? volumeSetting : "seoflow-playground-data";
 const string Issuer = "http://localhost:5090/";
 const string ClientOrigin = "http://localhost:5070";
@@ -121,6 +123,7 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
     .WithEnvironment("Indexing__Indexable", indexable ? "true" : "false")
     // Module.Site reads Content, ContentDesigner and Seo through the gateway (here the WebApi itself).
     .WithEnvironment("Modules__Settings__site__Site__ApiBaseUrl", "http://localhost:" + WebApiPort)
+    .WithEnvironment("Modules__Settings__site__Site__ListPageSize", listPageSize.ToString(System.Globalization.CultureInfo.InvariantCulture))
     .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__SiteBaseUrl", siteOrigin)
     .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__AssetUrlTemplate", "/api/storage/public/{tenant}/{id}")
     .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__ServiceAuthority", Issuer)
