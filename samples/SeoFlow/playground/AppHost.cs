@@ -136,7 +136,7 @@ var modules = new (string Name, string Id, string[] ClientParts, string Admin, s
     ("Storage", "storage", ["WebApi.Modules.Storage.Client", "Module.Storage", "Module.Storage.Shares"],
         "storage.*", ["storage.access"], ["storage.access"]),
     ("Content", "content", ["WebApi.Modules.Content.Client", "Module.Content"],
-        "content.*", ["content.author", "content.publish"], ["content.author", "content.review", "content.publish", "content.publish-override"]),
+        "content.*", ["content.author", "content.publish"], ["content.author", "content.review", "content.publish", "content.publish-override", "content.richtext.full"]),
     ("ContentDesigner", "contentdesigner", ["WebApi.Modules.ContentDesigner.Client", "Module.ContentDesigner/"],
         "contentdesigner.*", ["contentdesigner.read", "contentdesigner.arrange", "contentdesigner.publish"],
         ["contentdesigner.read", "contentdesigner.arrange", "contentdesigner.publish"]),
