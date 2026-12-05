@@ -65,7 +65,7 @@ Writer) with a random password nobody needs. Sign in as **acme-admin** once; fro
 
 - acme-admin: everything of these modules, plus "Act as" and `access.grants.manage`;
 - the writer: author and publish posts, arrange them in the studio;
-- the editor: the same, plus review and `content.publish-override`.
+- the editor: the same, plus review, `content.publish-override` and `content.richtext.full` (to format others' text).
 
 Dev grants are written **lazily**, the first time that person calls the API, so nobody shows in Act as's list until then.
 Write them once as acme-admin with `POST /api/identity/grants` (`{userId, permission, scope: "tenant"}`). These grants
