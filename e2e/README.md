@@ -30,7 +30,7 @@ made once and reused.
 
 ## When it runs
 
-Not on pull requests: it builds the platform and ten modules from their default branches and tests them together.
+Not on every pull request (only those that change `e2e/` or the workflow): it builds the platform and ten modules from their default branches and tests them together.
 [`.github/workflows/e2e-smoke.yml`](../.github/workflows/e2e-smoke.yml) runs it **every night** (02:30 UTC) and **on
 demand** (Actions → E2E smoke → Run workflow). On demand, `refs` tests other branches, for example
 `Module.Content=fix/render Platform=feat/x`. The Playwright report, the traces of failed steps and the playground's log

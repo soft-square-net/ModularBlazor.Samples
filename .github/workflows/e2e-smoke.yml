@@ -1,10 +1,15 @@
 # The newsroom smoke suite (e2e/README.md): builds the platform and every module of the SeoFlow playground from their
 # default branches, starts the playground, and runs the Playwright flow (DynamicFields → Content → ContentDesigner →
-# the public site), with the AMP validator and axe-core. Nightly and on demand only: it takes a while, and it tests
-# the other repositories' main branches together, not this pull request.
+# the public site), with the AMP validator and axe-core. Nightly and on demand: it takes a while, and it tests the
+# other repositories' main branches together. Pull requests run it only when they change the suite itself.
 name: E2E smoke
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'e2e/**'
+      - '.github/workflows/e2e-smoke.yml'
   schedule:
     - cron: '30 2 * * *'   # 02:30 UTC every night
   workflow_dispatch:
