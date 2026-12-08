@@ -13,21 +13,7 @@ ws="${1:?usage: workspace.sh <workspace> [--no-build]}"
 build=1
 [[ "${2:-}" == "--no-build" ]] && build=0
 mkdir -p "$ws"
-
-# Folder, repository and branch. Keep in step with the modules in samples/SeoFlow/playground/AppHost.cs.
-repos=(
-  "Platform ModularBlazor.Platform main"
-  "Module.DynamicFields ModularBlazor.Module.DynamicFields master"
-  "Module.Storage ModularBlazor.Module.Storage main"
-  "Module.Content ModularBlazor.Module.Content main"
-  "Module.ContentDesigner ModularBlazor.Module.ContentDesigner main"
-  "Module.Keywords ModularBlazor.Module.Keywords master"
-  "Module.Taxonomies ModularBlazor.Module.Taxonomies master"
-  "Module.Seo ModularBlazor.Module.Seo main"
-  "Module.Ai ModularBlazor.Module.Ai main"
-  "Module.Impersonation ModularBlazor.Module.Impersonation main"
-  "Module.Site ModularBlazor.Module.Site main"
-)
+source "$(dirname "$0")/modules.sh"
 
 for entry in "${repos[@]}"; do
   read -r folder repo branch <<<"$entry"
@@ -45,6 +31,6 @@ for entry in "${repos[@]}"; do
   read -r folder _ _ <<<"$entry"
   [[ "$folder" == Platform ]] && continue
   echo "::group::build $folder"
-  (cd "$ws/$folder" && dotnet build -c Debug -nologo -v:q -clp:ErrorsOnly)
+  build_module "$ws/$folder" "$folder"
   echo "::endgroup::"
 done

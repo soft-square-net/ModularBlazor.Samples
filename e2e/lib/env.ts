@@ -20,6 +20,11 @@ export const api = process.env.E2E_API_URL ?? 'http://localhost:5080/';
 export const client = process.env.E2E_CLIENT_URL ?? 'http://localhost:5070/';
 export const site = process.env.E2E_SITE_URL ?? 'http://acme.localhost:5085';
 export const tenant = 'acme';
+/**
+ * The identity service's "no tenant" value for the `tenant` parameter (Platform's ConnectEndpoints.PlatformTenant):
+ * a platform sign-in, for accounts with a platform role.
+ */
+export const platform = '~platform';
 
 /** The Blazor client's OAuth client, and its callback on the playground's client port. */
 export const oauthClient = 'blazor-client';
@@ -39,5 +44,7 @@ export function devAccount(email: string): Account {
 
 /** The tenant admin: signs in once; everyone else is reached with Act as. */
 export const adminEmail = 'acme-admin@modular.local';
+/** The platform admin (platform role, no tenant membership): signs in with `tenant: env.platform` only. */
+export const platformAdminEmail = 'admin@modular.local';
 export const writerEmail = 'writer@modular.local';
 export const writerName = 'Wafa Writer';
