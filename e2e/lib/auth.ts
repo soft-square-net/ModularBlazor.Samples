@@ -22,8 +22,13 @@ class Jar {
 
 const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&#x2B;/g, '+').replace(/&#x2F;/g, '/').replace(/&#x3D;/g, '=').replace(/&quot;/g, '"');
 
-/** Signs in with the identity service's login form and returns an access token for the tenant. */
-export async function signIn(account: env.Account, tenant = env.tenant): Promise<string> {
+/**
+ * Signs in with the identity service's login form and returns an access token for the tenant, or, with
+ * `env.platform` as the tenant, a platform token (no tenant claim). The identity service gives a platform token only to
+ * an account with a platform role (`admin@modular.local`); asking for a tenant the account isn't a member of is refused
+ * with `access_denied`, which is why the platform admin can't sign in "for acme".
+ */
+export async function signIn(account: env.Account, tenant: string = env.tenant): Promise<string> {
   const jar = new Jar();
   const verifier = b64url(randomBytes(32));
   const challenge = b64url(createHash('sha256').update(verifier).digest());
@@ -41,7 +46,10 @@ export async function signIn(account: env.Account, tenant = env.tenant): Promise
       const next = new URL(response.headers.get('location')!, url);
       if (next.href.startsWith(env.redirectUri)) {
         code = next.searchParams.get('code');
-        if (!code) throw new Error(`The sign-in of ${account.email} was refused: ${next.searchParams.get('error') ?? 'no code'}`);
+        if (!code) {
+          const why = next.searchParams.get('error_description');
+          throw new Error(`The sign-in of ${account.email} (tenant ${tenant}) was refused: ${next.searchParams.get('error') ?? 'no code'}${why ? ` (${why})` : ''}`);
+        }
         break;
       }
       url = next;
@@ -72,6 +80,11 @@ export async function signIn(account: env.Account, tenant = env.tenant): Promise
   });
   if (!token.ok) throw new Error(`The token request for ${account.email} failed (${token.status}).`);
   return (await token.json()).access_token;
+}
+
+/** The platform admin's platform token (no tenant): for platform routes such as `/api/dynamicfields/engine`. */
+export function signInPlatformAdmin(): Promise<string> {
+  return signIn(env.devAccount(env.platformAdminEmail), env.platform);
 }
 
 /** Exchanges an impersonation ticket for the acted-as member's token (the client's IdentitySwitch does the same). */

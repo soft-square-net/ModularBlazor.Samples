@@ -49,6 +49,21 @@ dotnet run -p:Workspace=D:/src/modularblazor/         # another workspace
 `Playground__ContentDesigner=D:/src/ContentDesigner-fix dotnet run --launch-profile dev`. The AppHost stops with a clear
 message when a build is missing.
 
+**After a `git pull` (or any edit) in a module, build it again before starting the playground.** `dotnet run` builds
+only the platform; each module runs from whatever Debug build its checkout already has, so a pulled fix is not live
+until that module is built, and nothing says so. Either build the changed checkouts yourself, or start the playground
+with [`e2e/scripts/playground.sh`](../../e2e/scripts/playground.sh) (Git Bash on Windows), which does it for you:
+
+```bash
+e2e/scripts/playground.sh ..                    # the workspace; rebuilds out-of-date modules, then starts and waits
+e2e/scripts/playground.sh .. "" --no-rebuild    # only name the out-of-date modules, start with their old builds
+```
+
+A module is out of date when it has no build, when its HEAD moved since the script last built it, or when a source file
+under `src/` (or a build file at its root) is newer than its build. Up-to-date modules are left alone, so the check
+costs nothing when nothing changed. The script starts the playground on its own data volume (`seoflow-e2e`); see
+[e2e/README.md](../../e2e/README.md). A module pointed elsewhere with `Playground:<Name>` is not checked.
+
 Module.Ai needs a model. By default the playground starts a fake Ollama on port 5095 (`FakeOllama.cs`). It answers from
 the post's own words and says so in every reason, so "Suggest with AI" runs with no GPU or model download.
 `Playground:Ai=http://localhost:11434` uses a real Ollama instead, and `Playground:Ai=off` leaves Module.Ai out.

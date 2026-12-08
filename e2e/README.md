@@ -63,6 +63,11 @@ You need the .NET 10 SDK, Node 20 or newer, Docker, and `GITHUB_PACKAGES_TOKEN` 
    e2e/scripts/playground.sh ../e2e-workspace          # waits until every part answers
    ```
 
+   Before it starts, it rebuilds every module whose Debug build is out of date (no build, HEAD moved since its last
+   build, or a source file newer than the build), so a `git pull` in a module is live without building it by hand.
+   `--no-rebuild` only lists those modules and starts with their old builds. It refuses to start while something
+   else answers on the identity port (5090): another playground would answer its checks in its place.
+
    or by hand (PowerShell):
 
    ```powershell
@@ -82,7 +87,13 @@ You need the .NET 10 SDK, Node 20 or newer, Docker, and `GITHUB_PACKAGES_TOKEN` 
 `E2E_WORKSPACE` defaults to the folder that holds this repo (the playground's own default workspace). The suite signs
 in as `acme-admin@modular.local` with the password the platform checkout's identity settings
 (`appsettings.Development.json`) seed; it never prints it. Everyone else is reached with **Act as**, never with a
-password. `E2E_IDENTITY_URL`, `E2E_API_URL`, `E2E_CLIENT_URL` and `E2E_SITE_URL` change the addresses.
+password.
+
+For a check as the **platform admin** (`admin@modular.local`, platform role, member of no tenant), use
+`signInPlatformAdmin()` from `lib/auth.ts`: it asks the identity service for a platform token (`tenant=~platform`, no
+tenant claim). `signIn` with the default tenant fails for that account with `access_denied` ("not a member of tenant
+'acme'"). A tenant-scoped route still needs the tenant, so send `X-Tenant: acme` with the platform token, e.g.
+`GET /api/dynamicfields/engine` (acme-admin gets 403 there). `E2E_IDENTITY_URL`, `E2E_API_URL`, `E2E_CLIENT_URL` and `E2E_SITE_URL` change the addresses.
 
 The AMP validator's rules are JavaScript from `cdn.ampproject.org`, downloaded once into
 `Module.ContentDesigner/tools/amp-validator/.cache`. Where that host can't be reached, the AMP steps fail with "Could
@@ -95,13 +106,14 @@ not fetch the AMP validator"; `node <that folder>/validate.mjs --fetch-only` fil
 e2e/
   tests/newsroom.spec.ts   the flow and the public page checks
   lib/env.ts               addresses, the workspace, the dev account
-  lib/auth.ts              sign-in (authorization code + PKCE) and the Act as token exchange, for the API steps
+  lib/auth.ts              sign-in (authorization code + PKCE; a tenant or the platform) and the Act as token exchange
   lib/newsroom.ts          the flow's API steps: tenant setup, the kind, the post, the review, the design
   lib/image.ts             the lead image (a PNG drawn in code) and its upload to a public folder
   lib/ui.ts                the browser steps: sign-in, opening pages, Act as
   lib/amp.ts               the AMP validator, through ContentDesigner's runner
   scripts/workspace.sh     clone and build the workspace
-  scripts/playground.sh    start the playground and wait for it
+  scripts/playground.sh    rebuild out-of-date modules, start the playground and wait for it
+  scripts/modules.sh       the workspace's checkouts and the out-of-date check (sourced by the two above)
 ```
 
 ## When it fails
