@@ -99,8 +99,14 @@ for (const language of ['en', 'ar'] as const) {
     const ampUrl = () => env.site + '/amp' + paths[language];
 
     test('head: title, description, canonical, hreflang, amphtml', async () => {
-      const response = await page.goto(url());
-      expect(response?.status()).toBe(200);
+      // On a new tenant the first step has just turned AMP on in Seo's policy. Module.Site keeps Seo's settings up to
+      // Site:CacheSeconds (60 s by default), and until then it serves pages without the amphtml link, as documented. So
+      // wait for the link a little longer than that cache before checking the rest of the head.
+      await expect(async () => {
+        const response = await page.goto(url());
+        expect(response?.status()).toBe(200);
+        await expect(page.locator('head link[rel=amphtml]')).toHaveCount(1, { timeout: 1000 });
+      }).toPass({ timeout: 90_000, intervals: [5_000] });
       await expect(page.locator('html')).toHaveAttribute('lang', language);
       await expect(page.locator('html')).toHaveAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
       await expect(page).toHaveTitle(new RegExp(escape(text().headline)));
