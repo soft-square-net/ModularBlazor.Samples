@@ -1,0 +1,16 @@
+{
+  "name": "modularblazor-e2e-smoke",
+  "private": true,
+  "description": "Playwright smoke suite of the newsroom flow on the SeoFlow playground: a post kind in DynamicFields, a post in Content, its design in ContentDesigner, the public page on Module.Site.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.10.1"
+  }
+}

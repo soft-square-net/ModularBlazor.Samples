@@ -1,0 +1,107 @@
+# The newsroom smoke suite (e2e/README.md): builds the platform and every module of the SeoFlow playground from their
+# default branches, starts the playground, and runs the Playwright flow (DynamicFields → Content → ContentDesigner →
+# the public site), with the AMP validator and axe-core. Nightly and on demand: it takes a while, and it tests the
+# other repositories' main branches together. Pull requests run it only when they change the suite itself.
+name: E2E smoke
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'e2e/**'
+      - '.github/workflows/e2e-smoke.yml'
+  schedule:
+    - cron: '30 2 * * *'   # 02:30 UTC every night
+  workflow_dispatch:
+    inputs:
+      refs:
+        description: 'Checkouts to test instead of a default branch, e.g. "Module.Content=fix/x Platform=feat/y"'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: e2e-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      # NuGet.Config of every checkout reads the feed's token from here.
+      GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+      E2E_WORKSPACE: ${{ github.workspace }}/..
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The platform and the modules, next to this checkout (the playground's default workspace).
+      - name: Clone the workspace
+        run: e2e/scripts/workspace.sh "$E2E_WORKSPACE" --no-build
+
+      - name: Check out the asked refs
+        if: inputs.refs != ''
+        env:
+          REFS: ${{ inputs.refs }}
+        run: |
+          for pair in $REFS; do
+            folder="${pair%%=*}"; ref="${pair#*=}"
+            git -C "$E2E_WORKSPACE/$folder" fetch --depth 1 origin "$ref"
+            git -C "$E2E_WORKSPACE/$folder" checkout --detach FETCH_HEAD
+            echo "$folder: $(git -C "$E2E_WORKSPACE/$folder" log -1 --format='%h %s')"
+          done
+
+      - name: Build the modules
+        run: e2e/scripts/workspace.sh "$E2E_WORKSPACE"
+
+      - name: Install the suite
+        run: |
+          npm ci --prefix e2e
+          npm ci --prefix "$E2E_WORKSPACE/Module.ContentDesigner/tools/amp-validator"
+          npx --prefix e2e playwright install --with-deps chromium
+
+      # The AMP validator's rules come from the AMP CDN; keep the last copy so a CDN blip does not fail the run.
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/../Module.ContentDesigner/tools/amp-validator/.cache
+          key: amp-validator-${{ github.run_id }}
+          restore-keys: amp-validator-
+
+      - name: Fetch the AMP validator
+        run: node "$E2E_WORKSPACE/Module.ContentDesigner/tools/amp-validator/validate.mjs" --fetch-only --refresh
+
+      - name: Start the playground
+        run: e2e/scripts/playground.sh "$E2E_WORKSPACE" "$RUNNER_TEMP/playground.log"
+
+      - name: Run the smoke suite
+        working-directory: e2e
+        run: npx playwright test
+
+      - name: Keep the report and the playground's log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-smoke-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+            ${{ runner.temp }}/playground.log
+          retention-days: 14
+
+      - name: Stop the playground
+        if: always()
+        run: |
+          if [ -f e2e/.state/playground.pid ]; then kill "$(cat e2e/.state/playground.pid)" || true; fi
