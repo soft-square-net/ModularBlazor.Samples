@@ -152,8 +152,9 @@ Do each step in English and in Arabic (the culture switch, and `culture=ar` on t
 ### Walking phase 3 (the site, SEO rollout wave 11)
 
 Have a few published posts in Arabic and English, a section term on each category, one concept with three or more posts
-and one with fewer, and the publication profile's primary host set to `acme.localhost`. Seo's answers are cached for
-about a minute.
+and one with fewer, and the publication profile's primary host set to `acme.localhost:5085`. Seo's answers are cached
+for about a minute. Keep the port: the site makes its own absolute addresses (the `amphtml` link, list pages) from the
+primary host, so without it they point at port 80. The [smoke suite](../../e2e) sets it so.
 
 1. **Addresses.** Posts answer at `/{language}/…`. Old addresses (no language) and `?lang=` answer 301.
 2. **Lists.** `/ar/`, `/en/{section}` and `/en/tags/{slug}` list posts as cards, page through `?page=`, show

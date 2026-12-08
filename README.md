@@ -23,7 +23,15 @@ samples: upload the .dll (Dashboard) or the .nupkg from `dotnet pack` (Reports) 
 
 ```
 samples/<Name>/   one folder per sample, each with its own src/, playground/ and module.json
+e2e/              the newsroom smoke suite (Playwright) on the SeoFlow playground, nightly and on demand
 ```
+
+## The end-to-end smoke suite
+
+[`e2e/`](e2e) walks the newsroom flow in a browser on the SeoFlow playground: a post kind in DynamicFields, a post in
+Content, its design in ContentDesigner, and the public page in English and Arabic, checked for its head, JSON-LD, AMP
+validity and accessibility. It runs every night and on demand, not on pull requests; [e2e/README.md](e2e/README.md)
+says how to run it yourself.
 
 ## How it builds and ships
 
