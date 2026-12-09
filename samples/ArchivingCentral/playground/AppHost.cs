@@ -92,6 +92,10 @@ var identity = builder.AddProject<Projects.WebApi_Identity_Server>("identity", l
     .WithEnvironment("Identity__ServiceClients__0__DisplayName", "Archiving service")
     .WithReference(identityDb, connectionName: "identity").WaitFor(identityDb)
     .WithHttpHealthCheck("/health");
+// Tenant-bound service tokens (Platform preview.34): the client may ask a token that says "I come from daily" or "from weekly" (the
+// tenant parameter of its client-credentials request), never one for the archive or any other tenant. The background deposits use them.
+for (var i = 0; i < publications.Length; i++)
+    identity.WithEnvironment($"Identity__ServiceClients__0__BoundTenants__{i}", publications[i]);
 string[] tenantIds = [.. publications, Archive];
 for (var i = 0; i < tenantIds.Length; i++)
 {
@@ -147,8 +151,7 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
     .WithEnvironment(Org + "PollInterval", "00:00:05")
     // Archiving: the tenant "archive" is the central archive, the others deposit to it (one host, one setting set).
     .WithEnvironment(Arch + "CentralTenant", Archive)
-    // A link names seeds, an agreement tenants: the archive asks Organization (its service client is one of the central service's) which tenant each seed made.
-    .WithEnvironment(Arch + "DeploymentId", "central")
+    // No Archiving:DeploymentId: the links carry the tenant ids (Organization 1.0.0-preview.3), and the seed lookup is only the fallback for older links.
     .WithEnvironment(Arch + "ApiBaseUrl", Gateway)
     .WithEnvironment(Arch + "ServiceAuthority", Issuer)
     .WithEnvironment(Arch + "ServiceClientId", ArchivingClientId)

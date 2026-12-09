@@ -12,7 +12,7 @@
     2. creates the three tenant seeds for deployment "central" and waits for the host to provision them;
     3. requests a tenant link from each publication to the archive (archive.deposit, archive.read) and accepts it
        (default visibility "publications", a 50 MB collection quota for "daily", none for "weekly");
-    4. gives the Archiving service client the Storage rights it needs in the archive tenant (storage.lifecycle comes from the module; storage.admin is granted here) and opens the tenant's Files once;
+    4. gives the Archiving service client the Storage rights it needs in the archive tenant (storage.lifecycle comes from the module; storage.admin is granted here) and opens the tenant's Files once and, in each publication, the Storage right to read the files its rules deposit;
     5. connects the archive tenant to the playground's MinIO the way the bucket wizard does: tests the connection,
        creates the bucket "archive-central", tests it with the bucket, and attaches it as the Hot placement.
 
@@ -245,6 +245,20 @@ if (-not ($grants | Where-Object permission -eq 'storage.admin')) {
 } else { Ok 'the Archiving service client already holds storage.admin' }
 Send GET ($Gateway + 'api/storage/roots') -token $archiveAdmin -tenant 'archive' | Out-Null
 Ok "opened the archive tenant's Files (its shared root now exists)"
+
+# Background deposits: a rule reads the publication's file and makes its export ticket with the service client's token in the
+# publication's own tenant (Archiving's README), and storage.lifecycle does not cover that. Without a Storage right there the rule queues
+# nothing. storage.admin is the only right that does it today.
+foreach ($publication in @(
+        @{ Tenant = 'daily'; Email = 'daily-admin@modular.local'; Password = 'Dev-Daily-Admin-2026!' },
+        @{ Tenant = 'weekly'; Email = 'weekly-admin@modular.local'; Password = 'Dev-Weekly-Admin-2026!' })) {
+    $publicationAdmin = Get-UserToken $publication.Email $publication.Password $publication.Tenant
+    $held = @((Send GET ($Gateway + 'api/identity/grants?userId=archiving-service') -token $publicationAdmin -tenant $publication.Tenant).Json)
+    if (-not ($held | Where-Object permission -eq 'storage.admin')) {
+        Send POST ($Gateway + 'api/identity/grants') @{ userId = 'archiving-service'; permission = 'storage.admin'; scope = 'tenant' } -token $publicationAdmin -tenant $publication.Tenant | Out-Null
+        Ok "granted storage.admin to the Archiving service client in tenant $($publication.Tenant) (it reads the files the rules deposit)"
+    } else { Ok "the Archiving service client already holds storage.admin in tenant $($publication.Tenant)" }
+}
 
 $storage = $Gateway + 'api/storage/connections'
 $connection = 'minio'
