@@ -131,16 +131,20 @@ for (const language of ['en', 'ar'] as const) {
       for (const img of await images.all()) expect(await img.getAttribute('alt')).toBeTruthy();
     });
 
-    test('JSON-LD: valid JSON, a NewsArticle that matches the page', async () => {
-      await page.goto(url());
-      const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
-      expect(blocks.length).toBeGreaterThan(0);
-      const nodes = blocks.flatMap((block) => {
-        const parsed = JSON.parse(block); // throws on invalid JSON
-        const list = Array.isArray(parsed) ? parsed : [parsed];
-        return list.flatMap((n: any) => (n['@graph'] ? n['@graph'] : [n]));
-      });
-      for (const node of nodes) expect(String(node['@context'] ?? 'https://schema.org')).toMatch(/schema\.org/);
+    /** The JSON-LD nodes of a page's source: the page has exactly one script, in its head, and it parses. */
+    function ldNodes(source: string) {
+      const head = source.slice(0, source.search(/<\/head>/i));
+      const blocks = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+      expect(blocks.length, 'one JSON-LD script on the page').toBe(1);
+      expect(head, 'the JSON-LD script is in the head').toContain('application/ld+json');
+      const parsed = JSON.parse(blocks[0]); // throws on invalid JSON
+      expect(String(parsed['@context'])).toMatch(/schema\.org/);
+      return { raw: blocks[0], nodes: (parsed['@graph'] ?? [parsed]) as any[] };
+    }
+
+    test('JSON-LD: one valid script in the head, a NewsArticle that matches the page, and its trail', async () => {
+      const response = await page.goto(url());
+      const { raw, nodes } = ldNodes(await response!.text());
       const article = nodes.find((n: any) => n['@type'] === 'NewsArticle');
       expect(article, `a NewsArticle in ${JSON.stringify(nodes).slice(0, 500)}`).toBeTruthy();
       expect(article.headline).toBe(text().headline);
@@ -149,6 +153,26 @@ for (const language of ['en', 'ar'] as const) {
       expect(article.datePublished).toBeTruthy();
       expect(article.image).toBeTruthy();
       expect(JSON.stringify(article.author)).toContain('Smoke Desk');
+      expect(article.inLanguage).toBe(language);
+      const trail = nodes.find((n: any) => n['@type'] === 'BreadcrumbList');
+      expect(trail, 'a BreadcrumbList').toBeTruthy();
+      expect(trail.itemListElement.at(-1).item).toBe(url());
+      // Nothing empty is written, and the text is the letters, not \u escapes (the headline is Arabic on the Arabic page).
+      expect(raw).not.toMatch(/:(null|""|\[\]|\{\})/);
+      expect(raw).not.toMatch(/\\u06[0-9a-f]{2}/i);
+      expect(raw).not.toContain('<');
+    });
+
+    test('JSON-LD on the AMP page: the same one script in its head', async () => {
+      await page.route('https://cdn.ampproject.org/**', (route) => route.abort());
+      const response = await page.goto(ampUrl());
+      await page.unroute('https://cdn.ampproject.org/**');
+      const { nodes } = ldNodes(await response!.text());
+      const article = nodes.find((n: any) => n['@type'] === 'NewsArticle');
+      expect(article, 'a NewsArticle on the AMP page').toBeTruthy();
+      expect(article.headline).toBe(text().headline);
+      expect(article.url).toBe(url()); // the web page's address, not the AMP page's
+      expect(nodes.some((n: any) => n['@type'] === 'BreadcrumbList')).toBe(true);
     });
 
     test('accessibility: no serious or critical axe-core violation', async () => {

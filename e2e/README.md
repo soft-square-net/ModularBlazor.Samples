@@ -18,8 +18,9 @@ On each public page it checks:
 - **the head**: `lang` and `dir`, the title, the description, one canonical (the page's own address), `hreflang` for
   `en`, `ar` and `x-default`, the `amphtml` link, Open Graph, and that the page is indexable;
 - **the body**: one `h1` with the headline, the story text, and alternative text on every image;
-- **the JSON-LD**: every block parses, and the `NewsArticle` has the page's headline, description, address, date,
-  image and author;
+- **the JSON-LD**: the page has exactly one `<script type="application/ld+json">`, in its head, on the web page and on the
+  AMP page; it parses; the `NewsArticle` has the page's headline, description, address, language, date, image and author;
+  the `BreadcrumbList` ends at the page; nothing empty is written, the text has its letters (no `\u06…` escapes) and no `<`;
 - **accessibility**: axe-core with the WCAG 2.0 and 2.1 A and AA rules; a serious or critical violation fails;
 - **AMP**: the AMP page (`/amp/{language}/…`) passes the official validator (`amphtml-validator`, through
   ContentDesigner's own `tools/amp-validator`, so both suites check with the same pinned version).
