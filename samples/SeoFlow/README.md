@@ -91,7 +91,8 @@ Writer) with a random password nobody needs. Sign in as **acme-admin** once; fro
 `Access:DevGrants` gives the standing grants listed in `AppHost.cs`:
 
 - acme-admin: everything of these modules, plus "Act as" and `access.grants.manage`;
-- the writer: author and publish posts, arrange them in the studio;
+- the writer: author and publish posts, arrange them in the studio, and `dynamicfields.displays` (Studio's Check asks Seo to
+  render the draft, and DynamicFields answers 403 for a draft without it; it also lets them edit displays);
 - the editor: the same, plus review, `content.publish-override` and `content.richtext.full` (to format others' text).
 
 Dev grants are written **lazily**, the first time that person calls the API, so nobody shows in Act as's list until then.
