@@ -50,6 +50,7 @@ What the AppHost wires (everything the host, not the data, decides):
 | --- | --- |
 | `Archiving:CentralTenant` | `archive`: that tenant answers the central routes, the others are publications (one host, one setting set) |
 | `Archiving:ApiBaseUrl` | the gateway, `http://localhost:6080` |
+| `Archiving:DeploymentId` | `central`: a link names seeds, an agreement tenants, so the archive asks Organization which tenant each seed made (its service client is also one of `Organization:ServiceClients`). Needs the Archiving fix of [Module.Archiving#11](https://github.com/soft-square-net/ModularBlazor.Module.Archiving/pull/11) |
 | `Archiving:ServiceClientId` / `ServiceClientSecret` | the module's service client `archiving-service`; a new secret on every start |
 | `Tenancy:CrossTenant:Grants` | each publication may call `archive.deposit` and `archive.read` of `archive` |
 | `DataProtection:KeysPath` | one persisted key ring for the host: Storage keeps connection secrets with it, and export tickets must open in the archive tenant |
@@ -75,7 +76,12 @@ values; a real deployment keeps its keys in a secret store, and the docs only ev
 
 - Background rule deposits wait in the queue until someone presses **Send now**: tenant-bound service tokens do not
   exist yet (Archiving README).
-- The Explorer has no second "Central archive" place yet; the archive is reached through Archiving's pages.
+- The Explorer has no second "Central archive" place yet, and offers no "Deposit to central archive" entry: deposits go through the
+  API (`POST /api/archiving/connector/deposits`, then `.../deposits/send`), and a publication browses the archive through
+  `GET /api/archiving/connector/archive/catalog`.
+- Opening a file in the Explorer follows a signed link on the API host, which carries no tenant here (500): use tenant host names or download.
+- MinIO has no public-access-block API: the bucket wizard reports that step as failed after making the bucket.
+- A deposit's visibility `publications` shows the file only to the tenants it names (`allowedTenants`); `organization` shows it to every linked publication.
 
 Data stays in the Docker volumes `archiving-central-data` and `archiving-central-minio` and in `playground/.data`;
 `Playground:Volume` and `Playground:MinioVolume` name others. Stop with Ctrl+C; the volumes are never removed for you.

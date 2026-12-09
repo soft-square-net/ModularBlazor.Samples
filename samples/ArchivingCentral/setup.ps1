@@ -12,7 +12,7 @@
     2. creates the three tenant seeds for deployment "central" and waits for the host to provision them;
     3. requests a tenant link from each publication to the archive (archive.deposit, archive.read) and accepts it
        (default visibility "publications", a 50 MB collection quota for "daily", none for "weekly");
-    4. checks that the Archiving service client holds storage.lifecycle in the archive tenant (the module writes it);
+    4. gives the Archiving service client the Storage rights it needs in the archive tenant (storage.lifecycle comes from the module; storage.admin is granted here) and opens the tenant's Files once;
     5. connects the archive tenant to the playground's MinIO the way the bucket wizard does: tests the connection,
        creates the bucket "archive-central", tests it with the bucket, and attaches it as the Hot placement.
 
@@ -235,9 +235,16 @@ Step 'The archive tenant'
 $archiveAdmin = Get-UserToken $ArchiveAdminEmail $ArchiveAdminPassword 'archive'
 Ok "signed in: $ArchiveAdminEmail (tenant archive)"
 # Archiving writes the service client's own grants (storage.lifecycle, storage.legal-holds; source module:archiving) in every
-# tenant it serves, so there is nothing to grant by hand.
+# tenant it serves. To make the collection folders it also needs rights on Storage's folders: storage.admin here (or share the
+# Files root with it), and the tenant's shared Files root must exist (opening Files once makes it: GET /roots).
 $grants = @((Send GET ($Gateway + 'api/identity/grants?userId=archiving-service') -token $archiveAdmin -tenant 'archive').Json)
 Check (@($grants | Where-Object permission -eq 'storage.lifecycle').Count -eq 1) 'the Archiving service client holds storage.lifecycle in tenant archive (written by the module)'
+if (-not ($grants | Where-Object permission -eq 'storage.admin')) {
+    Send POST ($Gateway + 'api/identity/grants') @{ userId = 'archiving-service'; permission = 'storage.admin'; scope = 'tenant' } -token $archiveAdmin -tenant 'archive' | Out-Null
+    Ok 'granted storage.admin to the Archiving service client (it makes the collection folders)'
+} else { Ok 'the Archiving service client already holds storage.admin' }
+Send GET ($Gateway + 'api/storage/roots') -token $archiveAdmin -tenant 'archive' | Out-Null
+Ok "opened the archive tenant's Files (its shared root now exists)"
 
 $storage = $Gateway + 'api/storage/connections'
 $connection = 'minio'
