@@ -49,11 +49,13 @@ var connectorSecret = "Dev-" + Guid.NewGuid().ToString("N");
 const string ArchivingClientId = "archiving-service";
 var archivingSecret = "Dev-" + Guid.NewGuid().ToString("N");
 
-var tenantData = builder.AddPostgres("tenant-data").WithDataVolume(volume);
+// Fixed container names: cleanups of the other playgrounds' containers (tenant-data-*, minio-*) leave these alone.
+var tenantData = builder.AddPostgres("tenant-data").WithContainerName("archiving-central-pg").WithDataVolume(volume);
 var tenantStore = tenantData.AddDatabase("TenantStore", databaseName: "PlaygroundTenants");
 var identityDb = tenantData.AddDatabase("identity-db", databaseName: "identity");
 
 builder.AddContainer("minio", "minio/minio", "RELEASE.2025-09-07T16-13-09Z")
+    .WithContainerName("archiving-central-minio")
     .WithArgs("server", "/data", "--console-address", ":9001")
     .WithEnvironment("MINIO_ROOT_USER", MinioUser)
     .WithEnvironment("MINIO_ROOT_PASSWORD", MinioPassword)
@@ -136,7 +138,7 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
     // Organization: the central service, and its connector pointed at itself.
     .WithEnvironment(Org + "Mode", "Central")
     .WithEnvironment(Org + "TrustedIssuers", Issuer)
-    .WithEnvironment(Org + "ServiceClients", ConnectorClientId)
+    .WithEnvironment(Org + "ServiceClients", ConnectorClientId + "," + ArchivingClientId)
     .WithEnvironment(Org + "CentralUrl", Gateway + "/api/organization/")
     .WithEnvironment(Org + "TokenEndpoint", Issuer + "connect/token")
     .WithEnvironment(Org + "ClientId", ConnectorClientId)
@@ -145,6 +147,8 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
     .WithEnvironment(Org + "PollInterval", "00:00:05")
     // Archiving: the tenant "archive" is the central archive, the others deposit to it (one host, one setting set).
     .WithEnvironment(Arch + "CentralTenant", Archive)
+    // A link names seeds, an agreement tenants: the archive asks Organization (its service client is one of the central service's) which tenant each seed made.
+    .WithEnvironment(Arch + "DeploymentId", "central")
     .WithEnvironment(Arch + "ApiBaseUrl", Gateway)
     .WithEnvironment(Arch + "ServiceAuthority", Issuer)
     .WithEnvironment(Arch + "ServiceClientId", ArchivingClientId)
