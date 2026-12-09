@@ -50,9 +50,9 @@ What the AppHost wires (everything the host, not the data, decides):
 | --- | --- |
 | `Archiving:CentralTenant` | `archive`: that tenant answers the central routes, the others are publications (one host, one setting set) |
 | `Archiving:ApiBaseUrl` | the gateway, `http://localhost:6080` |
-| `Archiving:DeploymentId` | `central`: a link names seeds, an agreement tenants, so the archive asks Organization which tenant each seed made (its service client is also one of `Organization:ServiceClients`). Needs the Archiving fix of [Module.Archiving#11](https://github.com/soft-square-net/ModularBlazor.Module.Archiving/pull/11) |
+| `Identity:ServiceClients:0:BoundTenants` | `daily`, `weekly`: the Archiving service client may ask the identity service for a token **bound to** one of them (`tenant=daily` on the client-credentials request), never to `archive` or `*`. The background deposits use it (Platform preview.34). No `Archiving:DeploymentId`: Organization's links carry the tenant ids (Organization preview.3), and the seed lookup is only the fallback for older links |
 | `Archiving:ServiceClientId` / `ServiceClientSecret` | the module's service client `archiving-service`; a new secret on every start |
-| `Tenancy:CrossTenant:Grants` | each publication may call `archive.deposit` and `archive.read` of `archive` |
+| `Tenancy:CrossTenant:Grants` | each publication may call `archive.deposit` and `archive.read` of `archive` (a bound token is admitted on the archive's cross-tenant routes only through these) |
 | `DataProtection:KeysPath` | one persisted key ring for the host: Storage keeps connection secrets with it, and export tickets must open in the archive tenant |
 | `Organization:*` | Central mode with its connector pointed at itself; `Platform:DeploymentId=central` |
 
@@ -74,14 +74,11 @@ values; a real deployment keeps its keys in a secret store, and the docs only ev
 
 ## Known limits
 
-- Background rule deposits wait in the queue until someone presses **Send now**: tenant-bound service tokens do not
-  exist yet (Archiving README).
-- The Explorer has no second "Central archive" place yet, and offers no "Deposit to central archive" entry: deposits go through the
-  API (`POST /api/archiving/connector/deposits`, then `.../deposits/send`), and a publication browses the archive through
-  `GET /api/archiving/connector/archive/catalog`.
-- Opening a file in the Explorer follows a signed link on the API host, which carries no tenant here (500): use tenant host names or download.
+- Background deposits need the service client to read the publication's files: `setup.ps1` grants it `storage.admin` in `daily` and `weekly` (and in `archive`). `storage.lifecycle`, which the module writes, does not cover reading a file or making its export ticket; without a Storage right a folder rule queues nothing and logs "the service client could not read file". A narrower right does not exist yet.
+- A rule deposit fires on a **new version** of a file in the rule's folder (`storage.file-versioned.v1`): the first upload of a file does not, upload the same name again with Replace. The deposit is sent within a second by the event, and the sync worker (`Archiving:SyncMinutes`, 5) sends what waits and finishes imports; a file in the central place shows after its import ends.
+- A deposit's default visibility follows its licence (none: `owner`, which only the depositor sees) and the agreement can only narrow it; `publications` needs `allowedTenants`, and closed originals show a lock (Request access).
 - MinIO has no public-access-block API: the bucket wizard reports that step as failed after making the bucket.
-- A deposit's visibility `publications` shows the file only to the tenants it names (`allowedTenants`); `organization` shows it to every linked publication.
+- A deposit's visibility `publications` shows the file only to the tenants it names (`allowedTenants`); `organization` shows it to every linked publication (while the agreement's default is `publications`, which narrows it).
 
 Data stays in the Docker volumes `archiving-central-data` and `archiving-central-minio` and in `playground/.data`;
 `Playground:Volume` and `Playground:MinioVolume` name others. Stop with Ctrl+C; the volumes are never removed for you.
