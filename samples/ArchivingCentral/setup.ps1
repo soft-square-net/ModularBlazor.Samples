@@ -12,7 +12,7 @@
     2. creates the three tenant seeds for deployment "central" and waits for the host to provision them;
     3. requests a tenant link from each publication to the archive (archive.deposit, archive.read) and accepts it
        (default visibility "publications", a 50 MB collection quota for "daily", none for "weekly");
-    4. gives the Archiving service client the Storage rights it needs in the archive tenant (storage.lifecycle comes from the module; storage.admin is granted here: only in this tenant, to make the collection folders and import into them) and opens the tenant's Files once and, in each publication, checks the narrow right storage.archive-read (one file by id) that the rules' deposits need;
+    4. gives the Archiving service client the Storage rights it needs in the archive tenant (storage.lifecycle comes from the module; the narrow storage.archive-write is granted here, in this tenant only, for the collections, imports, restores and purging; an older run's storage.admin is taken away) and opens the tenant's Files once and, in each publication, checks the narrow right storage.archive-read (one file by id) that the rules' deposits need;
     5. connects the archive tenant to the playground's MinIO the way the bucket wizard does: tests the connection,
        creates the bucket "archive-central", tests it with the bucket, and attaches it as the Hot placement.
 
@@ -234,23 +234,30 @@ foreach ($pair in @(@{ From = $daily; Quota = 52428800 }, @{ From = $weekly; Quo
 Step 'The archive tenant'
 $archiveAdmin = Get-UserToken $ArchiveAdminEmail $ArchiveAdminPassword 'archive'
 Ok "signed in: $ArchiveAdminEmail (tenant archive)"
-# Archiving writes the service client's own grants (storage.lifecycle, storage.legal-holds; source module:archiving) in every
-# tenant it serves. To make the collection folders it also needs rights on Storage's folders: storage.admin here (or share the
-# Files root with it), and the tenant's shared Files root must exist (opening Files once makes it: GET /roots).
+# Archiving writes the service client's own grants (storage.lifecycle, storage.legal-holds, storage.archive-read; source module:archiving) in
+# every tenant it serves. In the archive tenant the client also makes the collections, imports into them, asks for restores and purges
+# files: the narrow right storage.archive-write (inside collections only; Storage's README). The module's manifest cannot ask for it (its
+# rights go to every tenant, the publications included), so it is granted here, in this tenant only. An earlier run of this script
+# granted storage.admin for the same work: it is taken away. The tenant's shared Files root must exist (opening Files once makes it: GET /roots).
 $grants = @((Send GET ($Gateway + 'api/identity/grants?userId=archiving-service') -token $archiveAdmin -tenant 'archive').Json)
 Check (@($grants | Where-Object permission -eq 'storage.lifecycle').Count -eq 1) 'the Archiving service client holds storage.lifecycle in tenant archive (written by the module)'
-if (-not ($grants | Where-Object permission -eq 'storage.admin')) {
-    Send POST ($Gateway + 'api/identity/grants') @{ userId = 'archiving-service'; permission = 'storage.admin'; scope = 'tenant' } -token $archiveAdmin -tenant 'archive' | Out-Null
-    Ok 'granted storage.admin to the Archiving service client (it makes the collection folders)'
-} else { Ok 'the Archiving service client already holds storage.admin' }
+if (-not ($grants | Where-Object permission -eq 'storage.archive-write')) {
+    Send POST ($Gateway + 'api/identity/grants') @{ userId = 'archiving-service'; permission = 'storage.archive-write'; scope = 'tenant' } -token $archiveAdmin -tenant 'archive' | Out-Null
+    Ok 'granted storage.archive-write to the Archiving service client (collections, imports, restores, purging: inside collections only)'
+} else { Ok 'the Archiving service client already holds storage.archive-write' }
+foreach ($old in @($grants | Where-Object permission -eq 'storage.admin')) {
+    Send DELETE ($Gateway + 'api/identity/grants/' + $old.id) -token $archiveAdmin -tenant 'archive' | Out-Null
+    Ok 'took storage.admin away from the Archiving service client (an earlier run of this script gave it; storage.archive-write does the work)'
+}
+$grants = @((Send GET ($Gateway + 'api/identity/grants?userId=archiving-service') -token $archiveAdmin -tenant 'archive').Json)
+Check (-not ($grants | Where-Object permission -eq 'storage.admin')) 'the Archiving service client does not hold storage.admin in tenant archive'
 Send GET ($Gateway + 'api/storage/roots') -token $archiveAdmin -tenant 'archive' | Out-Null
 Ok "opened the archive tenant's Files (its shared root now exists)"
 
 # Background deposits: a rule reads the publication's file and makes its export ticket with the service client's token in the
 # publication's own tenant (Archiving's README), and storage.lifecycle does not cover that. The narrow right for it is storage.archive-read
 # (one file by id: no listing, writing or deleting); the module writes it with its other grants, and this only grants it when an older
-# Archiving did not. The publications never get storage.admin for this. (The archive tenant above keeps storage.admin: it makes collection
-# folders, finds them by listing the Files root and imports into them, which the narrow right does not allow.)
+# Archiving did not. The publications never get storage.admin for this, nor does the archive tenant any more (storage.archive-write above).
 foreach ($publication in @(
         @{ Tenant = 'daily'; Email = 'daily-admin@modular.local'; Password = 'Dev-Daily-Admin-2026!' },
         @{ Tenant = 'weekly'; Email = 'weekly-admin@modular.local'; Password = 'Dev-Weekly-Admin-2026!' })) {
