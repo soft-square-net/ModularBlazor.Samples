@@ -1,0 +1,8 @@
+{
+  "name": "arabic-demo-walkthrough",
+  "private": true,
+  "type": "module",
+  "description": "Plays the Arabic demo scenes in a browser, with an Arabic caption bar, a screenshot per scene and (optionally) a WebM video.",
+  "scripts": { "walk": "node walkthrough.mjs" },
+  "dependencies": { "playwright": "^1.50.0" }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كونسول العرض التجريبي — صحيفة الفجر</title>
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+<header>
+  <h1>العرض التجريبي · صحيفة الفجر</h1>
+  <nav>
+    <button data-tab="scenes" class="on">المشاهد</button>
+    <button data-tab="cast">الشخصيات</button>
+    <button data-tab="links">روابط</button>
+  </nav>
+  <div class="rec" id="recBar">
+    <button id="recBtn" title="تسجيل الشاشة بصيغة webm">● تسجيل</button>
+    <button id="pipBtn" title="نافذة عائمة تبقى فوق باقي النوافذ">⧉ نافذة عائمة</button>
+    <span id="recStatus" aria-live="polite"></span>
+  </div>
+</header>
+<main>
+  <section id="scenes"></section>
+  <section id="cast" hidden></section>
+  <section id="links" hidden></section>
+</main>
+<script src="console.js"></script>
+</body>
+</html>
