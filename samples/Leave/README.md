@@ -22,7 +22,7 @@ The workflow does not name a person or a role. Its **Ask user** step says *ask w
 This sample has one level, the department. A module with a tree of units lists the record's scopes nearest first, and may
 also refuse one person's choice (a limit on the number of days, say); this one does neither.
 
-It needs platform **1.0.0-preview.14** or later, and an `elsa` module that knows *Approvers of this record*
+It needs platform **1.0.0-preview.34** or later, and an `elsa` module that knows *Approvers of this record*
 ([Module.Elsa #27](https://github.com/soft-square-net/ModularBlazor.Module.Elsa/pull/27)). With an older engine the run
 faults at **Ask user**.
 
