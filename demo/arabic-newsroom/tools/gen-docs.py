@@ -81,7 +81,7 @@ About **{sum(s['minutes'] for s in scenes)} minutes** without pauses; better in 
 w('ar', 'index.md', AR_INDEX); w('en', 'index.md', EN_INDEX)
 
 # ------------------------------------------------------------------ run
-AR_RUN = fm('تشغيل العرض', 'المتطلبات وأمر التشغيل والمنافذ والأوامر اليومية وكونسول العرض.', 2) + """
+AR_RUN = fm('تشغيل العرض', 'المتطلبات وأمر التشغيل والمنافذ والأوامر اليومية وكونسول العرض.', 3) + """
 ## المتطلبات
 
 - Windows وSDK لـ .NET 10 وDocker Desktop وNode.js (للمسجّل الآلي فقط).
@@ -129,7 +129,7 @@ powershell -ExecutionPolicy Bypass -File .\\demo.ps1 start -ReposRoot D:\\ASP\\C
 3. سجّل الدخول **مرة واحدة** باسم `alfajr-admin@modular.local` (ليلى المنصور)، ثم لا تخرج: انتقل بـ«التصرف باسم».
 4. جرّب التسجيل لعشر ثوانٍ (انظر [تسجيل الفيديو](/ar/demo/recording/)).
 """
-EN_RUN = fm('Run the demo', 'Requirements, the command, ports, daily commands and the demo console.', 2) + """
+EN_RUN = fm('Run the demo', 'Requirements, the command, ports, daily commands and the demo console.', 3) + """
 ## Requirements
 
 - Windows, the .NET 10 SDK, Docker Desktop and Node.js (only for the scripted recorder).
@@ -184,7 +184,7 @@ def cast_rows(lang):
     if lang == 'ar':
         return '\n'.join(f"| {c['nameAr']} | {c['roleAr']} | `{c['email']}` | {c['doesAr']} |" for c in cast)
     return '\n'.join(f"| {c['nameEn']} ({c['nameAr']}) | {c['roleEn']} | `{c['email']}` | {c['doesAr']} |" for c in cast)
-w('ar', 'cast.md', fm('الشخصيات', 'الموظفون الافتراضيون في صحيفة الفجر: أسماؤهم وأدوارهم وحساباتهم وما يفعلونه في العرض.', 3) + f"""
+w('ar', 'cast.md', fm('الشخصيات', 'الموظفون الافتراضيون في صحيفة الفجر: أسماؤهم وأدوارهم وحساباتهم وما يفعلونه في العرض.', 4) + f"""
 كلهم يسجّلون الدخول إلى المؤسسة `alfajr`. كلمة المرور تنشئها `demo.ps1` على جهازك وتطبعها عند التشغيل (وتحفظها في
 `.data/secrets.json`)؛ لا تُكتب في أي مستودع.
 
@@ -208,7 +208,7 @@ w('ar', 'cast.md', fm('الشخصيات', 'الموظفون الافتراضيو
 بتسجيل الدخول باسمه في نافذة خاصة.
 :::
 """)
-w('en', 'cast.md', fm('The cast', 'The fictional staff of Al-Fajr: names, roles, accounts and what they do in the demo.', 3) + f"""
+w('en', 'cast.md', fm('The cast', 'The fictional staff of Al-Fajr: names, roles, accounts and what they do in the demo.', 4) + f"""
 They all sign in to organisation `alfajr`. `demo.ps1` makes the password on your machine and prints it at the start (it keeps
 it in `.data/secrets.json`); it is never written to a repository.
 
@@ -249,7 +249,7 @@ def chapter(lang, i, s):
     wn = (who['nameAr'] + ' — ' + who['roleAr']) if who and L == 'ar' else (f"{who['nameEn']} — {who['roleEn']}" if who else s['who'])
     ml = link(L, s['module'])
     t = s['title'][L]
-    body = fm(f"{i}. {t}", t, 10 + i, t if len(t) < 40 else None)
+    body = fm(f"{i}. {t}", t, 20 + i, t if len(t) < 40 else None)
     if L == 'ar':
         body += f"| | |\n| --- | --- |\n| الوحدة | {s['module']} |\n| من يسجّل الدخول | {wn} |\n| الشاشة | `{s['path']}` |\n| المدة | نحو {s['minutes']} دقائق |\n\n"
         if s['optional']: body += ":::caution[مشهد اختياري]\nيحتاج خدمة إضافية أو وحدة اختيارية؛ إن لم تعمل في بيئتك فاعرض الشرائح أو تخطَّ المشهد.\n:::\n\n"
@@ -273,10 +273,10 @@ for L in ('ar', 'en'):
     full = '\n\n'.join(f"## {i}. {s['title'][L]}\n\n**{'من' if ar else 'Who'}:** `{s['who']}` · **{'الشاشة' if ar else 'Screen'}:** `{s['path']}`\n\n" +
         '\n'.join(f"{n}. {x}" for n, x in enumerate(s['steps'][L], 1)) + '\n\n' + '\n\n'.join(f"> {x}" for x in s['say'][L]) for i, s in enumerate(scenes, 1))
     head = ("السيناريو الكامل", "كل مشاهد العرض مرتبة: من يسجّل الدخول، وماذا تضغط، وماذا تقول.") if ar else ("The full script", "Every scene in order: who signs in, what to click, what to say.")
-    w(L, 'walkthrough.md', fm(head[0], head[1], 4) + (f"| # | {'المشهد' if ar else 'Scene'} | {'الدور' if ar else 'Who'} | {'دقائق' if ar else 'min'} |\n| --- | --- | --- | --- |\n{rows}\n\n" ) + full + '\n')
+    w(L, 'walkthrough.md', fm(head[0], head[1], 5) + (f"| # | {'المشهد' if ar else 'Scene'} | {'الدور' if ar else 'Who'} | {'دقائق' if ar else 'min'} |\n| --- | --- | --- | --- |\n{rows}\n\n" ) + full + '\n')
 
 # ------------------------------------------------------------------ recording + troubleshooting
-w('ar', 'recording.md', fm('تسجيل الفيديو', 'مسجّل الشاشة داخل كونسول العرض، ونص Playwright يشغّل السيناريو ويسجله آلياً.', 5) + """
+w('ar', 'recording.md', fm('تسجيل الفيديو', 'مسجّل الشاشة داخل كونسول العرض، ونص Playwright يشغّل السيناريو ويسجله آلياً.', 6) + """
 ## الطريقة الأولى: المسجّل في الكونسول
 
 1. افتح `http://localhost:5180/demo/index.html` (أو `demo.ps1 console`) في Chrome أو Edge.
@@ -316,7 +316,7 @@ node walkthrough.mjs --video --only intro,org,newsroom
 النص يدخل بكلمة مرور العرض من `.data/secrets.json` ويبدّل المستخدم بتسجيل دخول جديد لكل مشهد؛ أما في العرض الحي فاستعمل
 «التصرف باسم».
 """)
-w('en', 'recording.md', fm('Record a video', "The screen recorder in the demo console, and a Playwright script that plays the script and records it.", 5) + """
+w('en', 'recording.md', fm('Record a video', "The screen recorder in the demo console, and a Playwright script that plays the script and records it.", 6) + """
 ## Way 1: the recorder in the console
 
 1. Open `http://localhost:5180/demo/index.html` (or `demo.ps1 console`) in Chrome or Edge.
@@ -400,4 +400,5 @@ captured; **"Not fully verified"** means the steps were written from the code an
 - The live script was not played end to end by a person; the automated run only opened and captured each screen.
 - The consent wording in the Audience module is a draft not approved by a lawyer.
 """)
+exec(open(here / 'tools' / 'extra_pages.py', encoding='utf-8').read())
 print('docs written:', len(list((root/'demo').glob('*.md'))), 'ar pages,', len(list((root/'ar'/'demo').glob('*.md'))), 'en... (ar dir)')
