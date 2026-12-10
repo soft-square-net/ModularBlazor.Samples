@@ -22,7 +22,7 @@
 القسم. أما الوحدة التي لديها شجرة وحدات فتذكر نطاقات السجل من الأقرب، ولها أيضًا أن ترفض خيار شخص بعينه (لحدٍّ على عدد
 الأيام مثلًا)، وهذه الوحدة لا تفعل هذا ولا ذاك.
 
-ويتطلب ذلك المنصة <span dir="ltr">1.0.0-preview.14</span> أو أحدث، ووحدة `elsa` تعرف *Approvers of this record*
+ويتطلب ذلك المنصة <span dir="ltr">1.0.0-preview.34</span> أو أحدث، ووحدة `elsa` تعرف *Approvers of this record*
 ([Module.Elsa #27](https://github.com/soft-square-net/ModularBlazor.Module.Elsa/pull/27)). ومع محرك أقدم يتعطل التشغيل عند
 خطوة **سؤال المستخدم**.
 
