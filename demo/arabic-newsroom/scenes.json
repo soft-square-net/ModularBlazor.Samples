@@ -1,0 +1,633 @@
+[
+ {
+  "id": "intro",
+  "module": "Platform",
+  "who": "alfajr-admin",
+  "path": "/",
+  "title": {
+   "ar": "الصورة الكبيرة: غرفة أخبار كاملة على منصة واحدة",
+   "en": "The big picture: a whole newsroom on one platform"
+  },
+  "steps": {
+   "ar": [
+    "سجّل الدخول باسم «ليلى المنصور» (alfajr-admin@modular.local) واكتب المؤسسة: alfajr.",
+    "افتح القائمة الجانبية وأشر إلى الوحدات: المؤسسة، الورديات، غرفة الأخبار، المحتوى، المصمم، البحث، القراء…",
+    "بدّل اللغة من قائمة الحساب بين العربية والإنجليزية ولاحظ انعكاس الواجهة."
+   ],
+   "en": [
+    "Sign in as Laila Al-Mansour (alfajr-admin@modular.local), organisation alfajr.",
+    "Open the side menu and point at the modules.",
+    "Switch the language from the account menu and watch the layout mirror."
+   ]
+  },
+  "say": {
+   "ar": [
+    "هذه صحيفة «الفجر» ومعها «الفجر الرياضي». كل ما سنراه وحدات مستقلة تعمل معاً: كل وحدة تُثبَّت وتُفعَّل بلا إعادة نشر المنصة.",
+    "لن نخرج ولن ندخل بكلمات مرور أخرى: سننتقل بين الزملاء بخاصية «التصرف باسم»."
+   ],
+   "en": [
+    "This is Al-Fajr and its sport title. Every module installs and activates on its own.",
+    "We will never sign out: we travel between colleagues with Act as."
+   ]
+  },
+  "minutes": 2,
+  "optional": false
+ },
+ {
+  "id": "actas",
+  "module": "Impersonation",
+  "who": "alfajr-admin",
+  "path": "/impersonation",
+  "title": {
+   "ar": "التصرف باسم: السفر بين الزملاء",
+   "en": "Act as: travelling between colleagues"
+  },
+  "steps": {
+   "ar": [
+    "افتح «التصرف باسم» وانظر قائمة من يمكن التصرف باسمهم (من يحملون صلاحيات فقط).",
+    "اختر «وفاء كريم»، اكتب سبباً («عرض: مرحلة الكتابة») وأبقِ 30 دقيقة.",
+    "لاحظ الشريط الكهرماني أسفل الشاشة، ثم اضغط «العودة إليّ»."
+   ],
+   "en": [
+    "Open Act as and read who can be acted as.",
+    "Pick Wafa Karim, give a reason, keep 30 minutes.",
+    "See the amber banner, then press Return to me."
+   ]
+  },
+  "say": {
+   "ar": [
+    "كل ما يُغيَّر أثناء التصرف يُسجَّل باسم الشخص «بواسطة» المدير، ويصل الشخص إشعار.",
+    "لا يمكن التصرف باسم مدير آخر، ولا يمكن فتح سجل التدقيق أثناء التصرف."
+   ],
+   "en": [
+    "Everything done while acting is recorded as that person, acted by the admin.",
+    "Nobody can act as another administrator."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ },
+ {
+  "id": "org",
+  "module": "Organization",
+  "who": "alfajr-admin",
+  "path": "/organization",
+  "title": {
+   "ar": "المؤسسة: الهيكل والمناصب",
+   "en": "Organization: structure and positions"
+  },
+  "steps": {
+   "ar": [
+    "افتح الشجرة: المجموعة ← قطاع التحرير ← ديسك الأخبار ← الأقسام (المحليات، الاقتصاد، الرياضة).",
+    "افتح قسم المحليات: أعضاؤه ومناصبهم ( «مجدي ناصر» مدير القسم).",
+    "افتح «المناصب»: المنصب يحمل صلاحيات تسري في وحدته فقط."
+   ],
+   "en": [
+    "Open the tree: group, sector, newsdesk, sections.",
+    "Open Local News: people and positions.",
+    "Open Positions: a position carries rights for its unit only."
+   ]
+  },
+  "say": {
+   "ar": [
+    "مكان واحد يعرّف من ينتمي إلى أين؛ منه تتبع الورديات والموافقات والصلاحيات.",
+    "أعطِ شخصاً منصباً يحصل على صلاحياته في وحدته فقط، بلا تذكرة لقسم التقنية."
+   ],
+   "en": [
+    "One place defines who belongs where; shifts, approvals and rights follow it.",
+    "Give someone a position and they get its rights in that unit only."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ },
+ {
+  "id": "shifts",
+  "module": "Shifts",
+  "who": "manager",
+  "path": "/shifts",
+  "title": {
+   "ar": "الورديات: من في الخدمة الآن",
+   "en": "Shifts: who is on duty"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «مجدي ناصر» وافتح «الورديات»: وردية المحليات اليوم وجدولها.",
+    "تصرّف باسم «وفاء كريم» وافتح «ورديّاتي»: مسجّلة الحضور بدور «كاتب».",
+    "لاحظ أن صلاحية الكتابة تأتي من دور الوردية لهذه الوردية فقط."
+   ],
+   "en": [
+    "Act as Magdi Nasser and open Shifts.",
+    "Act as Wafa Karim and open My shifts: checked in as Writer.",
+    "The right to write comes from the shift role."
+   ]
+  },
+  "say": {
+   "ar": [
+    "العمل يذهب لمن هم في الوردية؛ وعند انتهائها تنتهي صلاحياتهم العملية معها."
+   ],
+   "en": [
+    "Work goes to whoever is on shift; when it ends, so do their working rights."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ },
+ {
+  "id": "keywords",
+  "module": "Keywords + Taxonomies",
+  "who": "designer",
+  "path": "/keywords",
+  "title": {
+   "ar": "الكلمات المفتاحية والتصنيفات",
+   "en": "Keywords and taxonomies"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «هالة منصور» وافتح «الكلمات المفتاحية»: مفاهيم بأسماء عربية وإنجليزية وبديلة ومخفية (الإسكندرية، الكورنيش…).",
+    "افتح مفهوماً: الاسم المفضل بكل لغة والمرادفات.",
+    "افتح «التصنيفات» (/taxonomies) وأشر إلى مخطط الأقسام."
+   ],
+   "en": [
+    "Act as Hala Mansour and open Keywords.",
+    "Open a concept: preferred names per language and aliases.",
+    "Open Taxonomies."
+   ]
+  },
+  "say": {
+   "ar": [
+    "الكلمات المفتاحية ثروة الأرشيف: بها يجد القارئ والبحث والإعلانات الخبر."
+   ],
+   "en": [
+    "Keywords are the archive’s wealth: readers, search and ads find stories through them."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ },
+ {
+  "id": "files",
+  "module": "Storage + Media",
+  "who": "writer",
+  "path": "/files",
+  "title": {
+   "ar": "الملفات والوسائط",
+   "en": "Files and media"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «وفاء كريم» وافتح «الملفات»: مجلد «غرفة الأخبار ← مكتب الصور» مشارك معها.",
+    "افتح ملف بيان صحفي له نسختان وارجع بين نسخه.",
+    "افتح «الوسائط» (/media): وصف الصورة وحقوقها وكلماتها."
+   ],
+   "en": [
+    "Act as Wafa Karim and open Files.",
+    "Open a press release with two versions.",
+    "Open Media: description, rights, keywords."
+   ]
+  },
+  "say": {
+   "ar": [
+    "مستكشف الملفات هو المكان الوحيد للرفع والتنزيل؛ باقي الوحدات تفتحه لاختيار الملف.",
+    "سؤال ماجد (بلا صلاحيات) لا يرى المجلد: جرّبه بـ«التصرف باسم»."
+   ],
+   "en": [
+    "The file explorer is the only place to upload and download; other modules open it to pick a file."
+   ]
+  },
+  "minutes": 4,
+  "optional": false
+ },
+ {
+  "id": "newsroom",
+  "module": "NewsRoom",
+  "who": "reporter",
+  "path": "/newsroom/proposals",
+  "title": {
+   "ar": "غرفة الأخبار: من الفكرة إلى المشروع",
+   "en": "NewsRoom: from idea to project"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «يوسف الحداد»: «غرفة الأخبار ← مقترح جديد» بعنوان وملخص لقسم المحليات ثم أرسله.",
+    "تصرّف باسم «منى الشريف»: «قائمة الاعتماد» فيها ثلاثة مقترحات وحدها.",
+    "افتح مقترحاً، اختر نوع الخبر «خبر تحريري»، ثم مسار العمل (يظهر المسموح لهذا القسم فقط) واعتمد.",
+    "افتح «المشاريع»: المرحلة والمهلة المحسوبة من زمن معالجة القسم."
+   ],
+   "en": [
+    "Act as Youssef: New proposal for Local News, submit.",
+    "Act as Mona: the moderation queue.",
+    "Open one proposal, choose the post kind and workflow, approve.",
+    "Open Projects: stage and end time."
+   ]
+  },
+  "say": {
+   "ar": [
+    "لكل خبر مالك ومرحلة ومهلة؛ لا أحد يسأل أين المادة."
+   ],
+   "en": [
+    "Every story has an owner, a stage and a deadline."
+   ]
+  },
+  "minutes": 5,
+  "optional": false
+ },
+ {
+  "id": "workflows",
+  "module": "Elsa workflows",
+  "who": "moderator",
+  "path": "/my-work",
+  "title": {
+   "ar": "مسارات العمل (Elsa): قرارات ومهل ومساءلة",
+   "en": "Elsa workflows: decisions, deadlines, accountability"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «منى»، افتح «عملي»: مهمة «سلّم» لخبر الترام: اقرأ ما سيحدث بكل إجابة ثم أجب.",
+    "تصرّف باسم «رنا عزيز»: مهمة المراجعة لخبر العيادة: اعتمد.",
+    "تصرّف باسم «دينا فاروق»: مهمة النشر: انشر الآن أو جدول أو أعد بسبب.",
+    "الصق عنوان مهمة بغير صاحبها: تظهر رسالة «هذا السؤال ليس موجهاً إليك».",
+    "تصرّف باسم «منى»: مهمة فريق السباحة متأخرة، وتُعلَّم ولا تُنشر تلقائياً.",
+    "كمدير: افتح Elsa Studio من صفحة الروابط: التعريفات والتشغيلات بالعربية."
+   ],
+   "en": [
+    "Act as Mona: My work, answer the Hand in task.",
+    "Act as Rana: approve the review task.",
+    "Act as Dina: publish, schedule or send back with a reason.",
+    "Open a task as the wrong person: refused.",
+    "The sport task is overdue: flagged, never auto-published.",
+    "Open Elsa Studio."
+   ]
+  },
+  "say": {
+   "ar": [
+    "العملية مرسومة لا مبرمجة: الناس يتلقون سؤالاً واضحاً بعواقبه، وكل خطوة قابلة للتتبع."
+   ],
+   "en": [
+    "The process is drawn, not hard-coded; every step is traceable."
+   ]
+  },
+  "minutes": 8,
+  "optional": false
+ },
+ {
+  "id": "locks",
+  "module": "Content",
+  "who": "desk",
+  "path": "/contents/posts/{locked}",
+  "title": {
+   "ar": "المحتوى: الكتابة والأقفال والمراجعة",
+   "en": "Content: writing, locks and review"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «وفاء»: افتح «المخبز القديم يتحول إلى مطبخ مجتمعي»: المحتوى مقفل باسمها.",
+    "عُد وتصرّف باسم «دينا»: افتح الخبر نفسه: شريط يخبرها من يحمل القفل وحتى متى.",
+    "افتح خبراً منشوراً: السجل يبيّن كل خطوة ومن فعلها ومن تصرف نيابة عنه."
+   ],
+   "en": [
+    "Act as Wafa: the bakery story is locked to her.",
+    "Act as Dina: the banner says who holds the lock.",
+    "Open a published post: the history."
+   ]
+  },
+  "say": {
+   "ar": [
+    "الكتّاب يكتبون، والمراجعون يراجعون، والديسك ينشر، والسجل يحفظ من فعل ماذا."
+   ],
+   "en": [
+    "Writers write, reviewers review, the desk publishes, the record shows who did what."
+   ]
+  },
+  "minutes": 4,
+  "optional": false
+ },
+ {
+  "id": "designer",
+  "module": "Content Designer",
+  "who": "designer",
+  "path": "/contentdesigner/studio/{post}",
+  "title": {
+   "ar": "مصمم المحتوى: خبر واحد بأربع واجهات",
+   "en": "Content Designer: one story, four layouts"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «هالة منصور» وافتح «مهرجان الكورنيش» في الاستوديو.",
+    "بدّل بين الجوال والمكتب وAMP والتطبيق: التخطيط لكل عرض.",
+    "حرّك الصورة فوق الملخص وشاهد فحوص الصحة والسرعة.",
+    "احفظ تخطيطاً كقالب («خبر تتقدمه الصورة») وانشر التصميم."
+   ],
+   "en": [
+    "Act as Hala: open the festival story in the studio.",
+    "Switch Mobile, Desktop, AMP, App.",
+    "Move the picture and watch the checks.",
+    "Save as a template and publish the design."
+   ]
+  },
+  "say": {
+   "ar": [
+    "المحرر يضع التخطيط بلا مطوّر، والفحوص تحفظ الصفحات صحيحة وسريعة."
+   ],
+   "en": [
+    "Editors lay out stories without a developer; the checks keep pages valid and fast."
+   ]
+  },
+  "minutes": 5,
+  "optional": false
+ },
+ {
+  "id": "dynamicfields",
+  "module": "DynamicFields",
+  "who": "designer",
+  "path": "/dynamicfields",
+  "title": {
+   "ar": "الحقول الديناميكية: نوع الخبر وحقوله",
+   "en": "DynamicFields: the story type and its fields"
+  },
+  "steps": {
+   "ar": [
+    "افتح «الحقول الديناميكية»: نوع «خبر تحريري» وحقوله.",
+    "افتح المنشئ (/dynamicfields/build): أضف حقلاً وشاهد معاينة النموذج.",
+    "أشر إلى العروض (teaser وfull) وقواعد التحقق."
+   ],
+   "en": [
+    "Open DynamicFields: the story kind.",
+    "Open the builder: add a field and preview the form.",
+    "Point at the displays and validation."
+   ]
+  },
+  "say": {
+   "ar": [
+    "كل نوع محتوى يُصمَّم من الواجهة؛ النموذج والعرض وJSON-LD يولَّدون منه."
+   ],
+   "en": [
+    "Every content type is designed in the UI; form, display and JSON-LD come from it."
+   ]
+  },
+  "minutes": 4,
+  "optional": false
+ },
+ {
+  "id": "seo",
+  "module": "SEO",
+  "who": "editor",
+  "path": "/seo/policy",
+  "title": {
+   "ar": "تحسين محركات البحث",
+   "en": "SEO"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «إيهاب السيد» وافتح «سياسة التحسين» (/seo/policy): قواعد وملفات تعريف.",
+    "افتح «التحويلات» (/seo/redirects): تحويل 301 لعنوان قديم.",
+    "افتح خبراً وانظر لوحة SEO واقتراحات الروابط الداخلية."
+   ],
+   "en": [
+    "Act as Ehab: the SEO policy.",
+    "Redirects: a 301.",
+    "Open a post and read the SEO panel."
+   ]
+  },
+  "say": {
+   "ar": [
+    "القواعد تُطبَّق قبل النشر لا بعده."
+   ],
+   "en": [
+    "Rules apply before publishing, not after."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ },
+ {
+  "id": "search",
+  "module": "Search",
+  "who": "reporter",
+  "path": "/search",
+  "title": {
+   "ar": "البحث",
+   "en": "Search"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «يوسف» وافتح «البحث» (/search) واكتب «الكورنيش».",
+    "جرّب بحثاً عربياً مع اختلاف الهمزات والتشكيل.",
+    "افتح «مشابه» لخبر."
+   ],
+   "en": [
+    "Act as Youssef, open Search, type Corniche.",
+    "Try Arabic spelling variants.",
+    "Open Similar."
+   ]
+  },
+  "say": {
+   "ar": [
+    "بحث نصي ودلالي على كل محتوى المؤسسة، ويحترم صلاحيات كل مستخدم."
+   ],
+   "en": [
+    "Text and semantic search over everything, respecting each user’s rights."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ },
+ {
+  "id": "ai",
+  "module": "AI",
+  "who": "alfajr-admin",
+  "path": "/ai",
+  "title": {
+   "ar": "الذكاء الاصطناعي المساعد",
+   "en": "AI assistance"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «وفاء» وافتح خبراً: «اقترح عنواناً/وصفاً» من لوحة الذكاء.",
+    "افتح «الخصوصية» (/ai/privacy): ما يُرسَل وما لا يُرسَل.",
+    "كمدير: «مزودو الذكاء» والاستخدام."
+   ],
+   "en": [
+    "Act as Wafa: ask AI to suggest a headline.",
+    "Open the privacy page.",
+    "As admin: providers and usage."
+   ]
+  },
+  "say": {
+   "ar": [
+    "الذكاء اقتراح لا قرار: يظهر مسوّدة يوافق عليها الإنسان.",
+    "يحتاج Ollama محلياً (النموذج qwen3:4b)؛ بدونه تُعرض شاشة «غير متاح»."
+   ],
+   "en": [
+    "AI proposes; a human decides. Needs a local Ollama; without it the screens say unavailable."
+   ]
+  },
+  "minutes": 4,
+  "optional": true
+ },
+ {
+  "id": "site",
+  "module": "Site",
+  "who": "desk",
+  "path": "site:{story}",
+  "title": {
+   "ar": "الموقع العام (بلا تسجيل دخول)",
+   "en": "The public site"
+  },
+  "steps": {
+   "ar": [
+    "افتح صفحة خبر منشور من تبويب «روابط» في الكونسول (عنوانها /ar/news/التاريخ/المعرّف).",
+    "اعرض مصدر الصفحة: JSON-LD وhreflang، ثم نسخة AMP.",
+    "عُد للمصمم: غيّر ترتيب العناصر وانشر، ثم حدّث الصفحة."
+   ],
+   "en": [
+    "Open the story from the links page.",
+    "View source: JSON-LD, hreflang, AMP.",
+    "Change the design and publish; refresh."
+   ]
+  },
+  "say": {
+   "ar": [
+    "ما يُنشر في الاستوديو يظهر فوراً بنفس التصميم وبيانات منظّمة للمحركات."
+   ],
+   "en": [
+    "What is published in the studio shows up at once with structured data."
+   ]
+  },
+  "minutes": 4,
+  "optional": false
+ },
+ {
+  "id": "readers",
+  "module": "Readers + Audience",
+  "who": "audience",
+  "path": "/readers",
+  "title": {
+   "ar": "القراء والنشرة البريدية",
+   "en": "Readers and newsletter"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «نادين رشدي» وافتح «القراء» (/readers): الأخبار المصدَّرة لخدمة القراء.",
+    "في الموقع العام اشترك بالنشرة بنموذج «النشرة» بإيميل تجريبي.",
+    "افتح صندوق Mailpit: رسالة تأكيد الاشتراك (double opt-in)، اضغط الرابط.",
+    "افتح «الجمهور» (/audience): المشترك والموافقات. موافقة معرّف الإعلان منفصلة وغير مفعّلة افتراضياً.",
+    "أرسل «تنبيهاً عاجلاً» من خبر."
+   ],
+   "en": [
+    "Act as Nadine, open Readers.",
+    "Subscribe on the public site.",
+    "Open Mailpit: confirm.",
+    "Open Audience: subscriber and consents.",
+    "Send a breaking alert."
+   ]
+  },
+  "say": {
+   "ar": [
+    "لا موافقة مسبقة التحديد؛ لا IP ولا بصمة جهاز؛ والبريد لا يُسجَّل في السجلات.",
+    "نص الموافقة مسودة لم يعتمدها قانونيّ بعد."
+   ],
+   "en": [
+    "No pre-ticked consent; no IP or device data; wording is a draft not yet lawyer-approved."
+   ]
+  },
+  "minutes": 5,
+  "optional": true
+ },
+ {
+  "id": "ads",
+  "module": "Ads Server",
+  "who": "ads",
+  "path": "/ads",
+  "title": {
+   "ar": "خادم الإعلانات",
+   "en": "Ads Server"
+  },
+  "steps": {
+   "ar": [
+    "تصرّف باسم «طارق الجمال» وافتح «الإعلانات» (/ads): مواضع الإعلان (slots) والأقسام.",
+    "افتح «الأسعار» و«السجل» و«التقارير».",
+    "في الموقع العام: مساحة إعلان داخل الخبر."
+   ],
+   "en": [
+    "Act as Tarek: open Ads.",
+    "Slots, pricing, history.",
+    "The ad slot in a story."
+   ]
+  },
+  "say": {
+   "ar": [
+    "الإعلان وحدة مثل غيرها: مساحاته تُعرَّف من الواجهة وتظهر في صفحات الموقع."
+   ],
+   "en": [
+    "Ads is a module like the others: slots are defined in the UI and appear on the site."
+   ]
+  },
+  "minutes": 4,
+  "optional": true
+ },
+ {
+  "id": "archiving",
+  "module": "Archiving",
+  "who": "alfajr-admin",
+  "path": "/archiving",
+  "title": {
+   "ar": "الأرشفة",
+   "en": "Archiving"
+  },
+  "steps": {
+   "ar": [
+    "افتح «الأرشيف» (/archiving): سجل الخبر المنشور ولقطاته.",
+    "افتح لقطة واقرأ تفاصيلها.",
+    "أشر إلى الاحتفاظ والحجز القانوني."
+   ],
+   "en": [
+    "Open Archiving: the record and its snapshots.",
+    "Open a snapshot.",
+    "Retention and legal hold."
+   ]
+  },
+  "say": {
+   "ar": [
+    "كل ما نُشر يُحفظ كما ظهر وقت النشر."
+   ],
+   "en": [
+    "Everything published is kept as it appeared at publish time."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ },
+ {
+  "id": "admin",
+  "module": "Admin + Layouts",
+  "who": "alfajr-admin",
+  "path": "/",
+  "title": {
+   "ar": "الإدارة والتخطيط: الوحدات والمظهر",
+   "en": "Admin and layouts: modules and look"
+  },
+  "steps": {
+   "ar": [
+    "من «وحدات الخادم» و«وحدات العميل»: كل الوحدات مثبتة وفعّالة.",
+    "أشر إلى القوائم والتخطيط (Layouts) وهوية الصحيفة.",
+    "ختام: ما رأيناه وحدات تُركَّب كما يشاء العميل."
+   ],
+   "en": [
+    "Host modules and client modules: all active.",
+    "Menus, layouts, branding.",
+    "Closing."
+   ]
+  },
+  "say": {
+   "ar": [
+    "كل وحدة تُشترى أو تُبنى بمفردها وتنضم إلى المنصة بلا تعديل في الباقي."
+   ],
+   "en": [
+    "Every module is bought or built on its own and joins without touching the rest."
+   ]
+  },
+  "minutes": 3,
+  "optional": false
+ }
+]

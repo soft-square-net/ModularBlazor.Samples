@@ -1,0 +1,97 @@
+{
+ "intro": {
+  "status": "verified",
+  "ar": "فُتحت الشاشة بحساب ليلى المنصور بعد الدخول بالمؤسسة alfajr؛ القائمة الجانبية والواجهة العربية بالاتجاه من اليمين لليسار.",
+  "en": "Opened as Laila Al-Mansour after signing in with the organization alfajr; the sidebar and the Arabic right-to-left UI are as described."
+ },
+ "actas": {
+  "status": "partial",
+  "ar": "فُتحت شاشة «العمل باسم عضو آخر» وعُرضت قائمة 14 شخصاً؛ وبدء جلسة التصرف باسم «وفاء كريم» وإنهاؤها جُرّبا عبر الواجهة البرمجية. لم يُنقر زر الواجهة ولا الشريط الكهرماني بعد.",
+  "en": "The Act as screen opened and listed 14 people; starting and ending a session as Wafaa Karim was tried through the API. The UI buttons and the amber bar were not clicked."
+ },
+ "org": {
+  "status": "verified",
+  "ar": "تظهر مجموعة الفجر الإعلامية في «المؤسسات»؛ الوحدات والأشخاص والمناصب مزروعة.",
+  "en": "The Al-Fajr Media group shows under Organizations; units, people and positions are seeded."
+ },
+ "shifts": {
+  "status": "verified",
+  "ar": "فُتحت لوحة المناوبات بحساب مدير المناوبات؛ وردية اليوم جارية ويظهر الحضور (5 من 5).",
+  "en": "Opened the shifts board as the shift manager; today's shift is running with its rota present."
+ },
+ "keywords": {
+  "status": "verified",
+  "ar": "فُتح مفهوم الكلمات المفتاحية بحساب مصممة المحتوى مع المفردات (الإسكندرية، القاهرة، مهرجان الكورنيش…).",
+  "en": "Opened the keyword vocabulary as the designer with its concepts (Alexandria, Cairo, Corniche Festival...)."
+ },
+ "files": {
+  "status": "verified",
+  "ar": "فُتح مدير الملفات بحساب الكاتبة: مجلد «ملفاتي» فارغ لهذا الحساب (الملفات المشتركة بحساب آخر).",
+  "en": "Opened the file manager as the writer: her own folder is empty (the shared files belong to another account)."
+ },
+ "newsroom": {
+  "status": "verified",
+  "ar": "فُتحت شاشة «مقترحاتي» بحساب المراسل.",
+  "en": "Opened \"My proposals\" as the reporter."
+ },
+ "workflows": {
+  "status": "verified",
+  "ar": "فُتحت «أعمالي» بحساب المشرفة: قرارات بانتظار الإجابة، ومنها قرار متأخر.",
+  "en": "Opened My work as the moderator: decisions waiting for an answer, one of them overdue."
+ },
+ "locks": {
+  "status": "verified",
+  "ar": "فُتح المنشور المقفل «المخبز القديم يتحول إلى مطبخ مجتمعي» بحساب مسؤولة المكتب، مع لوحة نتائج فحص تحسين الظهور بالعربية.",
+  "en": "Opened the locked post as the desk head, with the SEO check panel in Arabic."
+ },
+ "designer": {
+  "status": "verified",
+  "ar": "فُتح الاستوديو لمنشور «مهرجان الكورنيش» بحساب المصممة: اللوحة والخصائص والمخرجات. ملاحظة: عند الفتح المباشر من شريط العنوان يفشل تحميل الوحدة؛ افتح «الحقول» ثم «مصمم المحتوى» أولاً (انظر استكشاف الأخطاء).",
+  "en": "Opened the studio for the Corniche festival post as the designer: canvas, properties, outputs. Note: opened straight from the address bar the module fails to load; open Fields, then Content designer, first (see Troubleshooting)."
+ },
+ "dynamicfields": {
+  "status": "verified",
+  "ar": "فُتح فهرس الحقول بحساب المصممة مع حقول النظام (block.body وblock.text…).",
+  "en": "Opened the fields catalog as the designer with the system fields."
+ },
+ "seo": {
+  "status": "verified",
+  "ar": "فُتحت «سياسة تحسين الظهور» بحساب المحرر مع قواعد الصور.",
+  "en": "Opened the SEO policy as the editor with the image rules."
+ },
+ "search": {
+  "status": "verified",
+  "ar": "فُتحت شاشة البحث بحساب المراسل؛ الفهرس مبني عند الزرع. لم تُجرَّب استعلامات.",
+  "en": "Opened Search as the reporter; the index is built at seeding. No queries were tried."
+ },
+ "ai": {
+  "status": "partial",
+  "ar": "فُتحت الشاشة بحساب مديرة النظام لكن بلا مزوّد: لم يُثبَّت Ollama هنا. ما بعد ذلك لم يُجرَّب.",
+  "en": "Opened as the tenant admin but with no provider: Ollama is not installed here. Nothing beyond that was tried."
+ },
+ "site": {
+  "status": "verified",
+  "ar": "فُتح خبر «نهائي الناشئين يُحسم بركلات الترجيح» على alfajr.localhost بدون تسجيل دخول: عربي بالاتجاه من اليمين لليسار وبالصورة.",
+  "en": "Opened the public story on alfajr.localhost without signing in: Arabic, right-to-left, with its picture."
+ },
+ "readers": {
+  "status": "partial",
+  "ar": "فُتحت «النشر العام» بحساب الجمهور: خمسة منشورات عامة. تظهر تحذيرات بحقول مُنعت (صور وكلمات وكتّاب) لأن حساب الخدمة لا يملك صلاحية قراءتها. لم تُجرَّب النشرة ولا الاشتراك.",
+  "en": "Opened Public publishing as the audience account: five public posts. Warnings show for fields left out (pictures, keywords, authors) because the service account lacks the right to read them. The newsletter and subscribing were not tried."
+ },
+ "ads": {
+  "status": "partial",
+  "ar": "وحدة خادم الإعلانات غير مثبّتة في هذا العرض (إصدار Platform المثبّت أقدم من المطلوب): الشاشة تعطي 404. المشهد للعرض اليدوي بعد ترقية.",
+  "en": "The Ads Server module is not installed in this demo (the pinned Platform is older than it needs): the screen answers 404. The scene is for a hand demo after an upgrade."
+ },
+ "archiving": {
+  "status": "verified",
+  "ar": "فُتح الأرشيف بحساب مديرة النظام: خمسة سجلات منشورة. لم تُؤخذ لقطة.",
+  "en": "Opened the archive as the tenant admin: published records are listed. No snapshot was taken."
+ },
+ "admin": {
+  "status": "verified",
+  "ar": "فُتحت «وحدات الواجهة» بحساب مديرة النظام: 37 وحدة محلّلة، منها 4 محمّلة.",
+  "en": "Opened UI modules as the tenant admin: 37 modules listed."
+ }
+}
