@@ -144,6 +144,8 @@ var webApi = builder.AddProject<Projects.WebApi>("webapi", launchProfileName: nu
 // Development only (Access:DevGrants): standing grants written the first time each person calls the API in acme.
 //   acme-admin  everything of these modules, and "Act as" (impersonation.*), so they can act as the two below
 //   writer@     writes and publishes their posts, and arranges them in the studio (dynamicfields.displays: Check renders drafts); never content.publish-override
+//               Everyone who arranges (contentdesigner.arrange) also holds dynamicfields.displays.draft: the studio's Templates
+//               pane saves a field's current look as a template (a display draft) through DynamicFields' own dialog.
 //   editor@     the desk: publishes anyone's posts, and content.publish-override (publish anyway, with a reason)
 var grants = new Dictionary<string, List<string>>
 {
@@ -157,7 +159,8 @@ var grants = new Dictionary<string, List<string>>
 var modules = new (string Name, string Id, string[] ClientParts, string Admin, string[] Writer, string[] Editor)[]
 {
     ("DynamicFields", "dynamicfields", ["WebApi.Modules.DynamicFields.Client", "Module.DynamicFields/client-module/"],
-        "dynamicfields.*", ["dynamicfields.read", "dynamicfields.displays"], ["dynamicfields.read", "dynamicfields.displays"]),
+        "dynamicfields.*", ["dynamicfields.read", "dynamicfields.displays", "dynamicfields.displays.draft"],
+        ["dynamicfields.read", "dynamicfields.displays", "dynamicfields.displays.draft"]),
     ("Storage", "storage", ["WebApi.Modules.Storage.Client", "Module.Storage", "Module.Storage.Shares"],
         "storage.*", ["storage.access"], ["storage.access"]),
     ("Content", "content", ["WebApi.Modules.Content.Client", "Module.Content"],
