@@ -11,8 +11,8 @@
 param(
     [ValidateSet('start', 'console', 'shift', 'unlock', 'switch-on', 'switch-off', 'stop', 'reset')] [string] $Command = 'start',
     [string] $ReposRoot,
-    # The API gateway's port; identity runs 10 ports above it, the client 10 below. 5180 keeps clear of the platform's own 5080.
-    [int] $GatewayPort = 5180,
+    # The API gateway's port; identity runs 10 ports above it, the client 10 below. 5280 keeps clear of the platform's own 5080 and of the first demo's 5180.
+    [int] $GatewayPort = 5280,
     [switch] $Force
 )
 $ErrorActionPreference = 'Stop'
@@ -24,12 +24,12 @@ $linksFile = Join-Path $demo 'demo-links.html'
 $rootFile = Join-Path $data 'repos-root.txt'
 $secretsFile = Join-Path $data 'secrets.json'
 # Its own volume: data of the older NewsRoom-only demo (newsroomdemo-data) cannot be upgraded to this one.
-$volumes = 'arabicdemo-data', 'arabicdemo-opensearch'
+$volumes = 'arabicdemo2-data', 'arabicdemo2-opensearch'
 # Required modules, in install order (dependencies first), then optional ones: they are installed only when their repository is there.
 $modules = 'Organization', 'Shifts', 'DynamicFields', 'Keywords', 'Taxonomies', 'Content', 'NewsRoom', 'Storage', 'Media', 'Archiving',
-    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation'
-$optionalModules = 'Audience'
+    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads'
 
+. (Join-Path $demo 'modules.ps1')
 function Step([string] $text) { Write-Host "`n== $text" -ForegroundColor Cyan }
 function Get-AppHost {
     if (-not (Test-Path $pidFile)) { return $null }
@@ -42,7 +42,7 @@ function Stop-Demo {
     if ($p) { & taskkill.exe /PID $p.Id /T /F | Out-Null; Start-Sleep -Seconds 15 }
     if (Test-Path $pidFile) { Remove-Item $pidFile }
     # Only this app host's own network (its name ends in the demo project's name) and the containers on it.
-    foreach ($network in @(docker network ls --format '{{.Name}}' | Where-Object { $_ -like 'aspire-session-network-*-arabicdemo' })) {
+    foreach ($network in @(docker network ls --format '{{.Name}}' | Where-Object { $_ -like 'aspire-session-network-*-arabicdemo2' })) {
         $containers = @(docker ps -aq --filter "network=$network")
         if ($containers.Count) { docker rm -f $containers | Out-Null }
         docker network rm $network | Out-Null
@@ -57,7 +57,7 @@ function Set-DemoEnvironment {
     $root = (Resolve-Path $root).Path
     $needed = @('Platform\src\WebApi\WebApi\WebApi.csproj', 'Readers\src\Readers.Api\Readers.Api.csproj', 'Module.NewsRoom\docs\proposal.default.json',
         'Module.Elsa\studio\ElsaStudio.Host')
-    $needed += $modules | Where-Object { $_ -ne 'Elsa' } | ForEach-Object { "Module.$_\src\WebApi.Modules.$_.Web" }
+    $needed += $modules | ForEach-Object { $i = Get-ModuleInfo $_; "$($i.Folder)\src\$($i.Server)" }
     $missing = @($needed | Where-Object { -not (Test-Path (Join-Path $root $_)) })
     if ($missing.Count) {
         throw "Not found under $root :`n  $($missing -join "`n  ")`nClone or update (git pull) those repositories, or pass -ReposRoot."
@@ -72,7 +72,7 @@ function Set-DemoEnvironment {
     $env:DEMO_REPOS = $root
     $env:DEMO_IDENTITY_PORT = ([Uri]$settings.Oidc.Authority).Port
     $env:DEMO_GATEWAY_PORT = ([Uri]$settings.WebApi.BaseUrl).Port
-    $env:DEMO_CLIENT_PORT = ([int]$env:DEMO_GATEWAY_PORT) - 10   # 5170
+    $env:DEMO_CLIENT_PORT = ([int]$env:DEMO_GATEWAY_PORT) - 10   # 5270
     $env:DEMO_READERS_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 460
     $env:DEMO_OPENSEARCH_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 50546
     $env:DEMO_REDIS_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 50541
@@ -85,7 +85,7 @@ function Set-DemoEnvironment {
     $secrets = if (Test-Path $secretsFile) { Get-Content $secretsFile -Raw | ConvertFrom-Json } else { [pscustomobject]@{ password = "Demo-$(& $random)-1a" } }
     # One secret per service client. A file made by an older demo gets the ones it does not have yet.
     $added = $false
-    foreach ($name in 'elsaSecret', 'organizationSecret', 'shiftsSecret', 'contentDesignerSecret', 'impersonationSecret', 'contentRenderSecret', 'readersSecret', 'readersServerSecret') {
+    foreach ($name in 'elsaSecret', 'organizationSecret', 'shiftsSecret', 'contentDesignerSecret', 'impersonationSecret', 'contentRenderSecret', 'readersSecret', 'readersServerSecret', 'audienceKey') {
         if (-not $secrets.$name) {
             $secrets | Add-Member -NotePropertyName $name -NotePropertyValue "svc-$([Guid]::NewGuid().ToString('N'))" -Force
             $added = $true
@@ -101,6 +101,7 @@ function Set-DemoEnvironment {
     $env:DEMO_CONTENTRENDER_SECRET = $secrets.contentRenderSecret
     $env:DEMO_READERS_SECRET = $secrets.readersSecret
     $env:DEMO_READERS_SERVER_SECRET = $secrets.readersServerSecret
+    $env:DEMO_AUDIENCE_KEY = $secrets.audienceKey
     $env:DEMO_STUDIO_DIR = Join-Path $data 'studio\wwwroot'
 }
 # Elsa Studio is not part of the module's package: a deployment publishes it and serves it under /studio/elsa/.
@@ -134,18 +135,13 @@ function Set-IdentitySeed {
     $json | ConvertTo-Json -Depth 20 | Set-Content $file -Encoding UTF8
     Write-Host 'identity dev seed: tenant alfajr and the platform admin only'
 }
-# Server and client parts of a module that exist: its server entry, its API client and its UI.
-function Get-ModuleProjects([string] $m) {
-    $server = if ($m -eq 'Elsa') { 'WebApi.Modules.Elsa.Infrastructure' } else { "WebApi.Modules.$m.Web" }
-    $parts = @($server, "WebApi.Modules.$m.Client", "Module.$m")
-    if ($m -eq 'Storage') { $parts += 'Module.Storage.Shares' }
-    $parts | Where-Object { Test-Path (Join-Path $env:DEMO_REPOS "Module.$m\src\$_") } | ForEach-Object { "Module.$m\src\$_" }
-}
+# Where each module lives and what it is made of is in modules.ps1.
 function Build-Modules {
-    foreach ($m in ($modules + @($optionalModules | Where-Object { Test-Path (Join-Path $env:DEMO_REPOS "Module.$_") }))) {
-        foreach ($project in Get-ModuleProjects $m) {
-            Write-Host "building $(Split-Path $project -Leaf)"
-            dotnet build (Join-Path $env:DEMO_REPOS $project) -c Debug -v q -nologo -clp:ErrorsOnly -m:1 -nodeReuse:false
+    foreach ($m in $modules) {
+        $info = Get-ModuleInfo $m
+        foreach ($project in @($info.Server) + $info.Clients) {
+            Write-Host "building $project"
+            dotnet build (Join-Path $env:DEMO_REPOS "$($info.Folder)\src\$project") -c Debug -v q -nologo -clp:ErrorsOnly -m:1 -nodeReuse:false
             if ($LASTEXITCODE) { throw "Building $project failed." }
         }
     }
@@ -214,13 +210,13 @@ if (-not (Get-AppHost)) {
     Step 'Preparing the identity seed'
     Set-IdentitySeed
     Step 'Building (several minutes the first time)'
-    dotnet build (Join-Path $demo 'arabicdemo.csproj') -c Debug -v q -nologo -clp:ErrorsOnly -m:1 -nodeReuse:false
+    dotnet build (Join-Path $demo 'arabicdemo2.csproj') -c Debug -v q -nologo -clp:ErrorsOnly -m:1 -nodeReuse:false
     if ($LASTEXITCODE) { throw 'The build failed.' }
     if (-not $state) { Build-Modules }
     Publish-Studio
     Publish-Console
     Step 'Starting the platform'
-    $p = Start-Process dotnet -ArgumentList 'run', '--project', "`"$(Join-Path $demo 'arabicdemo.csproj')`"", '--no-build', '--launch-profile', 'dev' `
+    $p = Start-Process dotnet -ArgumentList 'run', '--project', "`"$(Join-Path $demo 'arabicdemo2.csproj')`"", '--no-build', '--launch-profile', 'dev' `
         -WorkingDirectory $demo -RedirectStandardOutput (Join-Path $demo 'apphost.log') -RedirectStandardError (Join-Path $demo 'apphost.err.log') -WindowStyle Hidden -PassThru
     Set-Content $pidFile $p.Id
 }

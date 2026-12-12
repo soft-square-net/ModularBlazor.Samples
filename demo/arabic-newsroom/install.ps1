@@ -25,7 +25,7 @@ $settings = @{
     seo             = @{ 'Seo:ApiBaseUrl' = $gw }
     # AI answers need a local Ollama (http://localhost:11434) with the chat model; without it the AI screens say it is not reachable.
     ai              = @{ 'Ai:ApiBaseUrl' = $gw; 'Ai:Ollama:ChatModel' = 'qwen3:4b'; 'Ai:Ollama:Parallel' = '1' }
-    search          = @{ 'Search:ApiBaseUrl' = $gw; 'Search:OpenSearchUrl' = "http://localhost:$env:DEMO_OPENSEARCH_PORT"; 'Search:IndexPrefix' = 'arabicdemo' }
+    search          = @{ 'Search:ApiBaseUrl' = $gw; 'Search:OpenSearchUrl' = "http://localhost:$env:DEMO_OPENSEARCH_PORT"; 'Search:IndexPrefix' = 'arabicdemo2' }
     readers         = @{ 'Readers:ApiBaseUrl' = $gw }
     audience        = @{ 'Audience:ApiBaseUrl' = $gw }
     elsa            = @{
@@ -39,16 +39,13 @@ function Upload([string] $url, [string] $file) {
     $answer = @(& curl.exe -s -w "`n%{http_code}" -H "Authorization: Bearer $token" -F "package=@$file" $url)
     [pscustomobject]@{ Status = $answer[-1]; Text = ($answer[0..($answer.Count - 2)] -join "`n") }
 }
-$server = [ordered]@{ organization = 'Organization'; shifts = 'Shifts'; dynamicfields = 'DynamicFields'; keywords = 'Keywords'
-    taxonomies = 'Taxonomies'; content = 'Content'; newsroom = 'NewsRoom'; storage = 'Storage'; media = 'Media'; archiving = 'Archiving'
-    seo = 'Seo'; contentdesigner = 'ContentDesigner'; site = 'Site'; elsa = 'Elsa'; search = 'Search'; ai = 'Ai'; readers = 'Readers'
-    impersonation = 'Impersonation' }
-# Optional modules: installed only when their repository is next to the others.
-if (Test-Path (Join-Path $root 'Module.Audience\src')) { $server['audience'] = 'Audience' }
-foreach ($id in $server.Keys) {
-    $name = $server[$id]
-    $project = if ($id -eq 'elsa') { 'WebApi.Modules.Elsa.Infrastructure' } else { "WebApi.Modules.$name.Web" }
-    $out = Join-Path $root "Module.$name\src\$project\bin\Debug\net10.0"
+. (Join-Path $PSScriptRoot 'modules.ps1')
+$names = 'Organization', 'Shifts', 'DynamicFields', 'Keywords', 'Taxonomies', 'Content', 'NewsRoom', 'Storage', 'Media', 'Archiving',
+    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads'
+foreach ($m in $names) {
+    $info = Get-ModuleInfo $m
+    $id = $m.ToLowerInvariant()
+    $out = Join-Path $root "$($info.Folder)\src\$($info.Server)\bin\Debug\net10.0"
     $zip = Join-Path $zips "$id.zip"
     if (Test-Path $zip) { Remove-Item $zip }
     [System.IO.Compression.ZipFile]::CreateFromDirectory($out, $zip)
@@ -67,24 +64,20 @@ foreach ($id in $server.Keys) {
     Write-Host "$id activate -> $($r.Status) $(if ($r.Status -ge 300) { $r.Text })"
 }
 
-# Client parts. A UI is uploaded as a zip with the private libraries of its own repository (renderers and the like).
-$private = 'DynamicFields.Rendering', 'ContentDesigner.Rendering', 'Seo.Linking', 'Seo.Linking.Rendering'
+# Client parts, API clients before the UIs. A UI is uploaded as a zip with every other assembly of its build output: those
+# are its private libraries (a repository's renderers, or a sibling's such as DynamicFields.Rendering in ContentDesigner).
 $pending = @()
-foreach ($m in $server.Values) {
-    foreach ($p in "WebApi.Modules.$m.Client", "Module.$m", 'Module.Storage.Shares') {
-        if ($p -eq 'Module.Storage.Shares' -and $m -ne 'Storage') { continue }
-        if (Test-Path (Join-Path $root "Module.$m\src\$p\bin\Debug\net10.0\soft.square.net.$p.dll")) { $pending += "$m|$p" }
-    }
-}
+foreach ($m in $names) { foreach ($p in (Get-ModuleInfo $m).Clients) { $pending += "$m|$p" } }
 for ($pass = 1; $pass -le 3 -and $pending.Count; $pass++) {
     $next = @()
     foreach ($c in $pending) {
         $m, $p = $c.Split('|')
-        $bin = Join-Path $root "Module.$m\src\$p\bin\Debug\net10.0"
-        $file = Join-Path $bin "soft.square.net.$p.dll"
-        $extras = @($private | Where-Object { $_ -like "$m.*" -or ($m -eq 'Seo' -and $_ -like 'Seo.*') } |
-            ForEach-Object { Join-Path $bin "soft.square.net.$_.dll" } | Where-Object { Test-Path $_ })
-        if ($p -like 'Module.*' -and $extras.Count) {
+        $info = Get-ModuleInfo $m
+        $bin = Join-Path $root "$($info.Folder)\src\$p\bin\Debug\net10.0"
+        $file = Join-Path $bin "$(Get-AssemblyFile $p)"
+        if (-not (Test-Path $file)) { throw "$file is not built." }
+        $extras = @(Get-ChildItem $bin -Filter *.dll | Where-Object Name -ne (Get-AssemblyFile $p) | ForEach-Object FullName)
+        if ($p -notlike '*.Client' -and $extras.Count) {
             $stage = Join-Path $zips $p; if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
             New-Item -ItemType Directory -Force $stage | Out-Null
             Copy-Item (@($file) + $extras) $stage -Force

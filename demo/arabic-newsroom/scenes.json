@@ -306,7 +306,7 @@
   "id": "designer",
   "module": "Content Designer",
   "who": "designer",
-  "path": "/contentdesigner/studio/{post}",
+  "path": "/contentdesigner/studio-new/{post}",
   "title": {
    "ar": "مصمم المحتوى: خبر واحد بأربع واجهات",
    "en": "Content Designer: one story, four layouts"

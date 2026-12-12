@@ -4,6 +4,14 @@ A one-command, Arabic-first demo of the whole platform: the fictional **Al-Fajr*
 Arabic names, right-to-left screens, Arabic stories, and a scripted walkthrough of 19 scenes. It is built from the NewsRoom
 walkthrough demo (`Module.NewsRoom/script/demo`) and the "complete demo" host, widened to every module.
 
+This copy is the **second demo** (`arabicdemo2`): built from current `main` with every published module, and kept apart from
+the first one so that both can exist. Its data is in the Docker volumes `arabicdemo2-data` and `arabicdemo2-opensearch`,
+its deployment id is `arabicdemo2`, and its ports are 5270 (app), 5280 (gateway, console, public site), 5290 (identity),
+5325/5326 (Mailpit) and 5740 (Readers). Against the first copy it adds the Ads Server, GeoIP (no database: addresses are
+unknown) and the Audience admin pages, turns the new Content Designer studio on for the tenant, and saves every public
+story's layout as a template with an Arabic name. The module list is in `modules.ps1`. The generated docs tools under
+`tools/` still describe the first copy's ports.
+
 **Development use only.** Accounts and passwords are made on your machine at the first start.
 
 ```powershell
@@ -14,7 +22,7 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 console      # scenes, cast 
 | File | What it is |
 | --- | --- |
 | `demo.ps1` | start / stop / reset / shift / unlock / console |
-| `AppHost.cs`, `arabicdemo.csproj` | the Aspire host: identity, core, gateway, client, Elsa Studio, Readers, OpenSearch, Mailpit; the Arabic cast and grants |
+| `AppHost.cs`, `arabicdemo2.csproj` | the Aspire host: identity, core, gateway, client, Elsa Studio, Readers, OpenSearch, Mailpit; the Arabic cast and grants |
 | `install.ps1` | installs every module through the host's admin API, like a deployment |
 | `seed.ps1`, `seed-extras.ps1`, `seed-files.ps1`, `stories.json`, `keywords.json` | the Arabic data |
 | `cast.json`, `scenes.json` (`scenes-src.py`) | the cast and the ordered scenes; the console and the docs are made from them |
