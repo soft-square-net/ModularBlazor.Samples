@@ -49,8 +49,8 @@ sc('locks','Content','desk','/contents/posts/{locked}','المحتوى: الكت
  ['الكتّاب يكتبون، والمراجعون يراجعون، والديسك ينشر، والسجل يحفظ من فعل ماذا.'],
  ['Writers write, reviewers review, the desk publishes, the record shows who did what.'],4)
 sc('designer','Content Designer','designer','/contentdesigner/studio-new/{post}','مصمم المحتوى: خبر واحد بأربع واجهات','Content Designer: one story, four layouts',
- ['تصرّف باسم «هالة منصور» وافتح «مهرجان الكورنيش» في الاستوديو.','بدّل بين الجوال والمكتب وAMP والتطبيق: التخطيط لكل عرض.','حرّك الصورة فوق الملخص وشاهد فحوص الصحة والسرعة.','احفظ تخطيطاً كقالب («خبر تتقدمه الصورة») وانشر التصميم.'],
- ['Act as Hala: open the festival story in the studio.','Switch Mobile, Desktop, AMP, App.','Move the picture and watch the checks.','Save as a template and publish the design.'],
+ ['تصرّف باسم «هالة منصور» وافتح «مهرجان الكورنيش» في الاستوديو.','بدّل بين الجوال والمكتب وAMP والتطبيق: التخطيط لكل عرض.','حرّك الصورة فوق الملخص وشاهد فحوص الصحة والسرعة.','احفظ تخطيطاً كقالب («خبر تتقدمه الصورة») وانشر التصميم.','بدّل من «المصمم» إلى «الكاتب» أعلى الاستوديو: صفحة كتابة هادئة، وقائمة «جاهز للإرسال»، وشريط جانبي (إضافة، وسائط، ذكاء اصطناعي، تحسين البحث، ملاحظات).'],
+ ['Act as Hala: open the festival story in the studio.','Switch Mobile, Desktop, AMP, App.','Move the picture and watch the checks.','Save as a template and publish the design.','Switch from Designer to Writer at the top of the studio: a quiet writing page, the "Ready to send" list and the side rail.'],
  ['المحرر يضع التخطيط بلا مطوّر، والفحوص تحفظ الصفحات صحيحة وسريعة.'],
  ['Editors lay out stories without a developer; the checks keep pages valid and fast.'],5)
 sc('dynamicfields','DynamicFields','designer','/dynamicfields','الحقول الديناميكية: نوع الخبر وحقوله','DynamicFields: the story type and its fields',

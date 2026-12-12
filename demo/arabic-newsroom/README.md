@@ -32,3 +32,9 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 console      # scenes, cast 
 
 Full documentation: the **Demo** section of the docs site (run, cast, one chapter per module, the full script, recording,
 troubleshooting).
+
+## Content Designer design v1
+
+The new Designer and Writer screens are in Content Designer PRs #130 to #132, still drafts. To show them, check out `origin/claude/studio-v2-send`
+in `Module.ContentDesigner` before the first `start`. On a demo that is already seeded the client part must be uploaded again with `replace = true`,
+because its version did not change.
