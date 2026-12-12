@@ -12,9 +12,13 @@ $readers = "http://localhost:$env:DEMO_READERS_PORT"
 $settings = @{
     # Content:Locks:Timeout: the seeded lock lasts a demo (30 minutes by default).
     content         = @{ 'Content:ApiBaseUrl' = $gw; 'Content:Render:ServiceAuthority' = $Identity; 'Content:Locks:Timeout' = '08:00:00'
+        # Public pictures are served by the tenant's own site host (this demo has one tenant), never the internal address.
+        'Content:Render:AssetOrigin' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT"
         'Content:Newsroom:WorkflowOwnsAssignment' = 'true'; 'Content:Newsroom:ReviewHandoverGrace' = '00:00:30' }
     newsroom        = @{ 'NewsRoom:ApiBaseUrl' = $gw }
-    storage         = @{ 'Storage:Local:Root' = (Join-Path $data 'blobs') }
+    # PublicBaseUrl: the module's empty default would otherwise hide the host's setting, and public pictures would name
+    # the server's internal address.
+    storage         = @{ 'Storage:Local:Root' = (Join-Path $data 'blobs'); 'Storage:PublicBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT" }
     contentdesigner = @{
         'ContentDesigner:ApiBaseUrl' = $gw; 'ContentDesigner:SiteBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT"
         'ContentDesigner:AssetUrlTemplate' = '/api/storage/public/{tenant}/{id}'; 'ContentDesigner:ServiceAuthority' = $Identity
