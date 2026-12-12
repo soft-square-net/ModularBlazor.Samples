@@ -60,7 +60,7 @@ foreach ($k in $places.Keys) {
         $primary = $false
     }
 }
-Org POST "$orgPath/seeds" @{ rootUnitId = $department.id; deploymentId = 'arabicdemo'; tenantId = 'alfajr'; name = $Data.organization.en; hosts = @('alfajr.localhost'); databaseServer = 'tenant-data'; databaseName = 'tenant-alfajr' } | Out-Null
+Org POST "$orgPath/seeds" @{ rootUnitId = $department.id; deploymentId = 'arabicdemo2'; tenantId = 'alfajr'; name = $Data.organization.en; hosts = @('alfajr.localhost'); databaseServer = 'tenant-data'; databaseName = 'tenant-alfajr' } | Out-Null
 # The tenant exists only once its seed above is provisioned, so the tenant-bound modules are awaited here, not before.
 Wait-Until { (Api GET 'newsroom/projects').Status -eq 200 } 'NewsRoom' 600 | Out-Null
 Wait-Until { (Api GET 'elsa/elsa/api/workflow-instances?page=0&pageSize=1').Status -eq 200 } 'the workflow engine' 600 | Out-Null
@@ -209,11 +209,15 @@ foreach ($story in $Data.public) {
         $design = Ok (Api PUT "contentdesigner/posts/$($post.id)/design/views/mobile" @{ version = $design.Json.version; design = $mobile }) 'arrange design'
         $design = Ok (Api GET "contentdesigner/posts/$($post.id)/design") 'read design'
         Ok (Api POST "contentdesigner/posts/$($post.id)/design/publish" @{ version = $design.Json.version }) 'publish design' | Out-Null
-        # Two of the layouts become document templates that new designs of the kind can start from.
-        $template = @{ 'corniche-festival' = @('Picture-led story', 'Big picture first, then summary, byline, date and text.', $true)
-            'library-late-hours' = @('Text-first brief', 'Summary and text first; the picture follows.', $false) }[$story.slug]
+        # The layouts become the template library: document templates that new designs of the kind can start from.
+        $template = @{
+            'corniche-festival' = @('Picture-led story', 'Big picture first, then summary, byline, date and text.', $true, 'خبر بصورة رئيسية', 'صورة كبيرة أولاً ثم الملخص والكاتب والتاريخ والنص.', @('أخبار', 'صورة'))
+            'library-late-hours' = @('Text-first brief', 'Summary and text first; the picture follows.', $false, 'خبر موجز يبدأ بالنص', 'الملخص والنص أولاً ثم الصورة.', @('أخبار', 'موجز'))
+            'electric-ferries' = @('Transport report', 'Picture, summary, byline, date and text.', $false, 'تقرير المدينة والنقل', 'صورة وملخص ثم الكاتب والتاريخ والنص.', @('محليات', 'تقرير'))
+            'youth-football-final' = @('Sport result', 'Picture, summary, byline, date and text.', $false, 'نتيجة مباراة', 'صورة وملخص النتيجة ثم تفاصيل المباراة.', @('رياضة', 'صورة'))
+        }[$story.slug]
         if ($template) {
-            $t = Api POST "contentdesigner/posts/$($post.id)/design/save-as-template" @{ name = $template[0]; description = $template[1]; makeDefault = $template[2] }
+            $t = Api POST "contentdesigner/posts/$($post.id)/design/save-as-template" @{ name = $template[0]; description = $template[1]; makeDefault = $template[2]; nameAr = $template[3]; descriptionAr = $template[4]; tags = $template[5] }
             if ($t.Status -ge 300) { Write-Warning "Template $($template[0]): $(Show $t 500)" }
         }
     } catch { Write-Warning "Design of $($story.slug) was skipped: $($_.Exception.Message)" }

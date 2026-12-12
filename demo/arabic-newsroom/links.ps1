@@ -29,7 +29,7 @@ $html = @"
 <li><a href="$app/files">Files (Storage file explorer)</a></li>
 <li><a href="$app/keywords">Keywords</a></li>
 <li><a href="$app/contents">Contents</a></li>
-<li>ContentDesigner studio: <a href="$app/contentdesigner/studio/$($state.publicStories[0].postId)">$(& $encode $state.publicStories[0].title)</a></li>
+<li>ContentDesigner studio: <a href="$app/contentdesigner/studio-new/$($state.publicStories[0].postId)">$(& $encode $state.publicStories[0].title)</a></li>
 </ul>
 <h2>Workflows</h2><ul>
 <li><a href="$app/my-work">My work</a>: the open decision tasks of whoever is signed in</li>
