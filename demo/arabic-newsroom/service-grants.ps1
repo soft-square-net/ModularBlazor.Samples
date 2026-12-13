@@ -9,6 +9,9 @@ $grants = [ordered]@{
     'contentdesigner-service' = @('newsroom.projects', 'dynamicfields.read')
     # Content's public section and tag pages, rendered for visitors without a sign-in.
     'content-render'          = @('dynamicfields.read', 'taxonomies.read', 'keywords.read')
+    # The export to the public readers service: without these a post goes out with no pictures, keywords, authors or section.
+    # content.unit.assign: the narrowest Content permission that sees every post (its categories and unit).
+    'readers-exporter'        = @('content.events', 'content.unit.assign', 'dynamicfields.read', 'keywords.read', 'taxonomies.read', 'org.read')
 }
 foreach ($client in $grants.Keys) {
     # Right after a start the platform may still be loading its modules.
