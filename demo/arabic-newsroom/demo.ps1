@@ -68,6 +68,13 @@ function Set-DemoEnvironment {
     $text = Get-Content $clientFile -Raw
     $fixed = [regex]::Replace([regex]::Replace($text, '("Authority":\s*"http://localhost:)\d+(/")', "`${1}$($GatewayPort + 10)`$2"), '("BaseUrl":\s*"http://localhost:)\d+(/")', "`${1}$GatewayPort`$2")
     if ($fixed -ne $text) { Set-Content $clientFile $fixed -NoNewline -Encoding UTF8; Write-Host "web client ports set: API $GatewayPort, identity $($GatewayPort + 10)" }
+    # The demo opens on the publishing dashboard; the module list that was the home page has its own menu link.
+    $text = Get-Content $clientFile -Raw
+    if ($text -notmatch '"HomePage"') {
+        $text = ([regex]'\{').Replace($text, "{`r`n  `"Shell`": { `"HomePage`": `"readers/export`" },", 1)
+        Set-Content $clientFile $text -NoNewline -Encoding UTF8
+        Write-Host 'web client home page: readers/export'
+    }
     $settings = Get-Content $clientFile -Raw | ConvertFrom-Json
     $env:DEMO_REPOS = $root
     $env:DEMO_IDENTITY_PORT = ([Uri]$settings.Oidc.Authority).Port
