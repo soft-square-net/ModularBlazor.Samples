@@ -24,7 +24,7 @@ $linksFile = Join-Path $demo 'demo-links.html'
 $rootFile = Join-Path $data 'repos-root.txt'
 $secretsFile = Join-Path $data 'secrets.json'
 # Its own volume: data of the older NewsRoom-only demo (newsroomdemo-data) cannot be upgraded to this one.
-$volumes = 'arabicdemo2-data', 'arabicdemo2-opensearch'
+$volumes = 'arabicdemo2-data', 'arabicdemo2-opensearch', 'arabicdemo2-minio'
 # Required modules, in install order (dependencies first), then optional ones: they are installed only when their repository is there.
 $modules = 'Organization', 'Shifts', 'DynamicFields', 'Keywords', 'Taxonomies', 'Content', 'NewsRoom', 'Storage', 'Media', 'Archiving',
     'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads'
@@ -78,6 +78,7 @@ function Set-DemoEnvironment {
     $env:DEMO_REDIS_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 50541
     $env:DEMO_MAIL_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 45   # Mailpit inbox; SMTP on the next port
     $env:DEMO_MAIL_SERVER = 'mailpit'
+    $env:DEMO_MINIO_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 20   # 5300: MinIO's S3 API; its console on the next port
     New-Item -ItemType Directory -Force $data | Out-Null
     Set-Content $rootFile $root
     # Passwords are made on this machine on the first start and are never part of the repository.
@@ -85,9 +86,17 @@ function Set-DemoEnvironment {
     $secrets = if (Test-Path $secretsFile) { Get-Content $secretsFile -Raw | ConvertFrom-Json } else { [pscustomobject]@{ password = "Demo-$(& $random)-1a" } }
     # One secret per service client. A file made by an older demo gets the ones it does not have yet.
     $added = $false
-    foreach ($name in 'elsaSecret', 'organizationSecret', 'shiftsSecret', 'contentDesignerSecret', 'impersonationSecret', 'contentRenderSecret', 'readersSecret', 'readersServerSecret', 'audienceKey') {
+    foreach ($name in 'elsaSecret', 'organizationSecret', 'shiftsSecret', 'contentDesignerSecret', 'impersonationSecret', 'contentRenderSecret', 'readersSecret', 'readersServerSecret', 'audienceKey', 'minioPassword') {
         if (-not $secrets.$name) {
             $secrets | Add-Member -NotePropertyName $name -NotePropertyValue "svc-$([Guid]::NewGuid().ToString('N'))" -Force
+            $added = $true
+        }
+    }
+    # MinIO's development access key pair. To use keys of your own, set them in .data\secrets.json before the first
+    # start with MinIO (16 and 32 characters here; MinIO takes 3-20 and 8-40).
+    foreach ($pair in @{ Name = 'minioAccessKey'; Length = 16 }, @{ Name = 'minioSecretKey'; Length = 32 }) {
+        if (-not $secrets.($pair.Name)) {
+            $secrets | Add-Member -NotePropertyName $pair.Name -NotePropertyValue ([Guid]::NewGuid().ToString('N').Substring(0, $pair.Length)) -Force
             $added = $true
         }
     }
@@ -102,6 +111,9 @@ function Set-DemoEnvironment {
     $env:DEMO_READERS_SECRET = $secrets.readersSecret
     $env:DEMO_READERS_SERVER_SECRET = $secrets.readersServerSecret
     $env:DEMO_AUDIENCE_KEY = $secrets.audienceKey
+    $env:DEMO_MINIO_PASSWORD = $secrets.minioPassword
+    $env:DEMO_MINIO_ACCESS_KEY = $secrets.minioAccessKey
+    $env:DEMO_MINIO_SECRET_KEY = $secrets.minioSecretKey
     $env:DEMO_STUDIO_DIR = Join-Path $data 'studio\wwwroot'
 }
 # Elsa Studio is not part of the module's package: a deployment publishes it and serves it under /studio/elsa/.
@@ -202,7 +214,7 @@ docker info --format '{{.ServerVersion}}' | Out-Null
 if ($LASTEXITCODE) { throw 'Docker is not running. Start Docker Desktop, then run this again.' }
 $state = if (Test-Path $statePath) { Get-Content $statePath -Raw -Encoding UTF8 | ConvertFrom-Json } else { $null }
 if (-not (Get-AppHost)) {
-    foreach ($port in $env:DEMO_IDENTITY_PORT, $env:DEMO_CLIENT_PORT, $env:DEMO_GATEWAY_PORT, ([int]$env:DEMO_GATEWAY_PORT + 1), $env:DEMO_READERS_PORT, $env:DEMO_OPENSEARCH_PORT, $env:DEMO_REDIS_PORT, $env:DEMO_MAIL_PORT, ([int]$env:DEMO_MAIL_PORT + 1)) {
+    foreach ($port in $env:DEMO_IDENTITY_PORT, $env:DEMO_CLIENT_PORT, $env:DEMO_GATEWAY_PORT, ([int]$env:DEMO_GATEWAY_PORT + 1), $env:DEMO_READERS_PORT, $env:DEMO_OPENSEARCH_PORT, $env:DEMO_REDIS_PORT, $env:DEMO_MAIL_PORT, ([int]$env:DEMO_MAIL_PORT + 1), $env:DEMO_MINIO_PORT, ([int]$env:DEMO_MINIO_PORT + 1)) {
         if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
             throw "Port $port is in use. Stop whatever uses it (another playground?), then run this again."
         }

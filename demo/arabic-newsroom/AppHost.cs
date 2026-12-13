@@ -59,6 +59,44 @@ var openSearch = builder.AddContainer("opensearch", "opensearchproject/opensearc
 var redis = builder.AddContainer("readers-redis", "redis", "8.2")
     .WithEndpoint(port: RedisPort, targetPort: 6379, name: "tcp", isProxied: false);
 
+// MinIO: the SECONDARY storage (connection "minio", for the Storage API). The default stays the local disk: nothing goes
+// to MinIO until a platform admin places a tenant or a tier on it. minio-setup makes the bucket and the access key the
+// API signs in with (the key pair is in .data/secrets.json). The bucket allows anonymous downloads: development only.
+var MinioPort = int.Parse(Setting("DEMO_MINIO_PORT"));
+const string MinioImageTag = "RELEASE.2023-03-13T19-46-17Z";
+const string MinioRootUser = "minioadmin"; // the setup script creates the access key for this user
+const string MinioBucket = "arabicdemo2";
+var minioRootPassword = builder.AddParameter("minio-root-password", Setting("DEMO_MINIO_PASSWORD"), secret: true);
+var minioAccessKey = builder.AddParameter("minio-access-key", Setting("DEMO_MINIO_ACCESS_KEY"), secret: true);
+var minioSecretKey = builder.AddParameter("minio-secret-key", Setting("DEMO_MINIO_SECRET_KEY"), secret: true);
+var minio = builder.AddContainer("minio", "minio/minio", MinioImageTag)
+    .WithArgs("server", "/data", "--console-address", ":9001")
+    .WithEnvironment("MINIO_ROOT_USER", MinioRootUser)
+    .WithEnvironment("MINIO_ROOT_PASSWORD", minioRootPassword)
+    .WithHttpEndpoint(port: MinioPort, targetPort: 9000, name: "api")
+    .WithHttpEndpoint(port: MinioPort + 1, targetPort: 9001, name: "console")
+    .WithVolume("arabicdemo2-minio", "/data")
+    .WithHttpHealthCheck("/minio/health/live", endpointName: "api");
+// The 2023 server image has no mc (and minio/mc can no longer be pulled), so the setup runs the client that the newer
+// server image carries: the image the Storage playground uses.
+var minioSetup = builder.AddContainer("minio-setup", "minio/minio", "RELEASE.2025-09-07T16-13-09Z")
+    .WithEntrypoint("/bin/sh")
+    .WithArgs("-c", $$"""
+        until mc alias set local http://minio:9000 "$MC_USER" "$MC_PASS";
+        do echo "waiting for minio..."; sleep 2; done;
+        mc mb --ignore-existing local/{{MinioBucket}};
+        mc anonymous set download local/{{MinioBucket}};
+        echo "Bucket {{MinioBucket}} created successfully!";
+        mc admin accesskey create local minioadmin --access-key "$DEV_ACCESS_KEY" --secret-key "$DEV_SECRET_KEY" --name "DEVELOPMENT_ACCESS_KEY" --description "The default development access key";
+        echo "Access Key created successfully!";
+        echo "MinIO setup completed!";
+    """.ReplaceLineEndings("\n"))
+    .WithEnvironment("MC_USER", MinioRootUser)
+    .WithEnvironment("MC_PASS", minioRootPassword)
+    .WithEnvironment("DEV_ACCESS_KEY", minioAccessKey)
+    .WithEnvironment("DEV_SECRET_KEY", minioSecretKey)
+    .WaitFor(minio);
+
 // Mail, DEMO_MAIL_SERVER (demo.ps1 -Mail):
 //   mailpit (default)  Mailpit catches every email (invitations, set-password links, the mail module's messages) and
 //                      shows it in its inbox at http://localhost:<DEMO_MAIL_PORT>; SMTP on the next port.
@@ -203,6 +241,16 @@ var core = builder.AddProject<Projects.WebApi>("core", launchProfileName: null)
     .WithDevGrants()
     .WaitFor(identity)
     .WithHttpHealthCheck("/health");
+
+// The secondary storage connection. Host settings, so the keys never reach the module catalog.
+const string Minio = "Modules__Settings__storage__Storage__Connections__minio__";
+core.WithEnvironment(Minio + "Kind", "S3")
+    .WithEnvironment(Minio + "Provider", "MinIO")
+    .WithEnvironment(Minio + "ServiceUrl", minio.GetEndpoint("api"))
+    .WithEnvironment(Minio + "AccessKey", minioAccessKey)
+    .WithEnvironment(Minio + "SecretKey", minioSecretKey)
+    .WithEnvironment(Minio + "ForcePathStyle", "true")
+    .WaitForCompletion(minioSetup);
 
 var client = builder.AddProject<Projects.ModularBlazor_BlzWebClient>("blzwebclient", launchProfileName: null)
     .WithHttpEndpoint(port: ClientPort)
