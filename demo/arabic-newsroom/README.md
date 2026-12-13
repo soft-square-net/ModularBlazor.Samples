@@ -12,6 +12,12 @@ unknown) and the Audience admin pages, turns the new Content Designer studio on 
 story's layout as a template with an Arabic name. The module list is in `modules.ps1`. The generated docs tools under
 `tools/` still describe the first copy's ports.
 
+**Secondary storage.** MinIO (`minio/minio` RELEASE.2023-03-13T19-46-17Z, S3 API on 5300, console on 5301, volume
+`arabicdemo2-minio`) is configured as the Storage connection `minio`, with a bucket `arabicdemo2`. New files still go to
+the local disk until a platform admin places the tenant, or a tier, on `minio` (Storage connections page). The access
+key pair is `minioAccessKey` / `minioSecretKey` in `.data\secrets.json`. The bucket allows anonymous downloads, and this
+MinIO release has known security fixes missing: keep it on your own machine.
+
 **Development use only.** Accounts and passwords are made on your machine at the first start.
 
 ```powershell
