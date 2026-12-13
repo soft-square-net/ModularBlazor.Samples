@@ -12,7 +12,7 @@ export const categoryId = 'e2e-world';
 
 /** What the writer may do (samples/SeoFlow/README.md, "People and grants"), written once so Act as lists them. */
 const writerGrants = [
-  'dynamicfields.read', 'storage.access', 'content.author', 'content.publish', 'content.editor',
+  'dynamicfields.read', 'dynamicfields.displays.draft', 'storage.access', 'content.author', 'content.publish', 'content.editor',
   'contentdesigner.read', 'contentdesigner.arrange', 'contentdesigner.publish', 'keywords.read', 'taxonomies.read'
 ];
 

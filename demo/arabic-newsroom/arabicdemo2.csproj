@@ -5,7 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>arabicdemo-apphost</UserSecretsId>
+    <UserSecretsId>arabicdemo2-apphost</UserSecretsId>
     <!-- The folder with Platform and the Module.* repositories; demo.ps1 sets DEMO_REPOS. -->
     <ReposRoot>$(DEMO_REPOS)</ReposRoot>
     <ReposRoot Condition="'$(ReposRoot)' == ''">$(MSBuildThisFileDirectory)..</ReposRoot>

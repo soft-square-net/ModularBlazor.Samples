@@ -41,7 +41,7 @@ const string DesignerClient = "contentdesigner-service";
 const string RenderClient = "content-render";
 const string ReadersClient = "readers-exporter";
 
-var tenantData = builder.AddPostgres("tenant-data").WithDataVolume("arabicdemo-data");
+var tenantData = builder.AddPostgres("tenant-data").WithDataVolume("arabicdemo2-data");
 var tenantStore = tenantData.AddDatabase("TenantStore", databaseName: "PlaygroundTenants");
 var identityDb = tenantData.AddDatabase("identity-db", databaseName: "identity");
 var readersDb = tenantData.AddDatabase("readers-db", databaseName: "readers");
@@ -53,7 +53,7 @@ var openSearch = builder.AddContainer("opensearch", "opensearchproject/opensearc
     .WithEnvironment("DISABLE_SECURITY_PLUGIN", "true")
     .WithEnvironment("DISABLE_INSTALL_DEMO_CONFIG", "true")
     .WithEnvironment("OPENSEARCH_JAVA_OPTS", "-Xms640m -Xmx640m")
-    .WithVolume("arabicdemo-opensearch", "/usr/share/opensearch/data")
+    .WithVolume("arabicdemo2-opensearch", "/usr/share/opensearch/data")
     .WithHttpEndpoint(port: OpenSearchPort, targetPort: 9200, isProxied: false)
     .WithHttpHealthCheck("/_cluster/health");
 var redis = builder.AddContainer("readers-redis", "redis", "8.2")
@@ -62,7 +62,7 @@ var redis = builder.AddContainer("readers-redis", "redis", "8.2")
 // Mail, DEMO_MAIL_SERVER (demo.ps1 -Mail):
 //   mailpit (default)  Mailpit catches every email (invitations, set-password links, the mail module's messages) and
 //                      shows it in its inbox at http://localhost:<DEMO_MAIL_PORT>; SMTP on the next port.
-//   mailu              Mailu (the Platform lab's src/Aspire/Hybird/mailu, Compose project "arabicdemo-mailu"): webmail at
+//   mailu              Mailu (the Platform lab's src/Aspire/Hybird/mailu, Compose project "arabicdemo2-mailu"): webmail at
 //                      http://localhost:<DEMO_MAIL_PORT>/webmail and admin at /admin as admin@modular.internal, SMTP (no
 //                      login) on the next port. Every recipient lands in the catch-all mailbox admin@modular.internal.
 // Nothing leaves the machine either way.
@@ -75,7 +75,7 @@ if (mailServer == "mailu")
     var mailuSecretKey = builder.AddParameter("mailu-secret-key", "dev-mailu-secret-key-0001", secret: true);
     var mailuAdminPassword = builder.AddParameter("mailu-admin-password", "dev-mailu-admin", secret: true);
     var mailuFolder = Path.GetFullPath(Path.Combine(builder.AppHostDirectory, "..", "Platform", "src", "Aspire", "Hybird", "mailu"));
-    mail = builder.AddExecutable("mail", "docker", mailuFolder, "compose", "-p", "arabicdemo-mailu", "up", "--remove-orphans", "--no-color")
+    mail = builder.AddExecutable("mail", "docker", mailuFolder, "compose", "-p", "arabicdemo2-mailu", "up", "--remove-orphans", "--no-color")
         .WithEnvironment("MAILU_SECRET_KEY", mailuSecretKey)
         .WithEnvironment("MAILU_ADMIN_PASSWORD", mailuAdminPassword)
         .WithEnvironment("MAILU_HTTP_PORT", MailPort.ToString())
@@ -168,7 +168,7 @@ var core = builder.AddProject<Projects.WebApi>("core", launchProfileName: null)
     .WithEnvironment("Auth__Authority", Issuer)
     .WithEnvironment("Auth__Audience", "modular-webapi")
     .WithEnvironment("Cors__AllowedOrigins__0", ClientOrigin)
-    .WithEnvironment("Platform__DeploymentId", "arabicdemo")
+    .WithEnvironment("Platform__DeploymentId", "arabicdemo2")
     .WithEnvironment("Tenancy__Seeds__Interval", "00:00:15")
     // Organization: this deployment is the central service and its own connector.
     .WithEnvironment(Org + "Mode", "Central")
@@ -191,6 +191,8 @@ var core = builder.AddProject<Projects.WebApi>("core", launchProfileName: null)
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientId", RenderClient)
     .WithEnvironment("Modules__Settings__content__Content__Render__ServiceClientSecret", renderSecret)
     .WithEnvironment("Modules__Settings__impersonation__Impersonation__Identity__ClientSecret", impersonationSecret)
+    .WithEnvironment("Modules__Settings__audience__Audience__TokenKey", Setting("DEMO_AUDIENCE_KEY"))
+    .WithEnvironment("Modules__Settings__audience__Audience__SiteBaseUrl", "http://alfajr.localhost:" + GatewayPort)
     .WithEnvironment("Modules__Settings__readers__Readers__ServiceAuthority", Issuer)
     .WithEnvironment("Modules__Settings__readers__Readers__ServiceClientId", ReadersClient)
     .WithEnvironment("Modules__Settings__readers__Readers__ServiceClientSecret", readersSecret)
@@ -302,7 +304,7 @@ internal static class Playground
         [
             "access.grants.manage", "workflow.view", "workflow.design", "workflow.run", "content.*", "shifts.*",
             "dynamicfields.*", "newsroom.*", "storage.*", "contentdesigner.*", "keywords.*", "org.*",
-            "taxonomies.*", "media.*", "archiving.*", "seo.*", "search.*", "ai.*", "readers.*", "audience.*", "ads.*",
+            "taxonomies.*", "media.*", "archiving.*", "seo.*", "search.*", "ai.*", "readers.*", "audience.*", "ads.*", "geoip.*",
             // Act as any demo member (Impersonation): the admin must hold every right the member holds.
             "impersonation.*"
         ];
