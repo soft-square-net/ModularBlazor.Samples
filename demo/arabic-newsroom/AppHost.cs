@@ -267,6 +267,14 @@ var core = builder.AddProject<Projects.WebApi>("core", launchProfileName: null)
     .WithHttpHealthCheck("/health");
 
 // The secondary storage connection. Host settings, so the keys never reach the module catalog.
+// A deposit into the Central Archive fetches a file that is on a tenant's own connection through a link, and only from hosts
+// Storage knows: the configured connections and these. List them in .data\exchange-hosts.txt, one host a line (a tenant's
+// own S3 bucket, for example my-bucket.s3.us-east-1.amazonaws.com); there are none by default.
+var exchangeHosts = (Environment.GetEnvironmentVariable("DEMO_EXCHANGE_HOSTS") ?? "")
+    .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+for (var i = 0; i < exchangeHosts.Length; i++)
+    core.WithEnvironment($"Modules__Settings__storage__Storage__Exchange__AllowedHosts__{i}", exchangeHosts[i]);
+
 const string Minio = "Modules__Settings__storage__Storage__Connections__minio__";
 core.WithEnvironment(Minio + "Kind", "S3")
     .WithEnvironment(Minio + "Provider", "MinIO")

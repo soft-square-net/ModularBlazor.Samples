@@ -122,6 +122,8 @@ function Set-DemoEnvironment {
     $env:DEMO_MINIO_PASSWORD = $secrets.minioPassword
     $env:DEMO_MINIO_ACCESS_KEY = $secrets.minioAccessKey
     $env:DEMO_MINIO_SECRET_KEY = $secrets.minioSecretKey
+    $hostsFile = Join-Path $data 'exchange-hosts.txt'
+    $env:DEMO_EXCHANGE_HOSTS = if (Test-Path $hostsFile) { @(Get-Content $hostsFile | ForEach-Object { $_.Trim() } | Where-Object { $_ }) -join ';' } else { '' }
     $env:DEMO_STUDIO_DIR = Join-Path $data 'studio\wwwroot'
 }
 # Elsa Studio is not part of the module's package: a deployment publishes it and serves it under /studio/elsa/.
