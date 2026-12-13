@@ -40,6 +40,10 @@ const string ShiftsClient = "shifts-organization";
 const string DesignerClient = "contentdesigner-service";
 const string RenderClient = "content-render";
 const string ReadersClient = "readers-exporter";
+// Central Archive: the tenant "archive" is the shared archive; alfajr deposits to it and reads from it.
+var archivingSecret = builder.AddParameter("archiving-service-secret", Setting("DEMO_ARCHIVING_SECRET"), secret: true);
+const string ArchivingClient = "archiving-service";
+const string ArchiveTenant = "archive";
 
 var tenantData = builder.AddPostgres("tenant-data").WithDataVolume("arabicdemo2-data");
 var tenantStore = tenantData.AddDatabase("TenantStore", databaseName: "PlaygroundTenants");
@@ -167,6 +171,14 @@ var identity = builder.AddProject<Projects.WebApi_Identity_Server>("identity", l
     .WithEnvironment("Identity__ServiceClients__4__ClientId", ReadersClient)
     .WithEnvironment("Identity__ServiceClients__4__ClientSecret", readersSecret)
     .WithEnvironment("Identity__ServiceClients__4__DisplayName", "Readers exporter")
+    .WithEnvironment("Identity__ServiceClients__5__ClientId", ArchivingClient)
+    .WithEnvironment("Identity__ServiceClients__5__ClientSecret", archivingSecret)
+    .WithEnvironment("Identity__ServiceClients__5__DisplayName", "Archiving service")
+    // The background deposits ask a token bound to the publication (never to the archive).
+    .WithEnvironment("Identity__ServiceClients__5__BoundTenants__0", "alfajr")
+    // Index 0 is alfajr, in the identity dev settings demo.ps1 writes.
+    .WithEnvironment("Identity__Seed__Tenants__1__Id", ArchiveTenant)
+    .WithEnvironment("Identity__Seed__Tenants__1__DisplayName", "الأرشيف المركزي")
     .WithEnvironment("Identity__ImpersonationClient__ClientSecret", impersonationSecret)
     .WithStudioRedirects(GatewayUrl)
     .WithExtraPeople(demoPassword)
@@ -223,6 +235,18 @@ var core = builder.AddProject<Projects.WebApi>("core", launchProfileName: null)
     .WithEnvironment(ShiftsOrg + "ClientId", ShiftsClient)
     .WithEnvironment(ShiftsOrg + "ClientScope", "api")
     .WithEnvironment(ShiftsOrg + "ClientSecret", shiftsSecret)
+    // Archiving: one host, one setting set. The tenant named here answers the central routes, the others are publications.
+    .WithEnvironment("Modules__Settings__archiving__Archiving__CentralTenant", ArchiveTenant)
+    .WithEnvironment("Modules__Settings__archiving__Archiving__ServiceAuthority", Issuer)
+    .WithEnvironment("Modules__Settings__archiving__Archiving__ServiceClientId", ArchivingClient)
+    .WithEnvironment("Modules__Settings__archiving__Archiving__ServiceClientSecret", archivingSecret)
+    // The calls between tenants the host allows (none by default): alfajr deposits to and reads from the archive.
+    .WithEnvironment("Tenancy__CrossTenant__Grants__0__Caller", "alfajr")
+    .WithEnvironment("Tenancy__CrossTenant__Grants__0__Server", ArchiveTenant)
+    .WithEnvironment("Tenancy__CrossTenant__Grants__0__Capability", "archive.deposit")
+    .WithEnvironment("Tenancy__CrossTenant__Grants__1__Caller", "alfajr")
+    .WithEnvironment("Tenancy__CrossTenant__Grants__1__Server", ArchiveTenant)
+    .WithEnvironment("Tenancy__CrossTenant__Grants__1__Capability", "archive.read")
     // Service-client secrets are host settings, never written to the module catalog.
     .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__ServiceClientId", DesignerClient)
     .WithEnvironment("Modules__Settings__contentdesigner__ContentDesigner__ServiceClientSecret", designerSecret)
@@ -339,6 +363,13 @@ internal static class Playground
                 .WithEnvironment($"Identity__Seed__Users__{i + 1}__DisplayName", Cast[i].Name)
                 .WithEnvironment($"Identity__Seed__Users__{i + 1}__Memberships__0__Tenant", "alfajr")
                 .WithEnvironment($"Identity__Seed__Users__{i + 1}__Memberships__0__Role", Cast[i].Role);
+        // The central archive's own administrator, a member of the tenant "archive" only.
+        var archive = $"Identity__Seed__Users__{Cast.Length + 1}__";
+        identity.WithEnvironment(archive + "Email", "archive-admin@modular.local")
+            .WithEnvironment(archive + "Password", password)
+            .WithEnvironment(archive + "DisplayName", "أمين الأرشيف")
+            .WithEnvironment(archive + "Memberships__0__Tenant", "archive")
+            .WithEnvironment(archive + "Memberships__0__Role", "tenant-admin");
         // The platform admin (seed user 0) stays platform-only: with a tenant membership too, its sign-in without a tenant
         // stops at the tenant chooser. alfajr-admin is the tenant admin and holds every grant.
         return identity;
@@ -378,6 +409,11 @@ internal static class Playground
             for (var i = 0; i < grants[g].Permissions.Length; i++)
                 pool.WithEnvironment($"Access__DevGrants__{g}__Permissions__{i}", grants[g].Permissions[i]);
         }
+        // The archive tenant has one account: its administrator.
+        var next = $"Access__DevGrants__{grants.Length}__";
+        pool.WithEnvironment(next + "Tenant", "archive").WithEnvironment(next + "Email", "archive-admin@modular.local");
+        string[] curator = ["access.grants.manage", "archiving.*", "storage.*", "org.read", "users.email.read"];
+        for (var i = 0; i < curator.Length; i++) pool.WithEnvironment(next + $"Permissions__{i}", curator[i]);
         return pool;
     }
 }

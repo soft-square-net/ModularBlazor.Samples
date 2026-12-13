@@ -86,7 +86,7 @@ function Set-DemoEnvironment {
     $secrets = if (Test-Path $secretsFile) { Get-Content $secretsFile -Raw | ConvertFrom-Json } else { [pscustomobject]@{ password = "Demo-$(& $random)-1a" } }
     # One secret per service client. A file made by an older demo gets the ones it does not have yet.
     $added = $false
-    foreach ($name in 'elsaSecret', 'organizationSecret', 'shiftsSecret', 'contentDesignerSecret', 'impersonationSecret', 'contentRenderSecret', 'readersSecret', 'readersServerSecret', 'audienceKey', 'minioPassword') {
+    foreach ($name in 'elsaSecret', 'organizationSecret', 'shiftsSecret', 'contentDesignerSecret', 'impersonationSecret', 'contentRenderSecret', 'readersSecret', 'readersServerSecret', 'audienceKey', 'minioPassword', 'archivingSecret') {
         if (-not $secrets.$name) {
             $secrets | Add-Member -NotePropertyName $name -NotePropertyValue "svc-$([Guid]::NewGuid().ToString('N'))" -Force
             $added = $true
@@ -111,6 +111,7 @@ function Set-DemoEnvironment {
     $env:DEMO_READERS_SECRET = $secrets.readersSecret
     $env:DEMO_READERS_SERVER_SECRET = $secrets.readersServerSecret
     $env:DEMO_AUDIENCE_KEY = $secrets.audienceKey
+    $env:DEMO_ARCHIVING_SECRET = $secrets.archivingSecret
     $env:DEMO_MINIO_PASSWORD = $secrets.minioPassword
     $env:DEMO_MINIO_ACCESS_KEY = $secrets.minioAccessKey
     $env:DEMO_MINIO_SECRET_KEY = $secrets.minioSecretKey
@@ -173,7 +174,7 @@ function Write-Links {
 }
 function Show-Accounts {
     $dev = Get-Content (Join-Path $env:DEMO_REPOS 'Platform\src\WebApi\Identity\WebApi.Identity.Server\appsettings.Development.json') -Raw | ConvertFrom-Json
-    $list = foreach ($role in 'reporter', 'moderator', 'writer', 'desk', 'editor', 'reviewer', 'manager', 'sportlead', 'designer', 'ads', 'audience', 'member', 'alfajr-admin') {
+    $list = foreach ($role in 'reporter', 'moderator', 'writer', 'desk', 'editor', 'reviewer', 'manager', 'sportlead', 'designer', 'ads', 'audience', 'member', 'alfajr-admin', 'archive-admin') {
         $email = "$role@modular.local"
         $user = $dev.Identity.Seed.Users | Where-Object Email -eq $email
         [pscustomobject]@{ Role = $role; Email = $email; Password = $(if ($user) { $user.Password } else { $env:DEMO_PASSWORD }) }
@@ -255,18 +256,22 @@ if (-not $state) {
     & (Join-Path $demo 'install.ps1')
     Step 'Seeding the demo data (about five minutes)'
     & (Join-Path $demo 'seed.ps1')
+    Step 'Central Archive'
+    & (Join-Path $demo 'central-archive.ps1')
 }
 elseif (-not $state.seeded) { throw 'An earlier seed stopped half way. Run: demo.ps1 reset -Force, then demo.ps1 start' }
 else {
     Step 'The demo data is already there'
     # Data seeded before the connectors had clients of their own lacks ContentDesigner's grants.
     & (Join-Path $demo 'service-grants.ps1')
+    Step 'Central Archive'
+    & (Join-Path $demo 'central-archive.ps1')
     & (Join-Path $demo 'shift.ps1')
 }
 Write-Links
 Step 'Ready'
 Write-Host "Links page : $linksFile"
-Write-Host "Application: http://localhost:$env:DEMO_CLIENT_PORT/login   (organisation: alfajr)"
+Write-Host "Application: http://localhost:$env:DEMO_CLIENT_PORT/login   (organisation: alfajr; the Central Archive: archive)"
 Write-Host "Demo console (scenes, cast, screen recorder): http://localhost:$env:DEMO_GATEWAY_PORT/demo/index.html"
 Write-Host "Mail inbox (confirmation mails): http://localhost:$env:DEMO_MAIL_PORT/"
 Write-Host 'Demo accounts (made for this machine; use them nowhere else):'

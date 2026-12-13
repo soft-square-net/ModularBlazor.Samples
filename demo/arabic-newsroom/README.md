@@ -39,6 +39,12 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 console      # scenes, cast 
 Full documentation: the **Demo** section of the docs site (run, cast, one chapter per module, the full script, recording,
 troubleshooting).
 
+**Central Archive.** The tenant `archive` is the shared archive of the organization (unit *Central Services > Central
+Archive*); alfajr is linked to it (`archive.deposit`, `archive.read`, 1 GB collection quota). `central-archive.ps1` makes
+the tenant, the link and the service client's grants on every start (only what is missing); the host settings are in
+`AppHost.cs`. Its administrator is `archive-admin@modular.local` (organisation `archive`, the demo password). In alfajr,
+deposit from the Files explorer or a post, and see the Archiving pages. The archive's files stay on the local disk.
+
 ## Content Designer design v1
 
 The new Designer and Writer screens are in Content Designer PRs #130 to #132, still drafts. To show them, check out `origin/claude/studio-v2-send`
