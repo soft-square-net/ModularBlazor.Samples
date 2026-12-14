@@ -276,6 +276,16 @@ core.WithEnvironment(Minio + "Kind", "S3")
     .WithEnvironment(Minio + "ForcePathStyle", "true")
     .WaitForCompletion(minioSetup);
 
+// A folder storage connection: a local folder, or a network share given as DEMO_STORAGE_FOLDER (\\server\share\path).
+// Host settings only, so nobody using the platform ever types a server path.
+var storageFolder = Environment.GetEnvironmentVariable("DEMO_STORAGE_FOLDER") is { Length: > 0 } given
+    ? given
+    : Path.Combine(builder.AppHostDirectory, ".data", "folder-storage");
+Directory.CreateDirectory(storageFolder);
+const string Folder = "Modules__Settings__storage__Storage__Connections__folder__";
+core.WithEnvironment(Folder + "Kind", "Local")
+    .WithEnvironment(Folder + "Root", storageFolder);
+
 // Office documents open in Collabora Online (CODE, the development build); DEMO_OFFICE=off leaves it out. The browser
 // loads the editor from port 9980, and the editor calls the WebApi's WOPI endpoints back at host.docker.internal, the only
 // WOPI host it accepts. Only the demo's web client may frame it.
