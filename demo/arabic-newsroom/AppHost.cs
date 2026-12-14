@@ -276,6 +276,37 @@ core.WithEnvironment(Minio + "Kind", "S3")
     .WithEnvironment(Minio + "ForcePathStyle", "true")
     .WaitForCompletion(minioSetup);
 
+// Office documents open in Collabora Online (CODE, the development build); DEMO_OFFICE=off leaves it out. The browser
+// loads the editor from port 9980, and the editor calls the WebApi's WOPI endpoints back at host.docker.internal, the only
+// WOPI host it accepts. Only the demo's web client may frame it.
+if (!string.Equals(Environment.GetEnvironmentVariable("DEMO_OFFICE"), "off", StringComparison.OrdinalIgnoreCase))
+{
+    const string OfficeUrl = "http://localhost:9980";
+    var wopiBase = $"http://host.docker.internal:{CorePort}";
+    // The CODE image has no WOPI proof key, and without one the WebApi refuses every call: make one once, kept in .data.
+    var proofKey = Path.Combine(builder.AppHostDirectory, ".data", "collabora", "proof_key");
+    if (!File.Exists(proofKey))
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(proofKey)!);
+        using var rsa = System.Security.Cryptography.RSA.Create(2048);
+        File.WriteAllText(proofKey, rsa.ExportRSAPrivateKeyPem());
+    }
+    builder.AddContainer("collabora", "collabora/code", "26.04.5.2.1")
+        .WithBindMount(proofKey, "/etc/coolwsd/proof_key", isReadOnly: true)
+        .WithHttpEndpoint(port: 9980, targetPort: 9980, name: "http")
+        .WithEnvironment("aliasgroup1", wopiBase)
+        .WithEnvironment("server_name", "localhost:9980")
+        .WithEnvironment("dictionaries", "ar en_US en_GB")
+        .WithEnvironment("extra_params", $"--o:ssl.enable=false --o:ssl.termination=false --o:net.frame_ancestors={ClientOrigin} --o:welcome.enable=false")
+        .WithContainerRuntimeArgs("--cap-add", "MKNOD", "--add-host", "host.docker.internal:host-gateway")
+        .WithHttpHealthCheck("/hosting/discovery", endpointName: "http");
+
+    const string Office = "Modules__Settings__storage__Storage__Office__";
+    core.WithEnvironment(Office + "Url", OfficeUrl)
+        .WithEnvironment(Office + "InternalUrl", OfficeUrl)
+        .WithEnvironment(Office + "WopiBaseUrl", wopiBase);
+}
+
 var client = builder.AddProject<Projects.ModularBlazor_BlzWebClient>("blzwebclient", launchProfileName: null)
     .WithHttpEndpoint(port: ClientPort)
     .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development");
