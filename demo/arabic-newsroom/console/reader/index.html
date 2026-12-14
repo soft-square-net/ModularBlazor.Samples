@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>قارئ الأخبار</title>
+  <!-- The demo's web reader: what a reader app sees. It reads the public Readers service only, never the newsroom.
+       Served as <tenant>.localhost:<gateway>/reader/ so that the service's CORS accepts it. -->
+  <style>
+    :root { --bg: #f6f5f2; --card: #fff; --ink: #1b1b1f; --soft: #6b6b73; --line: #e4e2dc; --accent: #c2410c; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141416; --card: #1e1e22; --ink: #eceaf0; --soft: #a5a3ad; --line: #303036; --accent: #fb923c; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 "Segoe UI", Tahoma, system-ui, sans-serif; }
+    a { color: var(--accent); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main { max-width: 62rem; margin-inline: auto; padding-inline: 1rem; }
+    header { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; }
+    header h1 { font-size: 1.5rem; margin: 0; flex: 1; }
+    header h1 a { color: inherit; text-decoration: none; }
+    .chip, .plain { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .9rem; }
+    .chip[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--card); }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: 1.25rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); list-style: none; padding: 0; margin: 0; }
+    .card { display: flex; flex-direction: column; block-size: 100%; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; color: inherit; text-decoration: none; }
+    .card img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .card div { padding: .75rem 1rem 1rem; }
+    .card h2 { font-size: 1.1rem; line-height: 1.5; margin: 0 0 .25rem; }
+    .card p { margin: 0 0 .5rem; }
+    .meta { color: var(--soft); font-size: .85rem; }
+    article { max-width: 42rem; margin-inline: auto; }
+    article h2 { font-size: 1.8rem; line-height: 1.4; margin-block: .5rem; }
+    article img { inline-size: 100%; border-radius: .5rem; }
+    article figure { margin-inline: 0; }
+    blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--accent); }
+    .more { display: block; margin: 1.5rem auto; }
+    .note { text-align: center; color: var(--soft); padding-block: 2rem; }
+    footer { text-align: center; padding: 2rem 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a id="site" href="#/">…</a></h1>
+    <button id="language" class="plain" type="button"></button>
+  </header>
+  <main id="main" tabindex="-1" aria-live="polite"></main>
+  <footer class="meta" id="footer"></footer>
+
+  <script type="module">
+    // The service listens 460 ports above the gateway (demo.ps1: DEMO_READERS_PORT).
+    const api = `${location.protocol}//${location.hostname}:${Number(location.port || 5280) + 460}/v1`;
+    const words = {
+      ar: { latest: 'الأحدث', more: 'المزيد', back: '→ العودة إلى الأخبار', minutes: n => `${n} دقيقة قراءة`, empty: 'لا توجد أخبار بعد.',
+            failed: 'تعذّر الوصول إلى خدمة القرّاء.', retry: 'أعد المحاولة', loading: 'جارٍ التحميل…', onSite: 'افتحه في الموقع العام',
+            footer: 'قارئ ويب تجريبي يقرأ من خدمة القرّاء العامة فقط.', other: 'English' },
+      en: { latest: 'Latest', more: 'More', back: '← Back to the news', minutes: n => `${n} min read`, empty: 'No posts yet.',
+            failed: 'The Readers service cannot be reached.', retry: 'Try again', loading: 'Loading…', onSite: 'Open on the public site',
+            footer: 'A demo web reader. It reads the public Readers service only.', other: 'العربية' },
+    };
+    let culture = localStorage.getItem('reader.culture') === 'en' ? 'en' : 'ar';
+    let drawing = 0;   // only the newest navigation may draw
+    const main = document.getElementById('main');
+    const t = () => words[culture];
+
+    const el = (tag, props = {}, ...children) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...children.filter(c => c !== null && c !== undefined && c !== false));
+      return node;
+    };
+    // Addresses come from content: only web, mail and site addresses become links or pictures.
+    const safe = url => typeof url === 'string' && /^(https?:\/\/|mailto:|\/(?!\/))/i.test(url) ? url : null;
+    const link = (url, label) => safe(url) ? el('a', { href: url, rel: 'noopener', target: '_blank' }, label) : el('span', {}, label);
+    const picture = (url, alt = '') => safe(url) ? el('img', { src: url, alt, loading: 'lazy' }) : null;
+    const date = value => new Intl.DateTimeFormat(culture === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'long' }).format(new Date(value));
+    const meta = post => [post.section?.name, post.publishedAt && date(post.publishedAt), post.readingMinutes && t().minutes(post.readingMinutes)]
+      .filter(Boolean).join(' · ');
+
+    async function get(path, query = {}) {
+      const response = await fetch(`${api}${path}?${new URLSearchParams({ culture, ...query })}`);
+      if (!response.ok) throw Object.assign(new Error(response.statusText), { status: response.status });
+      return response.json();
+    }
+
+    const card = post => el('li', {}, el('a', { className: 'card', href: `#/post/${encodeURIComponent(post.publicId)}` },
+      picture(post.leadMedia?.url),
+      el('div', {}, el('h2', { dir: 'auto' }, post.title), post.summary && el('p', { dir: 'auto' }, post.summary), el('span', { className: 'meta' }, meta(post)))));
+
+    async function list(sectionId, turn) {
+      const path = sectionId ? `/sections/${encodeURIComponent(sectionId)}/posts` : '/home';
+      const [sections, page] = await Promise.all([get('/sections'), get(path, { take: 12 })]);
+      if (turn !== drawing) return;
+      const chip = (label, hash, current) => el('a', { className: 'chip', href: hash, ariaCurrent: current ? 'page' : null }, label);
+      const nav = el('nav', {}, chip(t().latest, '#/', !sectionId),
+        ...sections.items.map(s => chip(s.name, `#/section/${encodeURIComponent(s.id)}`, s.id === sectionId)));
+      const grid = el('ul', { className: 'grid' }, ...page.items.map(card));
+      main.replaceChildren(nav, page.items.length ? grid : el('p', { className: 'note' }, t().empty));
+      let next = page.next;
+      if (!next) return;
+      const more = el('button', { className: 'plain more', type: 'button' }, t().more);
+      more.onclick = async () => {
+        more.disabled = true;
+        try {
+          const further = await get(path, { take: 12, cursor: next });
+          grid.append(...further.items.map(card));
+          next = further.next;
+          if (!next) more.remove();
+        } finally { more.disabled = false; }
+      };
+      main.append(more);
+    }
+
+    const spans = list => (list ?? []).map(s => {
+      let node = s.href ? link(s.href.startsWith('/') ? location.origin + s.href : s.href, s.text) : document.createTextNode(s.text);
+      if (s.bold) node = el('strong', {}, node);
+      if (s.italic) node = el('em', {}, node);
+      return node;
+    });
+
+    function block(b, post) {
+      const figure = (url, alt, caption) => picture(url, alt) && el('figure', {}, picture(url, alt), caption && el('figcaption', { className: 'meta' }, caption));
+      switch (b.type) {
+        case 'heading': return el(`h${Math.min(6, Math.max(3, b.level ?? 3))}`, { dir: 'auto' }, b.text);
+        case 'paragraph': return el('p', { dir: 'auto' }, ...spans(b.spans));
+        case 'quote': return el('blockquote', { dir: 'auto' }, el('p', {}, b.text), b.cite && el('cite', { className: 'meta' }, b.cite));
+        case 'list': return el(b.ordered ? 'ol' : 'ul', { dir: 'auto' }, ...(b.items ?? []).map(i => el('li', {}, ...spans(i))));
+        case 'image': return figure(b.url, b.alt, [b.caption, b.credit].filter(Boolean).join(' · '));
+        case 'gallery': return el('div', {}, ...(b.mediaIds ?? []).map(id => picture((post.media ?? []).find(m => m.id === id)?.url)), b.caption);
+        case 'embed':
+        case 'video':
+        case 'audio': return el('p', {}, link(b.url, b.title || b.url));
+        case 'divider': return el('hr');
+        default: return null;
+      }
+    }
+
+    const leadPicture = m => picture(m?.url, m?.alt);
+
+    async function read(id, turn) {
+      const path = `/posts/${encodeURIComponent(id)}`;
+      const [post, body] = await Promise.all([get(path), get(`${path}/blocks`).catch(e => { if (e.status === 404) return { blocks: [] }; throw e; })]);
+      if (turn !== drawing) return;
+      main.replaceChildren(el('article', {},
+        el('a', { href: '#/' }, t().back),
+        el('h2', { dir: 'auto' }, post.title),
+        el('p', { className: 'meta' }, meta(post)),
+        post.summary && el('p', { dir: 'auto' }, el('strong', {}, post.summary)),
+        leadPicture((post.media ?? []).find(m => m.role === 'lead')),
+        ...(body.blocks ?? []).map(b => block(b, post)),
+        el('p', {}, link(post.permalink && location.origin + post.permalink, t().onSite))));
+      document.title = post.title;
+      main.focus();
+    }
+
+    async function draw() {
+      const turn = ++drawing;
+      const root = document.documentElement;
+      root.lang = culture;
+      root.dir = culture === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('language').textContent = t().other;
+      document.getElementById('footer').textContent = t().footer;
+      main.replaceChildren(el('p', { className: 'note' }, t().loading));
+      try {
+        const site = await get('/site');
+        if (turn !== drawing) return;
+        document.getElementById('site').textContent = document.title = site.names?.[culture] ?? site.name;
+        const [, kind, id] = location.hash.split('/');
+        if (kind === 'post' && id) await read(decodeURIComponent(id), turn);
+        else await list(kind === 'section' && id ? decodeURIComponent(id) : null, turn);
+      } catch (error) {
+        if (turn !== drawing) return;
+        console.error(error);
+        const retry = el('button', { className: 'plain', type: 'button', onclick: draw }, t().retry);
+        main.replaceChildren(el('p', { className: 'note' }, t().failed, ' ', retry));
+      }
+    }
+
+    document.getElementById('language').onclick = () => {
+      localStorage.setItem('reader.culture', culture = culture === 'ar' ? 'en' : 'ar');
+      draw();
+    };
+    addEventListener('hashchange', draw);
+    draw();
+  </script>
+</body>
+</html>

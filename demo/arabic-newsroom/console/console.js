@@ -45,6 +45,7 @@ function renderLinks() {
   $('#links').replaceChildren(el('ul', {},
     L(APP + '/login', 'التطبيق (المؤسسة: alfajr)'), L(MAIL, 'صندوق البريد Mailpit (رسائل التأكيد)'), L(STUDIO, 'Elsa Studio'),
     L(`${SITE}/ar/`, 'الموقع العام بالعربية'),
+    L(`${SITE}/reader/`, 'قارئ الويب'),
     ...(state?.siteStories ?? []).map(s => L(SITE + s.path, s.title))));
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
