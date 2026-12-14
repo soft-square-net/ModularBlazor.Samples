@@ -1,0 +1,10 @@
+.data/
+state.json
+apphost.pid
+apphost*.log
+demo-links.html
+bin/
+obj/
+node_modules/
+video/
+shots/

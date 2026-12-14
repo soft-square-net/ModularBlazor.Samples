@@ -1,0 +1,119 @@
+[
+ {
+  "key": "alfajr-admin",
+  "email": "alfajr-admin@modular.local",
+  "nameAr": "ليلى المنصور",
+  "nameEn": "Laila Al-Mansour",
+  "roleAr": "مديرة النظام (مدير المستأجر)",
+  "roleEn": "Tenant admin",
+  "doesAr": "كل شيء: تضبط الهيكل والصلاحيات وتنتقل بين الأشخاص بـ «التصرف باسم»."
+ },
+ {
+  "key": "reporter",
+  "email": "reporter@modular.local",
+  "nameAr": "يوسف الحداد",
+  "nameEn": "Youssef Al-Haddad",
+  "roleAr": "مراسل",
+  "roleEn": "Reporter",
+  "doesAr": "يقترح القصص من الميدان."
+ },
+ {
+  "key": "moderator",
+  "email": "moderator@modular.local",
+  "nameAr": "منى الشريف",
+  "nameEn": "Mona Al-Sharif",
+  "roleAr": "منسقة ديسك التخطيط",
+  "roleEn": "Planning moderator",
+  "doesAr": "تعتمد المقترحات وتختار مسار العمل لكل خبر."
+ },
+ {
+  "key": "writer",
+  "email": "writer@modular.local",
+  "nameAr": "وفاء كريم",
+  "nameEn": "Wafa Karim",
+  "roleAr": "محررة",
+  "roleEn": "Writer",
+  "doesAr": "تكتب المحتوى ويقفل المحتوى باسمها أثناء الكتابة."
+ },
+ {
+  "key": "editor",
+  "email": "editor@modular.local",
+  "nameAr": "إيهاب السيد",
+  "nameEn": "Ehab Al-Sayed",
+  "roleAr": "محرر مراجع",
+  "roleEn": "Editor",
+  "doesAr": "يراجع في المسار التقليدي ويعتمد النشر."
+ },
+ {
+  "key": "reviewer",
+  "email": "reviewer@modular.local",
+  "nameAr": "رنا عزيز",
+  "nameEn": "Rana Aziz",
+  "roleAr": "مراجعة",
+  "roleEn": "Reviewer",
+  "doesAr": "تجيب على مهام المراجعة في مسار القرارات."
+ },
+ {
+  "key": "desk",
+  "email": "desk@modular.local",
+  "nameAr": "دينا فاروق",
+  "nameEn": "Dina Farouk",
+  "roleAr": "رئيسة الديسك",
+  "roleEn": "Desk head",
+  "doesAr": "تنشر أو تجدول أو تعيد الخبر بسبب."
+ },
+ {
+  "key": "manager",
+  "email": "manager@modular.local",
+  "nameAr": "مجدي ناصر",
+  "nameEn": "Magdi Nasser",
+  "roleAr": "رئيس قسم المحليات",
+  "roleEn": "Section manager",
+  "doesAr": "يخطط الورديات ويحدد زمن المعالجة لقسمه."
+ },
+ {
+  "key": "sportlead",
+  "email": "sportlead@modular.local",
+  "nameAr": "سمير نبيل",
+  "nameEn": "Samir Nabil",
+  "roleAr": "رئيس القسم الرياضي",
+  "roleEn": "Sport desk head",
+  "doesAr": "يرى «الفجر الرياضي» فقط."
+ },
+ {
+  "key": "designer",
+  "email": "designer@modular.local",
+  "nameAr": "هالة منصور",
+  "nameEn": "Hala Mansour",
+  "roleAr": "مصممة المحتوى",
+  "roleEn": "Content designer",
+  "doesAr": "تصمم تخطيط الخبر للجوال وAMP والتطبيق والمكتب."
+ },
+ {
+  "key": "ads",
+  "email": "ads@modular.local",
+  "nameAr": "طارق الجمال",
+  "nameEn": "Tarek Al-Gamal",
+  "roleAr": "مدير الإعلانات",
+  "roleEn": "Ad manager",
+  "doesAr": "يدير الحملات ومساحات الإعلان وتقارير الأداء."
+ },
+ {
+  "key": "audience",
+  "email": "audience@modular.local",
+  "nameAr": "نادين رشدي",
+  "nameEn": "Nadine Roshdy",
+  "roleAr": "مسؤولة القراء والنشرة البريدية",
+  "roleEn": "Audience lead",
+  "doesAr": "تدير الاشتراكات والموافقات والتنبيهات العاجلة."
+ },
+ {
+  "key": "member",
+  "email": "member@modular.local",
+  "nameAr": "ماجد عادل",
+  "nameEn": "Maged Adel",
+  "roleAr": "موظف بلا صلاحيات",
+  "roleEn": "Member without rights",
+  "doesAr": "للتحقق من أن من لا يملك صلاحية لا يرى شيئاً."
+ }
+]

@@ -1,0 +1,11 @@
+import { chromium } from 'playwright'; import fs from 'node:fs';
+const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream','--auto-select-desktop-capture-source=Entire screen','--enable-usermedia-screen-capturing','--auto-accept-this-tab-capture'] });
+const c = await b.newContext({ acceptDownloads: true, viewport:{width:1366,height:820} }); const p = await c.newPage();
+p.on('console', m => console.log('console:', m.text().slice(0,150)));
+await p.goto('http://localhost:5180/demo/index.html'); await p.waitForTimeout(1500);
+await p.locator('#recBtn').click(); await p.waitForTimeout(4000);
+console.log('status:', await p.locator('#recStatus').textContent());
+const dl = p.waitForEvent('download', { timeout: 15000 }).catch(e => null);
+await p.locator('#recBtn').click(); const d = await dl;
+if (d) { await d.saveAs('shots/rec-test.webm'); console.log('saved', d.suggestedFilename(), fs.statSync('shots/rec-test.webm').size); } else console.log('no download; status:', await p.locator('#recStatus').textContent());
+await p.screenshot({ path: 'shots/console.png' }); await b.close();

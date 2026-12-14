@@ -1,0 +1,223 @@
+{
+ "organization": {
+  "key": "alfajr-media",
+  "en": "Al-Fajr Media",
+  "ar": "مجموعة الفجر الإعلامية"
+ },
+ "units": {
+  "sector": {
+   "en": "Editorial",
+   "ar": "قطاع التحرير"
+  },
+  "department": {
+   "en": "Newsdesk",
+   "ar": "ديسك الأخبار"
+  },
+  "local": {
+   "en": "Local News",
+   "ar": "قسم المحليات"
+  },
+  "econ": {
+   "en": "Economy",
+   "ar": "قسم الاقتصاد"
+  }
+ },
+ "planningPosition": {
+  "en": "Planning desk moderator",
+  "ar": "منسقة ديسك التخطيط"
+ },
+ "press": "صحيفة الفجر",
+ "sportPress": "الفجر الرياضي",
+ "sportUnit": {
+  "en": "Sport desk",
+  "ar": "قسم الرياضة"
+ },
+ "reviewerRole": {
+  "en": "Reviewer",
+  "ar": "مراجع"
+ },
+ "workflows": {
+  "classic": {
+   "en": "Desk flow (classic)",
+   "ar": "مسار الديسك التقليدي"
+  },
+  "decisions": {
+   "en": "Post with decisions",
+   "ar": "خبر بقرارات خطوة بخطوة"
+  },
+  "sport": {
+   "en": "Sport post with decisions",
+   "ar": "خبر رياضي بقرارات"
+  }
+ },
+ "flows": [
+  {
+   "key": "locked",
+   "title": "المخبز القديم يتحول إلى مطبخ مجتمعي",
+   "body": "مخبز مغلق يعاد افتتاحه مطبخاً مشتركاً للجمعيات الأهلية بالحي.",
+   "text": "مسودة: الأفران قيد الإصلاح، وموعد الافتتاح وقواعد الحجز لم تُحسم بعد."
+  },
+  {
+   "key": "decision",
+   "title": "تحديد موعد بدء توسعة خط الترام",
+   "body": "أعلنت إدارة النقل الشهر الذي تبدأ فيه أعمال توسعة الترام.",
+   "text": "ينهي المساحون فحوصاتهم الأخيرة هذا الأسبوع، ويبدأ تركيب أول مقطع من القضبان قرب المحطة."
+  },
+  {
+   "key": "approve",
+   "title": "عيادة تفتتح مكتباً للتطعيم في عطلة الأسبوع",
+   "body": "يمكن للأسر الآن حجز مواعيد التطعيم أيام السبت.",
+   "text": "يعمل المكتب من التاسعة حتى الثانية، ويمكن للأهالي الحجز هاتفياً أو الحضور في الساعة الأخيرة."
+  }
+ ],
+ "overdue": {
+  "title": "فريق السباحة في طريقه إلى نهائيات الإقليم",
+  "body": "تأهل فريق السباحة بالإسكندرية إلى نهائيات الإقليم."
+ },
+ "sportQueue": {
+  "title": "نادي الدراجات يرسم مساراً عائلياً آمناً",
+  "body": "يقترح النادي مساراً لنهاية الأسبوع بلا حركة مرور للمبتدئين."
+ },
+ "categories": {
+  "local": {
+   "en": "Local",
+   "ar": "محليات"
+  },
+  "econ": {
+   "en": "Economy",
+   "ar": "اقتصاد"
+  },
+  "sport": {
+   "en": "Sport",
+   "ar": "رياضة"
+  }
+ },
+ "postKindTitle": "خبر تحريري",
+ "public": [
+  {
+   "slug": "corniche-festival",
+   "category": "local",
+   "art": "festival",
+   "author": "يوسف الحداد",
+   "daysAgo": 1,
+   "en": {
+    "title": "Corniche festival returns this weekend",
+    "summary": "Three days of music, food and boat tours on the Eastern Harbour.",
+    "text": "The Corniche festival opens on Friday evening with a free concert on the main stage. Organisers expect families to fill the Corniche all weekend, with local food stalls, short boat tours and a lantern parade on Saturday night.",
+    "alt": "Crowds on the Corniche at dusk with festival lanterns"
+   },
+   "ar": {
+    "title": "مهرجان الكورنيش يعود نهاية هذا الأسبوع",
+    "summary": "ثلاثة أيام من الموسيقى والطعام وجولات القوارب في الميناء الشرقي.",
+    "text": "يفتتح مهرجان الكورنيش مساء الجمعة بحفل مجاني على المسرح الرئيسي. ويتوقع المنظمون أن تملأ العائلات الكورنيش طوال عطلة نهاية الأسبوع، مع أكشاك للمأكولات المحلية وجولات قصيرة بالقوارب وموكب للفوانيس مساء السبت.",
+    "alt": "حشود على الكورنيش عند الغروب وفوانيس المهرجان"
+   }
+  },
+  {
+   "slug": "electric-ferries",
+   "category": "econ",
+   "art": "ferry",
+   "author": "Wafa Karim",
+   "daysAgo": 2,
+   "en": {
+    "title": "Electric ferries join the morning route",
+    "summary": "Two quiet new boats will cut the crossing to twelve minutes.",
+    "text": "The first electric ferry made its test crossing this week. The operator says the two new boats will run every twenty minutes during the morning peak, with space for bicycles and level boarding at both piers.",
+    "alt": "An electric ferry leaving the Eastern Harbour at sunrise"
+   },
+   "ar": {
+    "title": "عبّارات كهربائية تنضم إلى خط الصباح",
+    "summary": "قاربان جديدان هادئان يختصران العبور إلى اثنتي عشرة دقيقة.",
+    "text": "أجرت أول عبّارة كهربائية رحلة تجريبية هذا الأسبوع. وتقول الشركة المشغلة إن القاربين الجديدين سيعملان كل عشرين دقيقة في ذروة الصباح، مع مكان للدراجات وصعود مستوٍ عند الرصيفين.",
+    "alt": "عبّارة كهربائية تغادر الميناء الشرقي عند الشروق"
+   }
+  },
+  {
+   "slug": "library-late-hours",
+   "category": "local",
+   "art": "library",
+   "author": "يوسف الحداد",
+   "daysAgo": 3,
+   "en": {
+    "title": "Raml library stays open late",
+    "summary": "Longer evenings on two days a week, with more study seats.",
+    "text": "From next month the Raml Public Library will stay open until nine on two evenings a week. Staff are adding study seats on the second floor and a quiet room that students can book online.",
+    "alt": "Readers at long tables in the Raml Public Library"
+   },
+   "ar": {
+    "title": "مكتبة الرمل تمدد ساعات عملها",
+    "summary": "أمسيات أطول يومين في الأسبوع مع مقاعد دراسة إضافية.",
+    "text": "اعتبارا من الشهر المقبل تبقى مكتبة الرمل العامة مفتوحة حتى التاسعة مساء يومين في الأسبوع. ويضيف العاملون مقاعد للدراسة في الطابق الثاني وغرفة هادئة يمكن للطلاب حجزها عبر الإنترنت.",
+    "alt": "قرّاء حول طاولات طويلة في مكتبة الرمل العامة"
+   }
+  },
+  {
+   "slug": "youth-football-final",
+   "category": "sport",
+   "art": "football",
+   "author": "Wafa Karim",
+   "daysAgo": 4,
+   "en": {
+    "title": "Youth final goes to penalties",
+    "summary": "Corniche Youth lift the cup in Cairo after a tense evening.",
+    "text": "A packed ground in Cairo watched the youth cup final finish level after extra time. The Corniche goalkeeper saved two penalties, and the team captain scored the winner.",
+    "alt": "Young players celebrating after the final whistle"
+   },
+   "ar": {
+    "title": "نهائي الناشئين يُحسم بركلات الترجيح",
+    "summary": "شباب الكورنيش يرفعون الكأس في القاهرة بعد أمسية مثيرة.",
+    "text": "تابع جمهور غفير في القاهرة نهائي كأس الناشئين الذي انتهى بالتعادل بعد الوقت الإضافي. وتصدى حارس شباب الكورنيش لركلتي ترجيح قبل أن يسجل قائد الفريق ركلة الفوز.",
+    "alt": "لاعبون شباب يحتفلون بعد صافرة النهاية"
+   }
+  }
+ ],
+ "newsroom": [
+  {
+   "key": "published",
+   "category": "local",
+   "title": "افتتاح مسارات الدراجات الجديدة على الكورنيش",
+   "body": "فُتحت أولى مسارات الدراجات المحمية على امتداد الكورنيش.",
+   "text": "تمتد المسارات الجديدة من الميناء الشرقي حتى محطة الرمل، مع معابر منفصلة عند أربع تقاطعات."
+  },
+  {
+   "key": "scheduled",
+   "category": "local",
+   "title": "المتحف الصغير يستقبل زواره في المساء",
+   "body": "يفتح المتحف أبوابه مساءً طوال الصيف.",
+   "text": "تبدأ الزيارات من السادسة مساءً، مع جولات إرشادية مجانية للأسر."
+  },
+  {
+   "key": "ready",
+   "category": "local",
+   "title": "المكتبة العامة تمدد ساعات العمل",
+   "body": "ستبقى المكتبة مفتوحة حتى العاشرة مساءً أيام الأسبوع.",
+   "text": "يبدأ العمل بالمواعيد الجديدة من الشهر المقبل، مع قاعة مذاكرة إضافية."
+  },
+  {
+   "key": "review",
+   "category": "local",
+   "title": "مدرسة تفتتح معملاً للروبوتات",
+   "body": "افتتحت مدرسة ابتدائية معملاً لتعليم الروبوتات للأطفال.",
+   "text": "يضم المعمل عشرين مقعداً ومعدات مقدمة من إحدى الشركات المحلية."
+  },
+  {
+   "key": "writing",
+   "category": "local",
+   "title": "سوق الخضار يتحول إلى الدفع الإلكتروني",
+   "body": "يبدأ التجار قبول الدفع بالهاتف المحمول.",
+   "text": "مسودة: ما زالت قوائم الأسعار والمحافظ المعتمدة قيد المراجعة."
+  }
+ ],
+ "queue": [
+  {
+   "category": "local",
+   "title": "متطوعون يرممون حديقة الفنار",
+   "body": "مجموعة من أهالي الحي تريد إعادة فتح الحديقة المحيطة بالفنار قبل الصيف."
+  },
+  {
+   "category": "econ",
+   "title": "جمعية الصيادين تفتتح متجراً للبيع المباشر",
+   "body": "ينوي الصيادون بيع صيد الصباح مباشرة للسكان."
+  }
+ ]
+}

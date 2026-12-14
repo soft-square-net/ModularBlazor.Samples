@@ -15,6 +15,7 @@ released as its own bundle; they share a repo because they are examples, not pro
 | Dashboard | a client-only module (a .dll), lazy loaded | [`samples/Dashboard`](samples/Dashboard) |
 | Reports | a client-only module shipped as a .nupkg | [`samples/Reports`](samples/Reports) |
 | NewsArticlePack | not a module: a configuration pack (fields, a display, templates) for a news article kind | [`samples/NewsArticlePack`](samples/NewsArticlePack) |
+| Arabic newsroom demo | not a module: a complete Arabic customer demo of the platform (18 modules, a cast of 13 people, seeded Arabic stories, a scene script, a screen recorder and a Playwright runner); `demo.ps1 start` | [`demo/arabic-newsroom`](demo/arabic-newsroom) |
 
 Dashboard and Reports used to be seeded by the platform as core client modules; here they are ordinary installable
 samples: upload the .dll (Dashboard) or the .nupkg from `dotnet pack` (Reports) in the admin area.
@@ -23,6 +24,7 @@ samples: upload the .dll (Dashboard) or the .nupkg from `dotnet pack` (Reports) 
 
 ```
 samples/<Name>/   one folder per sample, each with its own src/, playground/ and module.json
+demo/             runnable customer demos (not modules)
 e2e/              the newsroom smoke suite (Playwright) on the SeoFlow playground, nightly and on demand
 ```
 
