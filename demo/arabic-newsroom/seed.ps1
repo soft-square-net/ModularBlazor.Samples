@@ -105,6 +105,10 @@ Ok (Api POST 'identity/grants' @{ userId = $subs.sportlead; permission = 'conten
 Ok (Api POST 'identity/grants' @{ userId = $subs.manager; permission = 'org.read'; scope = 'tenant' }) 'manager grant' | Out-Null
 # Open bug: "My shifts" needs shifts.view before anyone can check in from the screen.
 foreach ($k in 'writer', 'editor', 'desk', 'reviewer') { Ok (Api POST 'identity/grants' @{ userId = $subs[$k]; permission = 'shifts.view'; scope = 'tenant' }) "shifts.view for $k" | Out-Null }
+# The site's widgets: the tenant's administrator manages them, the designer places them on a post.
+foreach ($g in @(@('admin', 'widgets.read'), @('admin', 'widgets.manage'), @('admin', 'widgets.place'), @('designer', 'widgets.place'), @('designer', 'widgets.read'))) {
+    Ok (Api POST 'identity/grants' @{ userId = $subs[$g[0]]; permission = $g[1]; scope = 'tenant' }) "$($g[1]) for $($g[0])" | Out-Null
+}
 Ok (Api POST 'newsroom/routing-rules' @{ contentKind = 'block.text'; unitId = $local.id }) 'routing rule' | Out-Null
 
 Step 'Processing times (a section''s own time wins over its press''s)'

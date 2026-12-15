@@ -25,6 +25,7 @@ $settings = @{
     }
     site            = @{ 'Site:ApiBaseUrl' = $gw; 'Site:Formats:BeaconUrl' = "$readers/v1/formats/beacon" }
     media           = @{ 'Media:ApiBaseUrl' = $gw }
+    widgets         = @{ 'Widgets:ApiBaseUrl' = $gw }
     archiving       = @{ 'Archiving:ApiBaseUrl' = $gw }
     seo             = @{ 'Seo:ApiBaseUrl' = $gw }
     # AI answers need a local Ollama (http://localhost:11434) with the chat model; without it the AI screens say it is not reachable.
@@ -45,7 +46,7 @@ function Upload([string] $url, [string] $file) {
 }
 . (Join-Path $PSScriptRoot 'modules.ps1')
 $names = 'Organization', 'Shifts', 'DynamicFields', 'Keywords', 'Taxonomies', 'Content', 'NewsRoom', 'Storage', 'Media', 'Archiving',
-    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads'
+    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads', 'Widgets'
 foreach ($m in $names) {
     $info = Get-ModuleInfo $m
     $id = $m.ToLowerInvariant()

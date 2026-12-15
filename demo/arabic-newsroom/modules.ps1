@@ -8,6 +8,7 @@ function Get-ModuleInfo([string] $name) {
     $clients = switch ($name) {
         'Elsa' { @('Module.Elsa') }
         'Site' { @() }
+        'ContentDesigner' { @('WebApi.Modules.ContentDesigner.Client', 'Module.ContentDesigner', 'Module.ContentDesigner.WidgetsDesigner') }
         'GeoIP' { @('WebApi.Modules.GeoIP.Client') }
         'Audience' { @('WebApi.Modules.Audience.Client', 'WebApi.Modules.Audience.Admin') }
         'Storage' { @('WebApi.Modules.Storage.Client', 'Module.Storage', 'Module.Storage.Shares') }
