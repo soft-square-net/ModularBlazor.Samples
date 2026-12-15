@@ -356,6 +356,9 @@ builder.AddYarp("gateway")
         yarp.AddRoute("/api/elsa/{**catch-all}", coreCluster);
         yarp.AddRoute("/{**catch-all}", coreCluster);
 
+        // The demo's web reader (console/reader), on a site host so that the Readers service's CORS accepts the page.
+        yarp.AddRoute("/reader/{**catch-all}", yarp.AddCluster(studio.GetEndpoint("http"))).WithMatchHosts(siteHosts).WithOrder(-3)
+            .WithTransformPathSet("/demo/reader/index.html");
         // The public site on <tenant>.localhost (Module.Site README).
         yarp.AddRoute("/{**catch-all}", coreCluster).WithMatchHosts(siteHosts).WithOrder(-1)
             .WithTransformPathPrefix("/api/site/web")
