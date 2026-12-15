@@ -27,7 +27,7 @@ $secretsFile = Join-Path $data 'secrets.json'
 $volumes = 'arabicdemo2-data', 'arabicdemo2-opensearch', 'arabicdemo2-minio'
 # Required modules, in install order (dependencies first), then optional ones: they are installed only when their repository is there.
 $modules = 'Organization', 'Shifts', 'DynamicFields', 'Keywords', 'Taxonomies', 'Content', 'NewsRoom', 'Storage', 'Media', 'Archiving',
-    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads'
+    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads', 'Widgets'
 
 . (Join-Path $demo 'modules.ps1')
 function Step([string] $text) { Write-Host "`n== $text" -ForegroundColor Cyan }
