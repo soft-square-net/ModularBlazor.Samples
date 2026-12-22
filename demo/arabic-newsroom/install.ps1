@@ -47,6 +47,7 @@ function Upload([string] $url, [string] $file) {
 . (Join-Path $PSScriptRoot 'modules.ps1')
 $names = 'Organization', 'Shifts', 'DynamicFields', 'Keywords', 'Taxonomies', 'Content', 'NewsRoom', 'Storage', 'Media', 'Archiving',
     'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads', 'Widgets'
+if ($env:DEMO_ONLY) { $names = @($env:DEMO_ONLY -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 foreach ($m in $names) {
     $info = Get-ModuleInfo $m
     $id = $m.ToLowerInvariant()
@@ -92,7 +93,7 @@ for ($pass = 1; $pass -le 3 -and $pending.Count; $pass++) {
         $a = Upload "$($Gateway)api/client-modules/uploads" $file
         if ($a.Status -ne '201') { Write-Host "$p upload -> $($a.Status) $($a.Text)"; continue }
         $u = $a.Text | ConvertFrom-Json
-        $r = Send POST "$($Gateway)api/client-modules/uploads/$($u.token)/install" @{ activate = $true } -token $token -AllowFailure
+        $r = Send POST "$($Gateway)api/client-modules/uploads/$($u.token)/install" @{ activate = $true; replace = [bool]$env:DEMO_ONLY } -token $token -AllowFailure
         Write-Host "$p -> $($u.id) $($u.version) install $($r.Status) $(if ($r.Status -ge 300) { $r.Text }) $(if ($u.warnings) { 'warnings: ' + ($u.warnings -join ' | ') })"
         if ($r.Status -eq 409) { $next += $c }
     }
