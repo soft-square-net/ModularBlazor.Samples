@@ -35,4 +35,5 @@ Try-Part 'Search: the content is indexed' {
     Check $r 'reindex'
 }
 
+Try-Part 'Tournament: a fictional cup with four teams, their rosters and squads' { & (Join-Path $PSScriptRoot 'seed-tournament.ps1') }
 Try-Part 'Site: the real addresses of the public stories (siteStories in state.json)' { & (Join-Path $PSScriptRoot 'site-links.ps1') }
