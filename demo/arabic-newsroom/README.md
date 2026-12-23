@@ -31,6 +31,7 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 console      # scenes, cast 
 | `AppHost.cs`, `arabicdemo2.csproj` | the Aspire host: identity, core, gateway, client, Elsa Studio, Readers, OpenSearch, Mailpit; the Arabic cast and grants |
 | `install.ps1` | installs every module through the host's admin API, like a deployment |
 | `seed.ps1`, `seed-extras.ps1`, `seed-files.ps1`, `stories.json`, `keywords.json` | the Arabic data |
+| `seed-tournament.ps1` | Palms Cup: four invented teams with rosters and squads, a league, and its first match played (2-1) with line-ups, a substitution, goals and a card (run by `seed-extras.ps1`; safe to run again) |
 | `cast.json`, `scenes.json` (`scenes-src.py`) | the cast and the ordered scenes; the console and the docs are made from them |
 | `console/` | the demo console served at `/demo/index.html`: scenes, cast, links, and a screen recorder (MediaRecorder, saves `.webm`) with a floating window |
 | `walkthrough/` | a Playwright script that plays the scenes with Arabic captions, screenshots and optional video |
