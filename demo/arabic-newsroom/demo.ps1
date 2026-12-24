@@ -2,6 +2,7 @@
 #   demo.ps1 start          start the platform; on the first run also build, install the modules and seed the demo data
 #   demo.ps1 console        open the demo console (scenes, cast, recorder) in the browser
 #   demo.ps1 shift          run on the day of a demo: puts the team on duty again (a shift lasts at most 24 hours)
+#   demo.ps1 simple-editor  add a person who writes and sends only, with drafts and tasks on their desk (safe to run again)
 #   demo.ps1 unlock         the tenant admin force-unlocks the seeded locked content, with a reason
 #   demo.ps1 switch-off     turn Content's workflow switch off for alfajr (switch-on turns it on again)
 #   demo.ps1 stop           stop the platform and remove its containers (the data stays)
@@ -9,7 +10,7 @@
 # -ReposRoot: the folder that holds Platform and the Module.* repositories side by side. By default it is the folder
 # that holds this repository; the script remembers the one you pass.
 param(
-    [ValidateSet('start', 'console', 'shift', 'unlock', 'switch-on', 'switch-off', 'stop', 'reset')] [string] $Command = 'start',
+    [ValidateSet('start', 'console', 'shift', 'simple-editor', 'unlock', 'switch-on', 'switch-off', 'stop', 'reset')] [string] $Command = 'start',
     [string] $ReposRoot,
     # The API gateway's port; identity runs 10 ports above it, the client 10 below. 5280 keeps clear of the platform's own 5080 and of the first demo's 5180.
     [int] $GatewayPort = 5280,
@@ -68,13 +69,13 @@ function Set-DemoEnvironment {
     $text = Get-Content $clientFile -Raw
     $fixed = [regex]::Replace([regex]::Replace($text, '("Authority":\s*"http://localhost:)\d+(/")', "`${1}$($GatewayPort + 10)`$2"), '("BaseUrl":\s*"http://localhost:)\d+(/")', "`${1}$GatewayPort`$2")
     if ($fixed -ne $text) { Set-Content $clientFile $fixed -NoNewline -Encoding UTF8; Write-Host "web client ports set: API $GatewayPort, identity $($GatewayPort + 10)" }
-    # The demo opens on the publishing dashboard; the module list that was the home page has its own menu link.
+    # The home page is the first of these in the person's menu: the publishing dashboard, else a writer's desk. The module
+    # list that was the home page has its own menu link.
+    $homePages = 'readers/export, contents/desk'
     $text = Get-Content $clientFile -Raw
-    if ($text -notmatch '"HomePage"') {
-        $text = ([regex]'\{').Replace($text, "{`r`n  `"Shell`": { `"HomePage`": `"readers/export`" },", 1)
-        Set-Content $clientFile $text -NoNewline -Encoding UTF8
-        Write-Host 'web client home page: readers/export'
-    }
+    $withHome = if ($text -match '"HomePage"') { $text.Replace('"HomePage": "readers/export"', "`"HomePage`": `"$homePages`"") }
+        else { ([regex]'\{').Replace($text, "{`r`n  `"Shell`": { `"HomePage`": `"$homePages`" },", 1) }
+    if ($withHome -ne $text) { Set-Content $clientFile $withHome -NoNewline -Encoding UTF8; Write-Host "web client home page: $homePages" }
     $settings = Get-Content $clientFile -Raw | ConvertFrom-Json
     $env:DEMO_REPOS = $root
     $env:DEMO_IDENTITY_PORT = ([Uri]$settings.Oidc.Authority).Port
@@ -204,9 +205,10 @@ if ($Command -eq 'reset') {
 }
 Set-DemoEnvironment
 if ($Command -eq 'console') { Start-Process "http://localhost:$env:DEMO_GATEWAY_PORT/demo/index.html"; return }
-if ($Command -in 'shift', 'unlock', 'switch-on', 'switch-off') {
+if ($Command -in 'shift', 'simple-editor', 'unlock', 'switch-on', 'switch-off') {
     if (-not (Get-AppHost)) { throw 'The demo is not running: demo.ps1 start' }
     if ($Command -eq 'shift') { & (Join-Path $demo 'shift.ps1'); return }
+    if ($Command -eq 'simple-editor') { & (Join-Path $demo 'simple-editor.ps1'); return }
     . (Join-Path $demo 'common.ps1')
     if ($Command -eq 'unlock') {
         if (-not $S.locked) { throw 'The demo has no locked content: is it seeded?' }
