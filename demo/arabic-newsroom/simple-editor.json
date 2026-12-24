@@ -4,6 +4,10 @@
   "nameAr": "سلمى فؤاد",
   "nameEn": "Salma Fouad",
   "jobTitle": "كاتبة",
+  "kinds": [
+    { "kind": "post.match-report", "ar": "تقرير مباراة", "en": "Match report" },
+    { "kind": "post.recipe", "ar": "وصفة", "en": "Recipe" }
+  ],
   "posts": [
     {
       "key": "draft", "section": "local", "until": "draft",
@@ -32,7 +36,7 @@
     }
   ],
   "tasks": [
-    { "key": "task-market", "section": "local", "text": "فقرة عن مواعيد السوق الليلي الجديدة وأماكن وقوف السيارات." },
-    { "key": "task-school", "section": "local", "text": "فقرة عن حفل تكريم متطوعي المدرسة، مع اسمين على الأقل." }
+    { "key": "task-market", "section": "local", "dueInHours": 26, "text": "فقرة عن مواعيد السوق الليلي الجديدة وأماكن وقوف السيارات." },
+    { "key": "task-school", "section": "local", "dueInHours": 74, "text": "فقرة عن حفل تكريم متطوعي المدرسة، مع اسمين على الأقل." }
   ]
 }
