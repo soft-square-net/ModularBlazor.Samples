@@ -110,10 +110,32 @@ foreach ($x in $P.posts) {
     $S.simpleEditor | Add-Member -NotePropertyName ready -NotePropertyValue (@($S.simpleEditor.ready | Where-Object { $_ }) + $x.key) -Force; Keep
     Write-Host "post $($x.key): $id, $state"
 }
+# Kinds whose name is not Arabic yet get one, as on the content types page; one the tenant has named is left as it is.
+$settings = @((Ok (Api GET 'content/kinds/settings') 'the content types').Json)
+foreach ($k in $P.kinds) {
+    $now = $settings | Where-Object { $_.kind -eq $k.kind } | Select-Object -First 1
+    if ($now -and $now.names.ar) { continue }
+    $names = @{ en = $k.en; ar = $k.ar }
+    if ($now) { foreach ($n in $now.names.PSObject.Properties) { $names[$n.Name] = $n.Value } }
+    Ok (Api PUT "content/kinds/$($k.kind)/settings" @{ listPage = [bool]$now.listPage; names = $names; pressIds = @($now.pressIds | Where-Object { $_ }) }) "name $($k.kind)" | Out-Null
+    Write-Host "$($k.kind): $($k.ar)"
+}
+# A task has its deadline from the desk. One that was made before without a deadline gets it now.
+function Set-Deadline($c, $x) {
+    if (-not $x.dueInHours -or $c.dueAt -or $c.assigneeId -ne $sub -or $c.archivedAt) { return $c }
+    $due = [DateTimeOffset]::Now.AddHours($x.dueInHours)
+    $due = $due.AddMinutes(-$due.Minute).AddSeconds(-$due.Second)
+    (Ok (Api PUT "content/contents/$($c.id)/due" @{ version = $c.version; dueAt = $due.ToString('yyyy-MM-ddTHH:mm:sszzz') }) "the deadline of $($x.key)").Json
+}
 foreach ($x in $P.tasks) {
-    if ($made.($x.key)) { continue }
+    if ($made.($x.key)) {
+        $r = Api GET "content/contents/$($made.($x.key))"
+        if ($r.Status -eq 200) { Set-Deadline $r.Json $x | Out-Null }
+        continue
+    }
     $c = (Ok (Api POST 'content/contents' @{ categoryId = $sections[$x.section]; values = (New-Node 'text1' 'block.text' @{ text = $x.text } @()); assigneeId = $sub }) "task $($x.key)").Json
     $made | Add-Member -NotePropertyName $x.key -NotePropertyValue $c.id; Keep
+    $c = Set-Deadline $c $x
     Write-Host "task $($x.key): $($c.stage), due $($c.dueAt)"
 }
 Write-Host "Act as $($P.nameAr) from the user menu, or sign in as $($P.email) with the demo password."
