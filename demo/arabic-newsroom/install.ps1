@@ -18,6 +18,8 @@ $settings = @{
         'Content:Render:SiteBaseUrl' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT"
         # A post's keywords link to their tag pages.
         'Content:Render:KeywordUrlTemplate' = '/{language}/tags/{slug}'
+        # A byline links to its author's page.
+        'Content:Render:AuthorUrlTemplate' = '/{language}/authors/{slug}'
         'Content:Newsroom:WorkflowOwnsAssignment' = 'true'; 'Content:Newsroom:ReviewHandoverGrace' = '00:00:30' }
     newsroom        = @{ 'NewsRoom:ApiBaseUrl' = $gw }
     # PublicBaseUrl: the module's empty default would otherwise hide the host's setting, and public pictures would name
@@ -27,6 +29,7 @@ $settings = @{
         'ContentDesigner:ApiBaseUrl' = $gw; 'ContentDesigner:SiteBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT"
         'ContentDesigner:AssetUrlTemplate' = '/api/storage/public/{tenant}/{id}'; 'ContentDesigner:ServiceAuthority' = $Identity
         'ContentDesigner:KeywordUrlTemplate' = '/{language}/tags/{slug}'
+        'ContentDesigner:AuthorUrlTemplate' = '/{language}/authors/{slug}'
     }
     site            = @{ 'Site:ApiBaseUrl' = $gw; 'Site:Formats:BeaconUrl' = "$readers/v1/formats/beacon" }
     media           = @{ 'Media:ApiBaseUrl' = $gw }
