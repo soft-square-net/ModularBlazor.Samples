@@ -14,6 +14,8 @@ $settings = @{
     content         = @{ 'Content:ApiBaseUrl' = $gw; 'Content:Render:ServiceAuthority' = $Identity; 'Content:Locks:Timeout' = '08:00:00'
         # Public pictures are served by the tenant's own site host (this demo has one tenant), never the internal address.
         'Content:Render:AssetOrigin' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT"
+        # A post's keywords link to their tag pages.
+        'Content:Render:KeywordUrlTemplate' = '/{language}/tags/{slug}'
         'Content:Newsroom:WorkflowOwnsAssignment' = 'true'; 'Content:Newsroom:ReviewHandoverGrace' = '00:00:30' }
     newsroom        = @{ 'NewsRoom:ApiBaseUrl' = $gw }
     # PublicBaseUrl: the module's empty default would otherwise hide the host's setting, and public pictures would name
@@ -22,6 +24,7 @@ $settings = @{
     contentdesigner = @{
         'ContentDesigner:ApiBaseUrl' = $gw; 'ContentDesigner:SiteBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT"
         'ContentDesigner:AssetUrlTemplate' = '/api/storage/public/{tenant}/{id}'; 'ContentDesigner:ServiceAuthority' = $Identity
+        'ContentDesigner:KeywordUrlTemplate' = '/{language}/tags/{slug}'
     }
     site            = @{ 'Site:ApiBaseUrl' = $gw; 'Site:Formats:BeaconUrl' = "$readers/v1/formats/beacon" }
     media           = @{ 'Media:ApiBaseUrl' = $gw }
