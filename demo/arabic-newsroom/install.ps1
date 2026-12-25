@@ -14,6 +14,8 @@ $settings = @{
     content         = @{ 'Content:ApiBaseUrl' = $gw; 'Content:Render:ServiceAuthority' = $Identity; 'Content:Locks:Timeout' = '08:00:00'
         # Public pictures are served by the tenant's own site host (this demo has one tenant), never the internal address.
         'Content:Render:AssetOrigin' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT"
+        # The readers' site: a post in a list links to its page only when this is set.
+        'Content:Render:SiteBaseUrl' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT"
         # A post's keywords link to their tag pages.
         'Content:Render:KeywordUrlTemplate' = '/{language}/tags/{slug}'
         'Content:Newsroom:WorkflowOwnsAssignment' = 'true'; 'Content:Newsroom:ReviewHandoverGrace' = '00:00:30' }
@@ -61,7 +63,8 @@ foreach ($m in $names) {
     Write-Host "$id upload -> $($a.Status) $(if ($a.Status -ne '201') { $a.Text })"
     Remove-Item $zip
     if ($settings[$id]) {
-        $mine = (Send GET "$($Gateway)api/admin/modules/" -token $token).Json | Where-Object id -eq $id
+        # The settings changed by hand are kept (the list's items are { module: { id, settings, ... } }).
+        $mine = @((Send GET "$($Gateway)api/admin/modules/" -token $token).Json) | ForEach-Object { $_.module } | Where-Object id -eq $id
         $merged = @{}
         if ($mine.settings) { $mine.settings.PSObject.Properties | ForEach-Object { $merged[$_.Name] = $_.Value } }
         foreach ($k in $settings[$id].Keys) { $merged[$k] = $settings[$id][$k] }
