@@ -35,7 +35,7 @@ $settings = @{
     media           = @{ 'Media:ApiBaseUrl' = $gw }
     widgets         = @{ 'Widgets:ApiBaseUrl' = $gw }
     archiving       = @{ 'Archiving:ApiBaseUrl' = $gw }
-    seo             = @{ 'Seo:ApiBaseUrl' = $gw }
+    seo             = @{ 'Seo:ApiBaseUrl' = $gw; 'Seo:PublicBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT" }
     # AI answers need a local Ollama (http://localhost:11434) with the chat model; without it the AI screens say it is not reachable.
     ai              = @{ 'Ai:ApiBaseUrl' = $gw; 'Ai:Ollama:ChatModel' = 'qwen3:4b'; 'Ai:Ollama:Parallel' = '1' }
     search          = @{ 'Search:ApiBaseUrl' = $gw; 'Search:OpenSearchUrl' = "http://localhost:$env:DEMO_OPENSEARCH_PORT"; 'Search:IndexPrefix' = 'arabicdemo2' }
