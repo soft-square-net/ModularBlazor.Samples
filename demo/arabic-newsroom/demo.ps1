@@ -82,8 +82,8 @@ function Set-DemoEnvironment {
     $env:DEMO_GATEWAY_PORT = ([Uri]$settings.WebApi.BaseUrl).Port
     $env:DEMO_CLIENT_PORT = ([int]$env:DEMO_GATEWAY_PORT) - 10   # 5270
     $env:DEMO_READERS_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 460
-    $env:DEMO_OPENSEARCH_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 50546
-    $env:DEMO_REDIS_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 50541
+    $env:DEMO_OPENSEARCH_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 2   # 5282: below 49152, where Windows reserves port ranges
+    $env:DEMO_REDIS_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 3        # 5283
     $env:DEMO_MAIL_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 45   # Mailpit inbox; SMTP on the next port
     $env:DEMO_MAIL_SERVER = 'mailpit'
     $env:DEMO_MINIO_PORT = ([int]$env:DEMO_GATEWAY_PORT) + 20   # 5300: MinIO's S3 API; its console on the next port
