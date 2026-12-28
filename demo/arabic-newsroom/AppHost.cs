@@ -214,6 +214,8 @@ var core = builder.AddProject<Projects.WebApi>("core", launchProfileName: null)
     .WithEnvironment("Modules__Settings__elsa__Elsa__PerTenantDatabases", "true")
     .WithEnvironment("Modules__Settings__elsa__Elsa__PressFilter", "true")
     .WithEnvironment("Modules__Settings__storage__Storage__PublicBaseUrl", GatewayUrl)
+    // The public site's look: brand/<tenant>/ (logo, icon, brand.css, fonts).
+    .WithEnvironment("Modules__Settings__site__Site__BrandFolder", Path.Combine(builder.AppHostDirectory, "brand"))
     .WithEnvironment("Runs__RecordCheckBaseUrl", GatewayUrl)
     .WithEnvironment("Auth__Authority", Issuer)
     .WithEnvironment("Auth__Audience", "modular-webapi")
