@@ -286,6 +286,47 @@ core.WithEnvironment(Minio + "Kind", "S3")
     .WithEnvironment(Minio + "ForcePathStyle", "true")
     .WaitForCompletion(minioSetup);
 
+// A folder storage connection: a local folder, or a network share given as DEMO_STORAGE_FOLDER (\\server\share\path).
+// Host settings only, so nobody using the platform ever types a server path.
+var storageFolder = Environment.GetEnvironmentVariable("DEMO_STORAGE_FOLDER") is { Length: > 0 } given
+    ? given
+    : Path.Combine(builder.AppHostDirectory, ".data", "folder-storage");
+Directory.CreateDirectory(storageFolder);
+const string Folder = "Modules__Settings__storage__Storage__Connections__folder__";
+core.WithEnvironment(Folder + "Kind", "Local")
+    .WithEnvironment(Folder + "Root", storageFolder);
+
+// Office documents open in Collabora Online (CODE, the development build); DEMO_OFFICE=off leaves it out. The browser
+// loads the editor from port 9980, and the editor calls the WebApi's WOPI endpoints back at host.docker.internal, the only
+// WOPI host it accepts. Only the demo's web client may frame it.
+if (!string.Equals(Environment.GetEnvironmentVariable("DEMO_OFFICE"), "off", StringComparison.OrdinalIgnoreCase))
+{
+    const string OfficeUrl = "http://localhost:9980";
+    var wopiBase = $"http://host.docker.internal:{CorePort}";
+    // The CODE image has no WOPI proof key, and without one the WebApi refuses every call: make one once, kept in .data.
+    var proofKey = Path.Combine(builder.AppHostDirectory, ".data", "collabora", "proof_key");
+    if (!File.Exists(proofKey))
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(proofKey)!);
+        using var rsa = System.Security.Cryptography.RSA.Create(2048);
+        File.WriteAllText(proofKey, rsa.ExportRSAPrivateKeyPem());
+    }
+    builder.AddContainer("collabora", "collabora/code", "26.04.5.2.1")
+        .WithBindMount(proofKey, "/etc/coolwsd/proof_key", isReadOnly: true)
+        .WithHttpEndpoint(port: 9980, targetPort: 9980, name: "http")
+        .WithEnvironment("aliasgroup1", wopiBase)
+        .WithEnvironment("server_name", "localhost:9980")
+        .WithEnvironment("dictionaries", "ar en_US en_GB")
+        .WithEnvironment("extra_params", $"--o:ssl.enable=false --o:ssl.termination=false --o:net.frame_ancestors={ClientOrigin} --o:welcome.enable=false")
+        .WithContainerRuntimeArgs("--cap-add", "MKNOD", "--add-host", "host.docker.internal:host-gateway")
+        .WithHttpHealthCheck("/hosting/discovery", endpointName: "http");
+
+    const string Office = "Modules__Settings__storage__Storage__Office__";
+    core.WithEnvironment(Office + "Url", OfficeUrl)
+        .WithEnvironment(Office + "InternalUrl", OfficeUrl)
+        .WithEnvironment(Office + "WopiBaseUrl", wopiBase);
+}
+
 var client = builder.AddProject<Projects.ModularBlazor_BlzWebClient>("blzwebclient", launchProfileName: null)
     .WithHttpEndpoint(port: ClientPort)
     .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development");
@@ -325,11 +366,16 @@ builder.AddYarp("gateway")
         yarp.AddRoute("/api/elsa/{**catch-all}", coreCluster);
         yarp.AddRoute("/{**catch-all}", coreCluster);
 
+        // The demo's web reader (console/reader), on a site host so that the Readers service's CORS accepts the page.
+        yarp.AddRoute("/reader/{**catch-all}", yarp.AddCluster(studio.GetEndpoint("http"))).WithMatchHosts(siteHosts).WithOrder(-3)
+            .WithTransformPathSet("/demo/reader/index.html");
         // The public site on <tenant>.localhost (Module.Site README).
         yarp.AddRoute("/{**catch-all}", coreCluster).WithMatchHosts(siteHosts).WithOrder(-1)
             .WithTransformPathPrefix("/api/site/web")
             .WithTransformRequestHeaderRemove("X-Tenant");
         yarp.AddRoute("/_content/soft.square.net.UI.MudTail/css/{**rest}", clientHost).WithMatchHosts(siteHosts).WithOrder(-2);
+        // MudTail's scripts (ads, video) for the public pages: the WebApi serves them (Module.Site README).
+        yarp.AddRoute("/_content/soft.square.net.UI.MudTail/js/{**rest}", coreCluster).WithMatchHosts(siteHosts).WithOrder(-2);
         yarp.AddRoute("/api/storage/public/{**catch-all}", coreCluster).WithMatchHosts(siteHosts).WithOrder(-2)
             .WithTransformRequestHeaderRemove("X-Tenant");
         yarp.AddRoute("/api/storage/links/{**catch-all}", coreCluster).WithMatchHosts(siteHosts).WithOrder(-2)
@@ -351,37 +397,26 @@ internal static class Playground
         return identity;
     }
 
-    // DEVELOPMENT ONLY: the Arabic cast. One member of tenant alfajr per role; the first (alfajr-admin) is the tenant admin.
-    // Emails are ASCII, display names are Arabic. docs: "Demo > The cast".
-    public static readonly (string Email, string Name, string Role)[] Cast =
-    [
-        ("alfajr-admin@modular.local", "ليلى المنصور", "tenant-admin"), ("editor@modular.local", "إيهاب السيد", "member"),
-        ("moderator@modular.local", "منى الشريف", "member"), ("reporter@modular.local", "يوسف الحداد", "member"),
-        ("writer@modular.local", "وفاء كريم", "member"), ("manager@modular.local", "مجدي ناصر", "member"),
-        ("desk@modular.local", "دينا فاروق", "member"), ("member@modular.local", "ماجد عادل", "member"),
-        ("reviewer@modular.local", "رنا عزيز", "member"), ("sportlead@modular.local", "سمير نبيل", "member"),
-        ("designer@modular.local", "هالة منصور", "member"), ("ads@modular.local", "طارق الجمال", "member"),
-        ("audience@modular.local", "نادين رشدي", "member"),
-    ];
+    // DEVELOPMENT ONLY: the accounts and their rights come from data/demo-data.xlsx (sheet Users), which demo.ps1
+    // turns into .data/people.json. Emails are ASCII, display names Arabic.
+    public sealed record Person(string Email, string Name, string Tenant, string Role, string[] Grants);
+
+    private static Person[] People(string appHost) =>
+        System.Text.Json.JsonSerializer.Deserialize<Person[]>(File.ReadAllText(Path.Combine(appHost, ".data", "people.json")),
+            new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))!;
 
     public static IResourceBuilder<ProjectResource> WithExtraPeople(this IResourceBuilder<ProjectResource> identity, string password)
     {
         // The identity dev config is rewritten by demo.ps1 to hold only the platform admin (seed user 0) and tenant alfajr.
-        for (var i = 0; i < Cast.Length; i++)
-            identity.WithEnvironment($"Identity__Seed__Users__{i + 1}__Email", Cast[i].Email)
+        // The platform admin stays platform-only: with a tenant membership too, its sign-in without a tenant stops at the
+        // tenant chooser. alfajr-admin is the tenant admin and holds every grant.
+        var people = People(identity.ApplicationBuilder.AppHostDirectory);
+        for (var i = 0; i < people.Length; i++)
+            identity.WithEnvironment($"Identity__Seed__Users__{i + 1}__Email", people[i].Email)
                 .WithEnvironment($"Identity__Seed__Users__{i + 1}__Password", password)
-                .WithEnvironment($"Identity__Seed__Users__{i + 1}__DisplayName", Cast[i].Name)
-                .WithEnvironment($"Identity__Seed__Users__{i + 1}__Memberships__0__Tenant", "alfajr")
-                .WithEnvironment($"Identity__Seed__Users__{i + 1}__Memberships__0__Role", Cast[i].Role);
-        // The central archive's own administrator, a member of the tenant "archive" only.
-        var archive = $"Identity__Seed__Users__{Cast.Length + 1}__";
-        identity.WithEnvironment(archive + "Email", "archive-admin@modular.local")
-            .WithEnvironment(archive + "Password", password)
-            .WithEnvironment(archive + "DisplayName", "أمين الأرشيف")
-            .WithEnvironment(archive + "Memberships__0__Tenant", "archive")
-            .WithEnvironment(archive + "Memberships__0__Role", "tenant-admin");
-        // The platform admin (seed user 0) stays platform-only: with a tenant membership too, its sign-in without a tenant
-        // stops at the tenant chooser. alfajr-admin is the tenant admin and holds every grant.
+                .WithEnvironment($"Identity__Seed__Users__{i + 1}__DisplayName", people[i].Name)
+                .WithEnvironment($"Identity__Seed__Users__{i + 1}__Memberships__0__Tenant", people[i].Tenant)
+                .WithEnvironment($"Identity__Seed__Users__{i + 1}__Memberships__0__Role", people[i].Role);
         return identity;
     }
 
@@ -389,41 +424,14 @@ internal static class Playground
     // come from shift roles and API grants, so "must not see" checks mean something. member@ gets nothing.
     public static IResourceBuilder<ProjectResource> WithDevGrants(this IResourceBuilder<ProjectResource> pool)
     {
-        string[] admin =
-        [
-            "access.grants.manage", "workflow.view", "workflow.design", "workflow.run", "content.*", "shifts.*",
-            "dynamicfields.*", "newsroom.*", "storage.*", "contentdesigner.*", "keywords.*", "org.*",
-            "taxonomies.*", "media.*", "archiving.*", "seo.*", "search.*", "ai.*", "readers.*", "audience.*", "ads.*", "geoip.*",
-            // Act as any demo member (Impersonation): the admin must hold every right the member holds.
-            "impersonation.*"
-        ];
-        var grants = new (string Email, string[] Permissions)[]
+        var people = People(pool.ApplicationBuilder.AppHostDirectory).Where(p => p.Grants.Length > 0).ToArray();
+        for (var g = 0; g < people.Length; g++)
         {
-            ("alfajr-admin@modular.local", admin),
-            ("reporter@modular.local", ["newsroom.propose", "content.author", "dynamicfields.read", "org.read", "storage.access", "keywords.read", "search.query", "ai.use"]),
-            ("moderator@modular.local", ["content.author", "dynamicfields.read", "org.read", "keywords.read", "storage.access", "search.query"]),
-            ("writer@modular.local", ["content.author", "dynamicfields.read", "org.read", "storage.access", "keywords.read", "search.query", "ai.use"]),
-            ("editor@modular.local", ["dynamicfields.read", "org.read", "search.query", "seo.reports"]),
-            ("desk@modular.local", ["dynamicfields.read", "org.read", "storage.access", "keywords.read", "search.query", "seo.reports", "media.access"]),
-            ("reviewer@modular.local", ["dynamicfields.read", "org.read"]),
-            // The sport desk's head: workflow and NewsRoom rights for the sport press only (seed.ps1, through the API).
-            ("sportlead@modular.local", ["dynamicfields.read", "org.read"]),
-            ("designer@modular.local", ["content.editor", "dynamicfields.read", "dynamicfields.manage", "contentdesigner.*", "org.read", "storage.access", "keywords.read", "taxonomies.read", "media.access", "seo.reports"]),
-            ("ads@modular.local", ["ads.posts", "ads.reports", "ads.settings", "org.read", "storage.access"]),
-            ("audience@modular.local", ["audience.read", "audience.manage", "readers.read", "readers.admin", "readers.breaking.send", "org.read"]),
-        };
-        for (var g = 0; g < grants.Length; g++)
-        {
-            pool.WithEnvironment($"Access__DevGrants__{g}__Tenant", "alfajr")
-                .WithEnvironment($"Access__DevGrants__{g}__Email", grants[g].Email);
-            for (var i = 0; i < grants[g].Permissions.Length; i++)
-                pool.WithEnvironment($"Access__DevGrants__{g}__Permissions__{i}", grants[g].Permissions[i]);
+            pool.WithEnvironment($"Access__DevGrants__{g}__Tenant", people[g].Tenant)
+                .WithEnvironment($"Access__DevGrants__{g}__Email", people[g].Email);
+            for (var i = 0; i < people[g].Grants.Length; i++)
+                pool.WithEnvironment($"Access__DevGrants__{g}__Permissions__{i}", people[g].Grants[i]);
         }
-        // The archive tenant has one account: its administrator.
-        var next = $"Access__DevGrants__{grants.Length}__";
-        pool.WithEnvironment(next + "Tenant", "archive").WithEnvironment(next + "Email", "archive-admin@modular.local");
-        string[] curator = ["access.grants.manage", "archiving.*", "storage.*", "org.read", "users.email.read"];
-        for (var i = 0; i < curator.Length; i++) pool.WithEnvironment(next + $"Permissions__{i}", curator[i]);
         return pool;
     }
 }

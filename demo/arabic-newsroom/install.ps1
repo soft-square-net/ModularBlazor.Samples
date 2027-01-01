@@ -31,9 +31,12 @@ $settings = @{
         'ContentDesigner:KeywordUrlTemplate' = '/{language}/tags/{slug}'
         'ContentDesigner:AuthorUrlTemplate' = '/{language}/authors/{slug}'
     }
-    site            = @{ 'Site:ApiBaseUrl' = $gw; 'Site:Formats:BeaconUrl' = "$readers/v1/formats/beacon" }
+    site            = @{ 'Site:ApiBaseUrl' = $gw; 'Site:Formats:BeaconUrl' = "$readers/v1/formats/beacon"; 'Site:Tournaments:Enabled' = 'true' }
+    tournament      = @{ 'Tournament:ApiBaseUrl' = $gw }
     media           = @{ 'Media:ApiBaseUrl' = $gw }
     widgets         = @{ 'Widgets:ApiBaseUrl' = $gw }
+    # Social: no account is connected in the demo and no key is set, so nothing is ever sent to a network.
+    social          = @{ 'Social:ApiBaseUrl' = $gw; 'Social:SiteBaseUrl' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT" }
     archiving       = @{ 'Archiving:ApiBaseUrl' = $gw }
     seo             = @{ 'Seo:ApiBaseUrl' = $gw; 'Seo:PublicBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT" }
     # AI answers need a local Ollama (http://localhost:11434) with the chat model; without it the AI screens say it is not reachable.
@@ -54,7 +57,8 @@ function Upload([string] $url, [string] $file) {
 }
 . (Join-Path $PSScriptRoot 'modules.ps1')
 $names = 'Organization', 'Shifts', 'DynamicFields', 'Keywords', 'Taxonomies', 'Content', 'NewsRoom', 'Storage', 'Media', 'Archiving',
-    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads', 'Widgets'
+    'Seo', 'ContentDesigner', 'Site', 'Elsa', 'Search', 'Ai', 'Readers', 'Impersonation', 'Audience', 'GeoIP', 'Ads', 'Widgets', 'Social'
+if ($env:DEMO_ONLY) { $names = @($env:DEMO_ONLY -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 foreach ($m in $names) {
     $info = Get-ModuleInfo $m
     $id = $m.ToLowerInvariant()
@@ -101,7 +105,7 @@ for ($pass = 1; $pass -le 3 -and $pending.Count; $pass++) {
         $a = Upload "$($Gateway)api/client-modules/uploads" $file
         if ($a.Status -ne '201') { Write-Host "$p upload -> $($a.Status) $($a.Text)"; continue }
         $u = $a.Text | ConvertFrom-Json
-        $r = Send POST "$($Gateway)api/client-modules/uploads/$($u.token)/install" @{ activate = $true } -token $token -AllowFailure
+        $r = Send POST "$($Gateway)api/client-modules/uploads/$($u.token)/install" @{ activate = $true; replace = [bool]$env:DEMO_ONLY } -token $token -AllowFailure
         Write-Host "$p -> $($u.id) $($u.version) install $($r.Status) $(if ($r.Status -ge 300) { $r.Text }) $(if ($u.warnings) { 'warnings: ' + ($u.warnings -join ' | ') })"
         if ($r.Status -eq 409) { $next += $c }
     }

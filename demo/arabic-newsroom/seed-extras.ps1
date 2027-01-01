@@ -7,12 +7,9 @@ function Try-Part([string] $name, [scriptblock] $body) {
 function Check($r, [string] $what) { if ($r.Status -ge 300) { throw "$what -> $(Show $r 300)" } }
 $stories = @($S.publicStories)
 
+Try-Part 'Organization: the legal entity of Al-Fajr (fictional data)' { & (Join-Path $PSScriptRoot 'seed-legal-entity.ps1') }
 Try-Part 'Content Designer: the new studio is on' {
     Check (Api PUT 'contentdesigner/studio-settings' @{ newStudio = 'on' }) 'studio settings'
-}
-Try-Part 'SEO: a redirect for a renamed address and a cornerstone article' {
-    Check (Api POST 'seo/redirects' @{ from = '/news/old-ferries'; to = '/news/electric-ferries'; status = 301; note = 'تغيير عنوان الخبر' }) 'redirect'
-    if ($stories.Count) { Check (Api PUT "seo/cornerstones/$($stories[0].postId)" @{}) 'cornerstone' }
 }
 Try-Part 'Readers: the published stories are exported to the readers service' {
     # The first export needs the site's settings saved (the first save switches the export on).
