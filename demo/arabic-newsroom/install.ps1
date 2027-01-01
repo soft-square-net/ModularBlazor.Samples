@@ -70,6 +70,7 @@ foreach ($m in $names) {
     Write-Host "$id upload -> $($a.Status) $(if ($a.Status -ne '201') { $a.Text })"
     Remove-Item $zip
     if ($settings[$id]) {
+        # The settings changed by hand are kept (the list's items are { module: { id, settings, ... } }).
         $mine = @((Send GET "$($Gateway)api/admin/modules/" -token $token).Json) | ForEach-Object { $_.module } | Where-Object id -eq $id
         $merged = @{}
         if ($mine.settings) { $mine.settings.PSObject.Properties | ForEach-Object { $merged[$_.Name] = $_.Value } }

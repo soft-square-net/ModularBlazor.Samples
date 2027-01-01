@@ -5,6 +5,7 @@
 #   demo.ps1 upgrade -Only Organization   install the named modules again (after building them), in a demo that is already running
 #   demo.ps1 reactivate -Only organization   stop and start one module (a server module's startup work, like its database migration, runs again)
 #   demo.ps1 legal-entity   seed Al-Fajr's legal entity (fictional data) into a demo that is already running
+#   demo.ps1 simple-editor  add a person who writes and sends only, with drafts and tasks on their desk (safe to run again)
 #   demo.ps1 unlock         the tenant admin force-unlocks the seeded locked content, with a reason
 #   demo.ps1 switch-off     turn Content's workflow switch off for alfajr (switch-on turns it on again)
 #   demo.ps1 stop           stop the platform and remove its containers (the data stays)
@@ -74,13 +75,13 @@ function Set-DemoEnvironment {
     $text = Get-Content $clientFile -Raw
     $fixed = [regex]::Replace([regex]::Replace($text, '("Authority":\s*"http://localhost:)\d+(/")', "`${1}$($GatewayPort + 10)`$2"), '("BaseUrl":\s*"http://localhost:)\d+(/")', "`${1}$GatewayPort`$2")
     if ($fixed -ne $text) { Set-Content $clientFile $fixed -NoNewline -Encoding UTF8; Write-Host "web client ports set: API $GatewayPort, identity $($GatewayPort + 10)" }
-    # The demo opens on the publishing dashboard; the module list that was the home page has its own menu link.
+    # The home page is the first of these in the person's menu: the publishing dashboard, else a writer's desk. The module
+    # list that was the home page has its own menu link.
+    $homePages = 'readers/export, contents/desk'
     $text = Get-Content $clientFile -Raw
-    if ($text -notmatch '"HomePage"') {
-        $text = ([regex]'\{').Replace($text, "{`r`n  `"Shell`": { `"HomePage`": `"readers/export`" },", 1)
-        Set-Content $clientFile $text -NoNewline -Encoding UTF8
-        Write-Host 'web client home page: readers/export'
-    }
+    $withHome = if ($text -match '"HomePage"') { $text.Replace('"HomePage": "readers/export"', "`"HomePage`": `"$homePages`"") }
+        else { ([regex]'\{').Replace($text, "{`r`n  `"Shell`": { `"HomePage`": `"$homePages`" },", 1) }
+    if ($withHome -ne $text) { Set-Content $clientFile $withHome -NoNewline -Encoding UTF8; Write-Host "web client home page: $homePages" }
     $settings = Get-Content $clientFile -Raw | ConvertFrom-Json
     $env:DEMO_REPOS = $root
     $env:DEMO_IDENTITY_PORT = ([Uri]$settings.Oidc.Authority).Port
@@ -218,6 +219,7 @@ if ($Command -in 'import', 'shift', 'unlock', 'switch-on', 'switch-off', 'legal-
     if ($Command -eq 'upgrade') { if (-not $Only) { throw 'Say which modules: -Only Organization' }; $env:DEMO_ONLY = $Only; & (Join-Path $demo 'install.ps1'); return }
     if ($Command -eq 'reactivate') { . (Join-Path $demo 'common.ps1'); $t = Token platform; foreach ($step in 'deactivate', 'activate') { $r = Send POST "$($Gateway)api/admin/modules/$Only/$step" -token $t -AllowFailure; Write-Host "$Only $step -> $($r.Status)" }; return }
     if ($Command -eq 'legal-entity') { & (Join-Path $demo 'seed-legal-entity.ps1'); return }
+    if ($Command -eq 'simple-editor') { & (Join-Path $demo 'simple-editor.ps1'); return }
     . (Join-Path $demo 'common.ps1')
     if ($Command -eq 'unlock') {
         if (-not $S.locked) { throw 'The demo has no locked content: is it seeded?' }
