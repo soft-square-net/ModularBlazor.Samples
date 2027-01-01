@@ -14,6 +14,12 @@ $settings = @{
     content         = @{ 'Content:ApiBaseUrl' = $gw; 'Content:Render:ServiceAuthority' = $Identity; 'Content:Locks:Timeout' = '08:00:00'
         # Public pictures are served by the tenant's own site host (this demo has one tenant), never the internal address.
         'Content:Render:AssetOrigin' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT"
+        # The readers' site: a post in a list links to its page only when this is set.
+        'Content:Render:SiteBaseUrl' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT"
+        # A post's keywords link to their tag pages.
+        'Content:Render:KeywordUrlTemplate' = '/{language}/tags/{slug}'
+        # A byline links to its author's page.
+        'Content:Render:AuthorUrlTemplate' = '/{language}/authors/{slug}'
         'Content:Newsroom:WorkflowOwnsAssignment' = 'true'; 'Content:Newsroom:ReviewHandoverGrace' = '00:00:30' }
     newsroom        = @{ 'NewsRoom:ApiBaseUrl' = $gw }
     # PublicBaseUrl: the module's empty default would otherwise hide the host's setting, and public pictures would name
@@ -22,14 +28,17 @@ $settings = @{
     contentdesigner = @{
         'ContentDesigner:ApiBaseUrl' = $gw; 'ContentDesigner:SiteBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT"
         'ContentDesigner:AssetUrlTemplate' = '/api/storage/public/{tenant}/{id}'; 'ContentDesigner:ServiceAuthority' = $Identity
+        'ContentDesigner:KeywordUrlTemplate' = '/{language}/tags/{slug}'
+        'ContentDesigner:AuthorUrlTemplate' = '/{language}/authors/{slug}'
     }
-    site            = @{ 'Site:ApiBaseUrl' = $gw; 'Site:Formats:BeaconUrl' = "$readers/v1/formats/beacon" }
+    site            = @{ 'Site:ApiBaseUrl' = $gw; 'Site:Formats:BeaconUrl' = "$readers/v1/formats/beacon"; 'Site:Tournaments:Enabled' = 'true' }
+    tournament      = @{ 'Tournament:ApiBaseUrl' = $gw }
     media           = @{ 'Media:ApiBaseUrl' = $gw }
     widgets         = @{ 'Widgets:ApiBaseUrl' = $gw }
     # Social: no account is connected in the demo and no key is set, so nothing is ever sent to a network.
     social          = @{ 'Social:ApiBaseUrl' = $gw; 'Social:SiteBaseUrl' = "http://alfajr.localhost:$env:DEMO_GATEWAY_PORT" }
     archiving       = @{ 'Archiving:ApiBaseUrl' = $gw }
-    seo             = @{ 'Seo:ApiBaseUrl' = $gw }
+    seo             = @{ 'Seo:ApiBaseUrl' = $gw; 'Seo:PublicBaseUrl' = "http://{tenant}.localhost:$env:DEMO_GATEWAY_PORT" }
     # AI answers need a local Ollama (http://localhost:11434) with the chat model; without it the AI screens say it is not reachable.
     ai              = @{ 'Ai:ApiBaseUrl' = $gw; 'Ai:Ollama:ChatModel' = 'qwen3:4b'; 'Ai:Ollama:Parallel' = '1' }
     search          = @{ 'Search:ApiBaseUrl' = $gw; 'Search:OpenSearchUrl' = "http://localhost:$env:DEMO_OPENSEARCH_PORT"; 'Search:IndexPrefix' = 'arabicdemo2' }
@@ -61,7 +70,7 @@ foreach ($m in $names) {
     Write-Host "$id upload -> $($a.Status) $(if ($a.Status -ne '201') { $a.Text })"
     Remove-Item $zip
     if ($settings[$id]) {
-        $mine = (Send GET "$($Gateway)api/admin/modules/" -token $token).Json | Where-Object id -eq $id
+        $mine = @((Send GET "$($Gateway)api/admin/modules/" -token $token).Json) | ForEach-Object { $_.module } | Where-Object id -eq $id
         $merged = @{}
         if ($mine.settings) { $mine.settings.PSObject.Properties | ForEach-Object { $merged[$_.Name] = $_.Value } }
         foreach ($k in $settings[$id].Keys) { $merged[$k] = $settings[$id][$k] }

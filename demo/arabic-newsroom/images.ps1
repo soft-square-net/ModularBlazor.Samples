@@ -58,6 +58,53 @@ Picture 'library' '#264653' '#2A9D8F' {
     Box $g '#1D3557' 0 780 1600 120
     Dot $g '#F4F1DE' 160 110 110
 }
+Picture 'tram' '#CFE8F3' '#FDF0D5' {
+    param($g)
+    Skyline $g '#A8C5D6' 640
+    Box $g '#6C757D' 0 640 1600 260
+    Box $g '#343A40' 0 740 1600 14; Box $g '#343A40' 0 800 1600 14
+    Box $g '#C1121F' 340 450 920 270
+    foreach ($i in 0..6) { Box $g '#E9F5F5' (390 + $i * 122) 490 90 100 }
+    Box $g '#F4F1DE' 340 620 920 24
+    foreach ($x in 440, 1080) { Dot $g '#1D1D1D' $x 690 80 }
+    Box $g '#343A40' 780 330 12 120; Box $g '#343A40' 0 325 1600 8
+}
+Picture 'market' '#FFE8A3' '#BDE0FE' {
+    param($g)
+    Water $g 520
+    Box $g '#8D6E63' 0 700 1600 200
+    foreach ($s in 0..2) {
+        $x = 180 + $s * 450
+        Box $g '#5D4037' ($x + 20) 420 16 320; Box $g '#5D4037' ($x + 304) 420 16 320
+        foreach ($i in 0..5) { Box $g (@('#EF476F', '#F4F1DE')[$i % 2]) ($x + $i * 57) 360 57 90 }
+        Box $g '#A1887F' $x 640 340 110
+        foreach ($f in 0..3) { Dot $g '#90A4AE' ($x + 30 + $f * 75) 600 56 }
+    }
+}
+Picture 'book' '#3D2C2E' '#8D6E63' {
+    param($g)
+    Box $g '#5D4037' 0 660 1600 240
+    Shape $g '#FDF6E3' @(360, 320, 790, 380, 790, 700, 360, 640)
+    Shape $g '#F4EBD0' @(810, 380, 1240, 320, 1240, 640, 810, 700)
+    foreach ($i in 0..6) { Box $g '#8D6E63' 430 (420 + $i * 32) 300 8; Box $g '#8D6E63' 870 (420 + $i * 32) 300 8 }
+    Dot $g '#FFD166' 1280 110 150
+}
+Picture 'dish' '#264653' '#2A9D8F' {
+    param($g)
+    Dot $g '#F4F1DE' 450 100 700
+    Dot $g '#E9ECEF' 520 170 560
+    foreach ($i in 0..60) { Dot $g '#A9743B' (640 + ($i * 37) % 320) (300 + ($i * 53) % 280) 46 }
+    Shape $g '#E9C46A' @(620, 440, 800, 350, 960, 440, 800, 520)
+    Shape $g '#E9C46A' @(940, 440, 1030, 370, 1030, 510)
+    Dot $g '#1D1D1D' 670 415 24
+}
+Picture 'dawn' '#355070' '#FFB56B' {
+    param($g)
+    Dot $g '#FFE066' 660 360 280
+    Water $g 520
+    Box $g '#1D2D44' 0 800 1600 100
+    foreach ($i in 0..7) { Box $g '#1D2D44' (80 + $i * 210) 700 12 100; Dot $g '#FFE8A3' (66 + $i * 210) 670 40 }
+}
 Picture 'football' '#8ECAE6' '#D9F0A3' {
     param($g)
     Box $g '#2D6A4F' 0 520 1600 380

@@ -2,18 +2,24 @@
 #   demo.ps1 start          start the platform; on the first run also build, install the modules and seed the demo data
 #   demo.ps1 console        open the demo console (scenes, cast, recorder) in the browser
 #   demo.ps1 shift          run on the day of a demo: puts the team on duty again (a shift lasts at most 24 hours)
+#   demo.ps1 upgrade -Only Organization   install the named modules again (after building them), in a demo that is already running
+#   demo.ps1 reactivate -Only organization   stop and start one module (a server module's startup work, like its database migration, runs again)
+#   demo.ps1 legal-entity   seed Al-Fajr's legal entity (fictional data) into a demo that is already running
 #   demo.ps1 unlock         the tenant admin force-unlocks the seeded locked content, with a reason
 #   demo.ps1 switch-off     turn Content's workflow switch off for alfajr (switch-on turns it on again)
 #   demo.ps1 stop           stop the platform and remove its containers (the data stays)
-#   demo.ps1 reset -Force   stop and DELETE the demo data, so that the next start seeds from nothing
+#   demo.ps1 import         apply data\demo-data.xlsx to the running demo (adds and updates, never deletes)
+#   demo.ps1 reset -Force   stop and DELETE the demo data, storage accounts included (reset.ps1 keeps them)
 # -ReposRoot: the folder that holds Platform and the Module.* repositories side by side. By default it is the folder
 # that holds this repository; the script remembers the one you pass.
 param(
-    [ValidateSet('start', 'console', 'shift', 'unlock', 'switch-on', 'switch-off', 'stop', 'reset')] [string] $Command = 'start',
+    [ValidateSet('start', 'console', 'import', 'shift', 'unlock', 'switch-on', 'switch-off', 'legal-entity', 'upgrade', 'reactivate', 'stop', 'reset')] [string] $Command = 'start',
     [string] $ReposRoot,
     # The API gateway's port; identity runs 10 ports above it, the client 10 below. 5280 keeps clear of the platform's own 5080 and of the first demo's 5180.
     [int] $GatewayPort = 5280,
-    [switch] $Force
+    [switch] $Force,
+    # upgrade: the modules to install again, like 'Organization' or 'Organization,Shifts' (their projects must be built)
+    [string] $Only
 )
 $ErrorActionPreference = 'Stop'
 $demo = $PSScriptRoot
@@ -174,6 +180,7 @@ function Publish-Console {
     if (Test-Path $target) { Remove-Item $target -Recurse -Force }
     Copy-Item (Join-Path $demo 'console') $target -Recurse
     Copy-Item (Join-Path $demo 'cast.json') (Join-Path $target 'cast.json')
+    python (Join-Path $demo 'data\workbook.py') cast (Join-Path $demo 'data\demo-data.xlsx') (Join-Path $target 'cast.json')
     Copy-Item (Join-Path $demo 'scenes.json') (Join-Path $target 'scenes.json')
     if (Test-Path $statePath) { Copy-Item $statePath (Join-Path $target 'state.json') }
 }
@@ -204,9 +211,13 @@ if ($Command -eq 'reset') {
 }
 Set-DemoEnvironment
 if ($Command -eq 'console') { Start-Process "http://localhost:$env:DEMO_GATEWAY_PORT/demo/index.html"; return }
-if ($Command -in 'shift', 'unlock', 'switch-on', 'switch-off') {
+if ($Command -in 'import', 'shift', 'unlock', 'switch-on', 'switch-off', 'legal-entity', 'upgrade', 'reactivate') {
     if (-not (Get-AppHost)) { throw 'The demo is not running: demo.ps1 start' }
+    if ($Command -eq 'import') { & (Join-Path $demo 'import.ps1'); Write-Links; return }
     if ($Command -eq 'shift') { & (Join-Path $demo 'shift.ps1'); return }
+    if ($Command -eq 'upgrade') { if (-not $Only) { throw 'Say which modules: -Only Organization' }; $env:DEMO_ONLY = $Only; & (Join-Path $demo 'install.ps1'); return }
+    if ($Command -eq 'reactivate') { . (Join-Path $demo 'common.ps1'); $t = Token platform; foreach ($step in 'deactivate', 'activate') { $r = Send POST "$($Gateway)api/admin/modules/$Only/$step" -token $t -AllowFailure; Write-Host "$Only $step -> $($r.Status)" }; return }
+    if ($Command -eq 'legal-entity') { & (Join-Path $demo 'seed-legal-entity.ps1'); return }
     . (Join-Path $demo 'common.ps1')
     if ($Command -eq 'unlock') {
         if (-not $S.locked) { throw 'The demo has no locked content: is it seeded?' }
@@ -217,6 +228,10 @@ if ($Command -in 'shift', 'unlock', 'switch-on', 'switch-off') {
     Write-Host "$Command -> $(Show $r 600)"
     return
 }
+
+# The accounts and their rights come from the workbook; AppHost.cs reads them.
+python (Join-Path $demo 'data\workbook.py') people (Join-Path $demo 'data\demo-data.xlsx') (Join-Path $data 'people.json')
+if ($LASTEXITCODE) { throw 'Reading data\demo-data.xlsx failed (Python 3 is needed).' }
 
 Step 'Checks'
 Write-Host "Repositories: $env:DEMO_REPOS"
@@ -234,7 +249,7 @@ if (-not (Get-AppHost)) {
     Step 'Building (several minutes the first time)'
     dotnet build (Join-Path $demo 'arabicdemo2.csproj') -c Debug -v q -nologo -clp:ErrorsOnly -m:1 -nodeReuse:false
     if ($LASTEXITCODE) { throw 'The build failed.' }
-    if (-not $state) { Build-Modules }
+    if (-not $state -or -not $state.seeded) { Build-Modules }
     Publish-Studio
     Publish-Console
     Step 'Starting the platform'
@@ -259,16 +274,20 @@ if (-not $ready) { throw "The platform did not answer in 8 minutes. See $demo\ap
 
 if (-not $state) {
     $marker = Join-Path $data 'setup-started'
-    if (Test-Path $marker) { throw 'An earlier setup stopped half way. Run: demo.ps1 reset -Force, then demo.ps1 start' }
+    if (Test-Path $marker) { throw 'An earlier setup stopped while installing the modules. Run: reset.ps1 -Force, then demo.ps1 start' }
     Set-Content $marker (Get-Date -Format o)
     Step 'Installing the modules'
     & (Join-Path $demo 'install.ps1')
     Step 'Seeding the demo data (about five minutes)'
-    & (Join-Path $demo 'seed.ps1')
+    & (Join-Path $demo 'import.ps1')
     Step 'Central Archive'
     & (Join-Path $demo 'central-archive.ps1')
 }
-elseif (-not $state.seeded) { throw 'An earlier seed stopped half way. Run: demo.ps1 reset -Force, then demo.ps1 start' }
+elseif (-not $state.seeded) {
+    Step 'Finishing an import that stopped half way'
+    & (Join-Path $demo 'import.ps1')
+    & (Join-Path $demo 'central-archive.ps1')
+}
 else {
     Step 'The demo data is already there'
     # Data seeded before the connectors had clients of their own lacks ContentDesigner's grants.
